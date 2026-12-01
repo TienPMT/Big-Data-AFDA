@@ -2,16 +2,18 @@ name: plantdelay-spark
 
 # Cụm Spark standalone (1 master + 2 worker) dùng chung mạng Docker với HDFS.
 # Driver chạy trong spark-master (client mode) và đọc HDFS qua core-site.xml.
+# Cấu hình RAM/CPU theo từng máy qua file spark/.env (copy từ .env.example).
 
 x-spark-common: &spark-common
   image: spark:4.2.1
   entrypoint: ["/bin/bash", "-c"]
   restart: unless-stopped
   environment:
-    SPARK_DAEMON_MEMORY: 512m   # JVM của daemon (master/worker), không phải executor
+    SPARK_DAEMON_MEMORY: ${SPARK_DAEMON_MEMORY:-512m}   # JVM của daemon (master/worker), không phải executor
   volumes:
     - ./conf/core-site.xml:/opt/spark/conf/core-site.xml:ro
     - ./jobs:/opt/spark/work-dir/jobs:ro
+    - ../exports:/opt/spark/work-dir/exports
   networks:
     - hdfs-net
 
@@ -35,7 +37,7 @@ services:
       - spark-master
     ports:
       - "8081:8081"
-    command: ["exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 2 --memory 1g --webui-port 8081 spark://spark-master:7077"]
+    command: ["exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores ${SPARK_WORKER_CORES:-2} --memory ${SPARK_WORKER_MEMORY:-1g} --webui-port 8081 spark://spark-master:7077"]
 
   spark-worker-2:
     <<: *spark-common
@@ -45,7 +47,7 @@ services:
       - spark-master
     ports:
       - "8082:8081"
-    command: ["exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 2 --memory 1g --webui-port 8081 spark://spark-master:7077"]
+    command: ["exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores ${SPARK_WORKER_CORES:-2} --memory ${SPARK_WORKER_MEMORY:-1g} --webui-port 8081 spark://spark-master:7077"]
 
 # Dùng lại mạng do project HDFS tạo (docker compose của HDFS phải đang chạy trước)
 networks:

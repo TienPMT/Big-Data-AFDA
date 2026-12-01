@@ -1,7 +1,7 @@
-# HDFS bằng Docker — Đồ án 7 (PlantDelay)
+# HDFS bằng Docker — Đồ án 7 (AFDA — Airline Flight Delay Analysis)
 
 Cụm HDFS tối giản để lưu dataset chuyến bay: **1 NameNode + 2 DataNode**, replication = 2
-(Hadoop 3.2.1 trong container — lệnh `hdfs dfs` giống hệt lab Hadoop 3.4.2 của môn).
+(Hadoop 3.2.1 trong container — lệnh `hdfs dfs` giống hệt lab Hadoop của môn).
 
 | Thành phần | Cổng host | Địa chỉ |
 |---|---|---|
@@ -13,7 +13,7 @@ Cụm HDFS tối giản để lưu dataset chuyến bay: **1 NameNode + 2 DataNo
 ## 1. Khởi động
 
 ```bash
-# Bật Docker Desktop trước, đợi icon cá voi hết xoay
+# Bật Docker Desktop trước, đợi khởi động xong
 cd hdfs
 docker compose pull      # lần đầu ~1.5 GB
 docker compose up -d
@@ -22,60 +22,35 @@ docker compose ps        # cả 3 service phải là running/healthy
 
 Kiểm tra UI: mở http://localhost:9870 → tab **Datanodes** phải thấy **2 node In Service**.
 
-## 2. Đưa dữ liệu lên HDFS
-
-Thư mục `hdfs/data/` trên máy thật được mount vào NameNode tại `/data/host` (chỉ đọc).
-Bỏ file CSV dataset vào đó rồi `put` lên HDFS.
-
-> **Git Bash trên Windows:** phải tắt chuyển đổi đường dẫn trước khi chạy, nếu không
-> `/data/...` sẽ bị đổi thành `C:\...` và báo `No FileSystem for scheme "C"`.
-> Mở terminal mới thì phải export lại.
-
-```bash
-export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'   # Git Bash / MSYS
-
-docker compose exec namenode hdfs dfs -mkdir -p /data/raw/flights
-docker compose exec namenode hdfs dfs -put -f /data/host/flights_sample.csv /data/raw/flights/
-```
-
-(PowerShell / CMD không cần export, chỉ Git Bash bị.)
-
-## 2.2 Dataset thật — hybrid cho đề tài 7
+## 2. Dataset chính thức (đã chốt với GVHD)
 
 | Nguồn | File | Trên máy thật | Trên HDFS |
 |---|---|---|---|
-| Kaggle 2009–2018 (zip 1.95 GB) | `2009.csv` … `2018.csv` | `data/kaggle/` | `/data/raw/kaggle/` |
-| DataExpo 2008 (~234 MB, 2,39 triệu chuyến **1/1–30/4/2008**, có 5 cột nguyên nhân delay) | `2008.csv` | `data/dataexpo/` | `/data/raw/dataexpo/` |
+| Kaggle 2009–2018 (~58.6 triệu dòng, ~7–8 GB CSV, đủ 5 cột nguyên nhân delay) | `2009.csv` … `2018.csv` | `hdfs/data/kaggle/` | `/data/raw/flights/` |
+| Lookup sân bay & hãng bay (< 50 KB, từ `usdot/flight-delays`) | `airports.csv`, `airlines.csv` | `hdfs/data/lookup/` | `/data/raw/lookup/` |
 
-> Lưu ý: kho Data Expo chính thức (Harvard Dataverse) chỉ phát hành 2008 từ **1/1 đến
-> 30/4/2008** — bz2 39 MB / CSV 234 MB / 2,39 triệu dòng là **đúng bản chuẩn**, không phải
-> tải lỗi (các năm 1987–2007 nặng 50–121 MB nén vì đủ 12 tháng). BTS không cho tải tự động
-> bản đủ năm; nếu bắt buộc cần trọn 2008, tải tay tại transtats.bts.gov.
+Link tải:
+- **Dữ liệu chính:** https://www.kaggle.com/datasets/yuanyuwendymu/airline-delay-and-cancellation-data-2009-2018  
+  (Download zip ~1.95 GB → giải nén lấy 10 file `2009.csv` … `2018.csv` đặt vào `hdfs/data/kaggle/`).
+- **Dữ liệu tra cứu (tọa độ sân bay & tên hãng đầy đủ):** https://www.kaggle.com/datasets/usdot/flight-delays  
+  (chỉ cần lấy 2 file `airports.csv` và `airlines.csv` đặt vào `hdfs/data/lookup/`).
 
-Tải:
-
-- Kaggle: https://www.kaggle.com/datasets/yuanyuwendymu/airline-delay-and-cancellation-data-2009-2018
-  (đăng nhập → Download → giải nén, được ngay 10 file CSV, không có thư mục con)
-- DataExpo: https://stat-computing.org/dataexpo/2009/the-data.html → tải `2008.csv.bz2`, giải nén:
-
-  ```bash
-  cd data/dataexpo && bunzip2 -k 2008.csv.bz2
-  ```
-
-Nạp tất cả bằng một lệnh (script tự kiểm tra đúng cột, nạp, in nghiệm thu):
+Nạp tất cả lên HDFS bằng một lệnh (script tự kiểm tra header CSV, nạp và chạy `hdfs fsck`):
 
 ```bash
 bash load_data.sh
 ```
 
+> **Git Bash trên Windows:** script đã tự đặt `export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'`. Nếu gõ tay lệnh `docker compose exec namenode hdfs dfs ...` trong Git Bash, bạn phải export 2 biến này trước để `/data/...` không bị đổi thành `C:\...`. (PowerShell / CMD không bị lỗi này.)
+
 ## 3. Kiểm tra dữ liệu
 
 ```bash
 docker compose exec namenode hdfs dfs -ls -h /data/raw/flights
+docker compose exec namenode hdfs dfs -ls -h /data/raw/lookup
 docker compose exec namenode hdfs dfs -du -h /data/raw/flights
-docker compose exec namenode hdfs dfs -cat /data/raw/flights/flights_sample.csv | head -3
 # Xác nhận mỗi block có 2 bản sao nằm trên 2 DataNode khác nhau
-docker compose exec namenode hdfs fsck /data/raw/flights -files -blocks -locations
+docker compose exec namenode hdfs fsck /data/raw/flights -files -blocks -locations | tail -10
 ```
 
 ## 4. Dừng / xóa
@@ -87,14 +62,9 @@ docker compose down -v     # dừng và XÓA SẠCH dữ liệu HDFS + format l�
 
 ## Lỗi thường gặp
 
-- **`No FileSystem for scheme "C"`** → Git Bash đang chuyển `/data` thành `C:\data`;
-  chạy `export MSYS_NO_PATHCONV=1` như mục 2.
-- **Cổng 9000 bận (MinIO dự án khác)** → file compose đã map RPC ra host **8020**;
-  client ngoài Docker dùng `hdfs://localhost:8020`.
-- **`port is already allocated`** → cổng 9870/8020/9864 đang bị app khác dùng; tắt app đó
-  hoặc đổi cổng trái trong `docker-compose.yml`.
+- **`No FileSystem for scheme "C"`** → Git Bash đang chuyển `/data` thành `C:\data`; chạy `export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'`.
+- **Cổng 9000 bận** → file compose đã map RPC ra host **8020**; client ngoài Docker dùng `hdfs://localhost:8020`.
+- **`port is already allocated`** → cổng 9870/8020/9864/9865 đang bị app khác dùng; tắt app đó hoặc đổi cổng trái trong `docker-compose.yml`.
 - **NameNode UI mở không được ngay** → đợi ~30–60 s sau `up` (NameNode cần format lần đầu).
-- **Datanodes tab trống** → `docker compose logs datanode1 --tail 50`, thường do chưa
-  có mạng `hdfs-net` hoặc NameNode chưa healthy.
-- **`hdfs: command not found`** → phải chạy qua `docker compose exec namenode hdfs ...`,
-  không chạy trực tiếp trên Windows.
+- **Datanodes tab trống** → `docker compose logs datanode1 --tail 50`, thường do chưa có mạng `hdfs-net` hoặc NameNode chưa healthy.
+- **`hdfs: command not found`** → phải chạy qua `docker compose exec namenode hdfs ...`, không chạy trực tiếp trên Windows.

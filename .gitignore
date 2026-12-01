@@ -1,5 +1,32 @@
-# docs
-docs/
-# HDFS
+# Environment secrets / machine-specific config
+.env
+spark/.env
+hdfs/.env
+
+# Local docs / raw reference files
+docs/*
+!docs/.gitkeep
+
+# HDFS raw data (large CSV/ZIP files)
 hdfs/data/*
 !hdfs/data/.gitkeep
+!hdfs/data/kaggle/
+!hdfs/data/lookup/
+hdfs/data/kaggle/*
+!hdfs/data/kaggle/.gitkeep
+hdfs/data/lookup/*
+!hdfs/data/lookup/.gitkeep
+
+# Exported analytics & models
+exports/*.csv
+exports/*.parquet
+exports/analytics/
+exports/models/
+!exports/.gitkeep
+
+# Python / Jupyter
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nạp dataset hybrid lên HDFS: 2009-2018 (Kaggle) + 2008 (DataExpo, có cột nguyên nhân delay).
+# Nạp dataset Kaggle 2009-2018 (~58.6M dòng) + lookup (airports, airlines) lên HDFS.
 # Chạy từ thư mục hdfs/:  bash load_data.sh
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -8,36 +8,51 @@ cd "$(dirname "$0")"
 export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
 
 die()  { echo "LỖI: $*" >&2; exit 1; }
+warn() { echo "CẢNH BÁO: $*" >&2; }
 step() { echo; echo "== $* =="; }
 
 step "1/4 Kiểm tra file trên máy"
-ls data/kaggle/*.csv >/dev/null 2>&1 \
-  || die "chưa có CSV trong data/kaggle/ (đặt 2009.csv ... 2018.csv vào đó)"
-[ -f data/dataexpo/2008.csv ] \
-  || die "thiếu data/dataexpo/2008.csv (giải nén 2008.csv.bz2 vào đó)"
+shopt -s nullglob
+kaggle_files=(data/kaggle/*.csv)
+lookup_files=(data/lookup/*.csv)
+shopt -u nullglob
 
-head -1 data/dataexpo/2008.csv | grep -q 'CarrierDelay' \
-  || die "2008.csv không có cột CarrierDelay — nhầm file?"
-first_kaggle=$(ls data/kaggle/*.csv | head -1)
-head -1 "$first_kaggle" | grep -q 'FL_DATE' \
-  || die "$first_kaggle không phải CSV BTS (thiếu cột FL_DATE) — kiểm tra lại"
+[ "${#kaggle_files[@]}" -gt 0 ] \
+  || die "Chưa có CSV trong data/kaggle/ (đặt 2009.csv ... 2018.csv vào đó)"
 
-echo "OK: $(ls data/kaggle/*.csv | wc -l) file Kaggle, 2008.csv $(du -h data/dataexpo/2008.csv | cut -f1)"
+first_kaggle="${kaggle_files[0]}"
+header_line=$(head -1 "$first_kaggle")
+echo "$header_line" | grep -q 'FL_DATE' \
+  || die "$first_kaggle thiếu cột FL_DATE — kiểm tra lại file CSV BTS"
+echo "$header_line" | grep -q 'CARRIER_DELAY' \
+  || die "$first_kaggle thiếu cột CARRIER_DELAY — nhầm dataset?"
 
-step "2/4 Nạp 2009-2018 lên /data/raw/kaggle"
-docker compose exec -T namenode hdfs dfs -mkdir -p /data/raw/kaggle /data/raw/dataexpo
-for f in data/kaggle/*.csv; do
+echo "OK: ${#kaggle_files[@]} file Kaggle trong data/kaggle/, ${#lookup_files[@]} file trong data/lookup/"
+
+step "2/4 Nạp dữ liệu chuyến bay lên /data/raw/flights"
+docker compose exec -T namenode hdfs dfs -mkdir -p /data/raw/flights /data/raw/lookup
+for f in "${kaggle_files[@]}"; do
   name=$(basename "$f")
   echo "-- $name ($(du -h "$f" | cut -f1))"
-  docker compose exec -T namenode hdfs dfs -put -f "/data/host/kaggle/$name" /data/raw/kaggle/
+  docker compose exec -T namenode hdfs dfs -put -f "/data/host/kaggle/$name" /data/raw/flights/
 done
 
-step "3/4 Nạp 2008 lên /data/raw/dataexpo"
-docker compose exec -T namenode hdfs dfs -put -f /data/host/dataexpo/2008.csv /data/raw/dataexpo/
+step "3/4 Nạp bảng tra cứu lên /data/raw/lookup"
+if [ "${#lookup_files[@]}" -gt 0 ]; then
+  for f in "${lookup_files[@]}"; do
+    name=$(basename "$f")
+    echo "-- $name ($(du -h "$f" | cut -f1))"
+    docker compose exec -T namenode hdfs dfs -put -f "/data/host/lookup/$name" /data/raw/lookup/
+  done
+else
+  warn "Chưa có file trong data/lookup/ (airports.csv, airlines.csv). Nhớ bổ sung trước khi chạy 02_aggregate.py!"
+fi
 
 step "4/4 Nghiệm thu"
-docker compose exec -T namenode hdfs dfs -ls -h /data/raw/kaggle
-docker compose exec -T namenode hdfs dfs -ls -h /data/raw/dataexpo
-echo "-- Tổng dung lượng logic (nhân 2 vì replication = 2):"
+docker compose exec -T namenode hdfs dfs -ls -h /data/raw/flights
+if [ "${#lookup_files[@]}" -gt 0 ]; then
+  docker compose exec -T namenode hdfs dfs -ls -h /data/raw/lookup
+fi
+echo "-- Tổng dung lượng logic (nhân 2 trên đĩa vì replication = 2):"
 docker compose exec -T namenode hdfs dfs -du -s -h /data/raw
 docker compose exec -T namenode hdfs fsck /data/raw 2>/dev/null | tail -3
