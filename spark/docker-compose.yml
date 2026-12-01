@@ -5,7 +5,10 @@ name: plantdelay-spark
 # Cấu hình RAM/CPU theo từng máy qua file spark/.env (copy từ .env.example).
 
 x-spark-common: &spark-common
-  image: spark:4.2.1
+  image: plantdelay-spark:4.2.1
+  build:
+    context: .
+    dockerfile: Dockerfile
   entrypoint: ["/bin/bash", "-c"]
   restart: unless-stopped
   environment:

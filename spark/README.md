@@ -23,8 +23,8 @@ Copy `spark/.env.example` thành `spark/.env` (file `.env` đã nằm trong `.gi
 ## 2. Thứ tự khởi động
 
 ```bash
-cd ../hdfs && docker compose up -d    # 1. HDFS phải chạy trước (tạo network + namenode)
-cd ../spark && docker compose up -d   # 2. Spark join vào network đó
+cd ../hdfs && docker compose up -d           # 1. HDFS phải chạy trước (tạo network + namenode)
+cd ../spark && docker compose up -d --build  # 2. Build image kèm numpy cho MLlib & join network
 ```
 
 Kiểm tra: http://localhost:8080 phải thấy **2 workers ALIVE**.
