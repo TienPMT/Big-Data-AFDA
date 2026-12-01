@@ -96,7 +96,7 @@ Truy cập giao diện tại `http://localhost:8501`.
 - **Hiệu quả nén lưu trữ trên HDFS:** Dữ liệu giảm từ **7.1 GB** CSV gốc xuống **1.4 GB** Snappy Parquet, tiết kiệm gần 5 lần dung lượng.
 - **Phân tích nguyên nhân trễ:** Máy bay chặng trước đến trễ chiếm **39.98%**, lỗi nội bộ hãng chiếm **30.60%**, không lưu NAS chiếm **24.73%**, thời tiết chiếm **4.56%** và an ninh chiếm **0.13%**.
 - **Huấn luyện MLlib trên tập Train 2016–2017 và Test 2018:** Logistic Regression đạt ROC-AUC **0.6363** cho bài toán trễ 15 phút và **0.6585** cho bài toán sự cố nghiêm trọng, nhỉnh hơn nhẹ so với cấu hình cơ sở của GBTClassifier.
-- **Benchmark trên cùng dữ liệu 2018 (7,213,446 dòng, sau warm-up, cụm 2 worker × 2 core × 1 GB):** Spark đọc Snappy Parquet nhanh hơn Spark đọc CSV thô **9.6 lần** khi đếm dòng và **8.4 lần** khi nhóm tỷ lệ trễ theo hãng/năm; Parquet chỉ chiếm **0.179 GB** so với **0.893 GB** CSV (nén gần 5 lần). Pandas đọc 2018.csv theo chunk tốn **14.22 s / 13.31 s** với đỉnh RAM **727 MB**, chậm hơn Spark đọc Parquet **33.9 lần / 9.9 lần**; đọc trọn file một lần còn bị OOM-kill trên Docker VM 3.5 GB.
+- **Benchmark sau warm-up trên cụm 2 worker × 2 core × 1 GB:** Với toàn bộ 2009–2018 (61,556,964 dòng), Spark đọc Snappy Parquet đếm dòng trong **1.04 s** và nhóm tỷ lệ trễ theo hãng/năm trong **5.75 s**, nhanh hơn Spark đọc CSV thô **24.1 lần** và **12.5 lần**; dữ liệu sạch chỉ **1.52 GB** so với **7.62 GB** CSV (nén 5 lần). Riêng 2018 (7.21M dòng): Parquet **0.36 s / 0.76 s** so với CSV **2.97 s / 10.32 s**. Pandas đọc 2018.csv theo chunk 1 triệu dòng (đỉnh RAM **734 MB**) mất **28.11 s / 13.35 s**, tức chậm hơn Spark Parquet toàn 10 năm **27.0 lần** khi đếm dòng; đọc trọn file một lần bị OOM-kill trên Docker VM 3.5 GB.
 
 ---
 
