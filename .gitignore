@@ -20,6 +20,7 @@ hdfs/data/lookup/*
 # Exported analytics & models
 exports/*.csv
 exports/*.parquet
+exports/*.json
 exports/analytics/
 exports/models/
 !exports/.gitkeep

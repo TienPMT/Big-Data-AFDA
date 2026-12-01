@@ -1,81 +1,117 @@
-# AFDA — Airline Flight Delay Analysis (Đồ án Môn Dữ Liệu Lớn — Đề tài 7)
+# AFDA — Airline Flight Delay Analysis
 
-Hệ thống lưu trữ, xử lý, phân tích và dự báo tình trạng trễ/hủy chuyến bay trên dữ liệu hàng không Hoa Kỳ giai đoạn **2009–2018 (~58.6 triệu bản ghi, ~7–8 GB CSV)** bằng **Apache Hadoop (HDFS) + Apache Spark (PySpark / Spark SQL / Spark MLlib) + Streamlit**.
-
----
-
-## 1. Bộ dữ liệu sử dụng (Đã được GVHD phê duyệt)
-
-- **Dữ liệu chính:** [Airline Delay and Cancellation Data, 2009–2018 (`yuanyuwendymu`)](https://www.kaggle.com/datasets/yuanyuwendymu/airline-delay-and-cancellation-data-2009-2018)
-  - Gồm 10 file CSV (`2009.csv` … `2018.csv`), cùng một schema chuẩn US DOT/BTS.
-  - Có đầy đủ **5 cột nguyên nhân delay** (`CARRIER_DELAY`, `WEATHER_DELAY`, `NAS_DELAY`, `SECURITY_DELAY`, `LATE_AIRCRAFT_DELAY`) và **4 mã hủy chuyến** (`A/B/C/D`) xuyên suốt 10 năm.
-- **Dữ liệu tra cứu bổ trợ (< 50 KB):** `airports.csv` (tọa độ Lat/Lon, bang, thành phố) & `airlines.csv` (tên hãng đầy đủ) từ [usdot/flight-delays](https://www.kaggle.com/datasets/usdot/flight-delays).
+Hệ thống lưu trữ, xử lý, phân tích và dự báo tình trạng trễ và hủy chuyến bay nội địa Hoa Kỳ giai đoạn 2009–2018 với quy mô 61,556,964 bản ghi trên nền tảng Apache Hadoop HDFS, Apache Spark 4.2.1 và Streamlit.
 
 ---
 
-## 2. Kiến trúc hệ thống End-to-End
+## 1. Bộ dữ liệu sử dụng
+
+- **Dữ liệu chính:** [Airline Delay and Cancellation Data, 2009–2018](https://www.kaggle.com/datasets/yuanyuwendymu/airline-delay-and-cancellation-data-2009-2018) gồm 10 tệp CSV từ `2009.csv` đến `2018.csv` theo chuẩn thống kê US DOT/BTS, tổng dung lượng 7.1 GB. Dữ liệu bao gồm đầy đủ 5 nhóm nguyên nhân trễ chuyến và 4 mã lý do hủy chuyến xuyên suốt 10 năm.
+- **Dữ liệu tra cứu bổ trợ:** Hai tệp `airports.csv` và `airlines.csv` từ [usdot/flight-delays](https://www.kaggle.com/datasets/usdot/flight-delays) cung cấp tọa độ sân bay và tên đầy đủ của các hãng hàng không.
+
+---
+
+## 2. Kiến trúc hệ thống
 
 ```text
-[CSV 2009-2018 (~7.8 GB) + airports.csv + airlines.csv]
-                         │  (hdfs/load_data.sh)
+[10 tệp CSV 2009–2018 (~7.1 GB) + airports.csv + airlines.csv]
+                         │  hdfs/load_data.sh
                          ▼
-[HDFS Cluster — 1 NameNode + 2 DataNodes, replication = 2]
+[Cụm HDFS — 1 NameNode + 2 DataNode, replication = 2]
   ├── /data/raw/flights/2009.csv ... 2018.csv
   └── /data/raw/lookup/{airports.csv, airlines.csv}
-                         │  (spark/jobs/01_clean.py)
+                         │  spark/jobs/01_clean.py
                          ▼
-[HDFS Clean Layer: /data/clean/flights/ — Parquet partition theo year]
+[Tầng Clean trên HDFS: /data/clean/flights/ — Parquet phân vùng theo year]
           ┌──────────────┴──────────────┐
           ▼                             ▼
 [02_aggregate.py — Spark SQL]   [03_model.py — Spark MLlib]
- • Broadcast Join lookup         • Dự đoán Delay > 15p (LR / RF / GBT)
- • 5 nguyên nhân delay (10 năm)  • Dự đoán Sự kiện nghiêm trọng (>=60p hoặc Hủy)
- • Điểm nóng sân bay/tuyến bay   • K-Means phân cụm rủi ro sân bay
+ • Broadcast Join bảng lookup    • Dự đoán trễ >= 15 phút
+ • Thống kê 5 nguyên nhân trễ    • Dự đoán sự cố nghiêm trọng
+ • Điểm nóng sân bay và tuyến    • So sánh Logistic Regression và GBT
           │                             │
           ▼                             ▼
-[exports/analytics/*.csv]       [exports/models/ + metrics.json]
+[exports/analytics/*.csv]       [exports/models/ + inference_bundle.json]
           └──────────────┬──────────────┘
                          ▼
-      [app/streamlit_app.py — Dashboard & Live Demo]
+      [app/streamlit_app.py — Dashboard và Live Demo]
 ```
 
 ---
 
-## 3. Data Contract (Tầng Clean `/data/clean/flights/`)
+## 3. Data Contract tầng Clean
 
-- Loại bỏ cột rác `Unnamed: 27`, chuẩn hóa tên cột về `snake_case`.
-- Giữ nguyên chuyến hủy (`cancelled == 1`) và chuyển hướng (`diverted == 1`), không drop các bản ghi có `arr_delay` là `null`.
-- Bổ sung các cột dẫn xuất: `year`, `month`, `day_of_week` (ISO `1..7`), `dep_hour` (`0..23`), `is_delayed_15` (`arr_delay >= 15`), `is_severe_event` (`cancelled == 1 OR arr_delay >= 60`).
-- **Quy tắc chống Data Leakage cho ML:** Chỉ sử dụng các trường thông tin biết trước giờ khởi hành (`month`, `day_of_week`, `dep_hour`, `op_carrier`, `origin`, `dest`, `distance`, `crs_elapsed_time` và thống kê lịch sử trên tập train).
-
----
-
-## 4. Khởi động nhanh (Quickstart)
-
-1. Đặt 10 file `2009.csv`–`2018.csv` vào `hdfs/data/kaggle/` và `airports.csv`, `airlines.csv` vào `hdfs/data/lookup/`.
-2. Copy cấu hình Spark theo máy: `cp spark/.env.example spark/.env` (chỉnh theo RAM máy 8 GB hay 16–32 GB).
-3. Khởi động hạ tầng và nạp dữ liệu:
-   ```bash
-   cd hdfs && docker compose up -d && bash load_data.sh
-   cd ../spark && docker compose up -d
-   ```
-4. Chạy smoke test (chi tiết xem thêm tại `hdfs/README.md` và `spark/README.md`).
+- Loại bỏ cột trống thừa `Unnamed: 27` và chuẩn hóa toàn bộ tên cột sang dạng `snake_case`.
+- Định nghĩa schema tường minh bằng `StructType`, ép kiểu chính xác và tách khung giờ khởi hành `dep_hour` từ `0` đến `23`.
+- Giữ nguyên toàn bộ bản ghi hủy chuyến với `cancelled = 1` và chuyển hướng với `diverted = 1`, không xóa nhầm các dòng có `arr_delay` rỗng.
+- Bổ sung các cột dẫn xuất: `year`, `month`, `day_of_month`, `day_of_week`, `dep_hour`, `is_delayed_15` và `is_severe_event` đánh dấu chuyến hủy hoặc trễ từ 60 phút trở lên.
+- **Quy tắc chống rò rỉ dữ liệu cho ML:** Mô hình chỉ sử dụng thông tin biết trước giờ khởi hành gồm `month`, `day_of_week`, `dep_hour`, `op_carrier`, `origin`, `dest`, `distance`, `crs_elapsed_time` và các tỷ lệ trễ lịch sử tính riêng trên tập huấn luyện `2016–2017`.
 
 ---
 
-## 5. Cấu trúc thư mục & Quy trình làm việc nhóm (4 thành viên)
+## 4. Khởi động nhanh
+
+### Bước 1: Chuẩn bị mã nguồn và dữ liệu
+
+```bash
+git clone https://github.com/TienPMT/Big-Data-AFDA.git
+cd Big-Data-AFDA
+cp spark/.env.example spark/.env
+```
+
+Đặt 10 tệp `2009.csv`–`2018.csv` vào `hdfs/data/kaggle/` và hai tệp `airports.csv`, `airlines.csv` vào `hdfs/data/lookup/`. Nếu chạy trên laptop 8 GB RAM, giữ nguyên cấu hình mặc định trong `spark/.env`; nếu máy 16–32 GB RAM, mở comment profile máy trạm để nâng tài nguyên worker.
+
+### Bước 2: Khởi động HDFS và nạp dữ liệu
+
+```bash
+cd hdfs
+docker compose up -d
+bash load_data.sh
+```
+
+### Bước 3: Khởi động Spark và chạy toàn bộ pipeline
+
+```bash
+cd ../spark
+docker compose up -d --build
+```
+
+Chạy lần lượt các job theo hướng dẫn chi tiết trong `spark/README.md`: `00_smoke.py` → `01_clean.py` → `02_aggregate.py` → `03_model.py`.
+
+### Bước 4: Khởi chạy giao diện Dashboard
+
+```bash
+cd ../app
+pip install -r requirements.txt
+streamlit run streamlit_app.py --server.port 8501
+```
+
+Truy cập giao diện tại `http://localhost:8501`.
+
+---
+
+## 5. Kết quả Core PoC đã kiểm chứng
+
+- **ETL toàn bộ 2009–2018:** Xử lý sạch **61,556,964** chuyến bay; tỷ lệ trễ từ 15 phút là **18.80%**, tỷ lệ hủy chuyến là **1.58%**, sự kiện nghiêm trọng chiếm **7.18%**.
+- **Hiệu quả nén lưu trữ trên HDFS:** Dữ liệu giảm từ **7.1 GB** CSV gốc xuống **1.4 GB** Snappy Parquet, tiết kiệm gần 5 lần dung lượng.
+- **Phân tích nguyên nhân trễ:** Máy bay chặng trước đến trễ chiếm **39.98%**, lỗi nội bộ hãng chiếm **30.60%**, không lưu NAS chiếm **24.73%**, thời tiết chiếm **4.56%** và an ninh chiếm **0.13%**.
+- **Huấn luyện MLlib trên tập Train 2016–2017 và Test 2018:** Logistic Regression đạt ROC-AUC **0.6363** cho bài toán trễ 15 phút và **0.6585** cho bài toán sự cố nghiêm trọng, nhỉnh hơn nhẹ so với cấu hình cơ sở của GBTClassifier.
+
+---
+
+## 6. Cấu trúc thư mục và quy trình làm việc nhóm
 
 ```text
-AFDA/
-├── hdfs/               # Docker Compose HDFS (1 NameNode + 2 DataNode) & script nạp liệu
-├── spark/              # Docker Compose Spark 4.2.1 (1 Master + 2 Worker) & PySpark jobs
-├── app/                # Streamlit Dashboard & Live Demo
-├── exports/            # Dữ liệu mẫu (sample_clean.parquet), CSV analytics & model artifacts
-└── docs/               # Tài liệu báo cáo & slide (local/gitignored raw files)
+Big-Data-AFDA/
+├── hdfs/               # Cụm Docker HDFS và script nạp dữ liệu
+├── spark/              # Dockerfile, Compose Spark 4.2.1 và các job PySpark
+├── app/                # Giao diện Streamlit và bộ suy luận MLlib
+├── exports/            # Dữ liệu mẫu, CSV tổng hợp và metrics đầu ra
+└── docs/               # Thư mục lưu tài liệu báo cáo và slide
 ```
 
-Quy trình Git theo 4 nhánh chức năng:
-- `feat/infra-benchmark`: Hạ tầng Docker, Benchmark CSV vs Parquet & Spark vs Pandas.
-- `feat/analytics`: Spark SQL phân tích nguyên nhân delay, điểm nóng & sự kiện cực đoan (`02_aggregate.py`).
-- `feat/ml-models`: Spark MLlib dự đoán trễ chuyến, sự kiện nghiêm trọng & K-Means (`03_model.py`).
-- `feat/dashboard-report`: Streamlit Dashboard tương tác (`app/`) + Báo cáo Word & Slide PPT.
+Thành viên phát triển tính năng mới trên nhánh riêng và mở Pull Request về `main`:
+- `feat/infra-benchmark`: Hoàn thiện hạ tầng, benchmark hiệu năng CSV so với Parquet và Spark so với Pandas.
+- `feat/analytics`: Đào sâu phân tích Spark SQL, hiệu ứng trễ dây chuyền và rút ra khuyến nghị ứng dụng.
+- `feat/ml-models`: Mở rộng thuật toán Random Forest, tinh chỉnh siêu tham số và bổ sung K-Means phân cụm sân bay.
+- `feat/dashboard-report`: Nâng cấp giao diện Dashboard, tổng hợp báo cáo Word và slide trình chiếu.
