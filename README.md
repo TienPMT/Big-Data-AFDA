@@ -76,7 +76,7 @@ cd ../spark
 docker compose up -d --build
 ```
 
-Chạy lần lượt các job theo hướng dẫn chi tiết trong `spark/README.md`: `00_smoke.py` → `01_clean.py` → `02_aggregate.py` → `03_model.py`.
+Chạy lần lượt các job theo hướng dẫn chi tiết trong `spark/README.md`: `00_smoke.py` → `01_clean.py` → `02_aggregate.py` → `03_model.py` → `04_benchmark.py` (so sánh Spark Parquet, Spark CSV thô và Pandas).
 
 ### Bước 4: Khởi chạy giao diện Dashboard
 
@@ -96,6 +96,7 @@ Truy cập giao diện tại `http://localhost:8501`.
 - **Hiệu quả nén lưu trữ trên HDFS:** Dữ liệu giảm từ **7.1 GB** CSV gốc xuống **1.4 GB** Snappy Parquet, tiết kiệm gần 5 lần dung lượng.
 - **Phân tích nguyên nhân trễ:** Máy bay chặng trước đến trễ chiếm **39.98%**, lỗi nội bộ hãng chiếm **30.60%**, không lưu NAS chiếm **24.73%**, thời tiết chiếm **4.56%** và an ninh chiếm **0.13%**.
 - **Huấn luyện MLlib trên tập Train 2016–2017 và Test 2018:** Logistic Regression đạt ROC-AUC **0.6363** cho bài toán trễ 15 phút và **0.6585** cho bài toán sự cố nghiêm trọng, nhỉnh hơn nhẹ so với cấu hình cơ sở của GBTClassifier.
+- **Benchmark trên cùng dữ liệu 2018 (7,213,446 dòng, sau warm-up, cụm 2 worker × 2 core × 1 GB):** Spark đọc Snappy Parquet nhanh hơn Spark đọc CSV thô **9.6 lần** khi đếm dòng và **8.4 lần** khi nhóm tỷ lệ trễ theo hãng/năm; Parquet chỉ chiếm **0.179 GB** so với **0.893 GB** CSV (nén gần 5 lần). Pandas đọc 2018.csv theo chunk tốn **14.22 s / 13.31 s** với đỉnh RAM **727 MB**, chậm hơn Spark đọc Parquet **33.9 lần / 9.9 lần**; đọc trọn file một lần còn bị OOM-kill trên Docker VM 3.5 GB.
 
 ---
 
@@ -111,7 +112,7 @@ Big-Data-AFDA/
 ```
 
 Thành viên phát triển tính năng mới trên nhánh riêng và mở Pull Request về `main`:
-- `feat/infra-benchmark`: Hoàn thiện hạ tầng, benchmark hiệu năng CSV so với Parquet và Spark so với Pandas.
+- `feature/infra-benchmark`: Hoàn thiện hạ tầng, benchmark hiệu năng CSV so với Parquet và Spark so với Pandas.
 - `feat/analytics`: Đào sâu phân tích Spark SQL, hiệu ứng trễ dây chuyền và rút ra khuyến nghị ứng dụng.
 - `feat/ml-models`: Mở rộng thuật toán Random Forest, tinh chỉnh siêu tham số và bổ sung K-Means phân cụm sân bay.
 - `feat/dashboard-report`: Nâng cấp giao diện Dashboard, tổng hợp báo cáo Word và slide trình chiếu.

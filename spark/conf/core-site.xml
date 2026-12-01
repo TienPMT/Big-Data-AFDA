@@ -6,4 +6,10 @@
     <name>fs.defaultFS</name>
     <value>hdfs://namenode:9000</value>
   </property>
+  <!-- Cụm chỉ có 2 DataNode: buộc Spark ghi với replication=2.
+       Mặc định Hadoop client là 3, khiến mọi file Spark ghi ra bị under-replicated. -->
+  <property>
+    <name>dfs.replication</name>
+    <value>2</value>
+  </property>
 </configuration>
