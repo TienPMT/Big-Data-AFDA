@@ -6,7 +6,7 @@ ra thư mục chung `../exports` (mount vào `/opt/spark/work-dir/exports`).
 
 | Thành phần | Cổng host | Địa chỉ |
 |---|---|---|
-| Spark Master UI | 8080 | http://localhost:8080 |
+| Spark Master UI | 8080 (hoặc `SPARK_MASTER_UI_PORT`) | http://localhost:8080 |
 | Worker 1 / 2 UI | 8081 / 8082 | http://localhost:8081, :8082 |
 | Cluster RPC | 7077 | spark://localhost:7077 |
 | App UI (job đang chạy) | 4040 | http://localhost:4040 |
@@ -16,6 +16,7 @@ ra thư mục chung `../exports` (mount vào `/opt/spark/work-dir/exports`).
 Copy `spark/.env.example` thành `spark/.env` (file `.env` đã nằm trong `.gitignore`):
 - **Laptop 8 GB RAM:** giữ mặc định (`SPARK_WORKER_CORES=2`, `SPARK_WORKER_MEMORY=1g`).
 - **Máy 16–32 GB RAM:** nâng lên `SPARK_WORKER_CORES=4`, `SPARK_WORKER_MEMORY=4g`.
+- Nếu cổng `8080` trên Windows đang bận, thêm `SPARK_MASTER_UI_PORT=8088` vào `spark/.env`.
 
 > **Lưu ý cổng 8082:** Kiểm tra không có tiến trình nào chiếm cổng `8082` trước khi bật `spark-worker-2`.
 
