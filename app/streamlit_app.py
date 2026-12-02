@@ -30,6 +30,14 @@ PALETTE = {
 }
 HEAT_SCALE = ["#FEF3C7", "#F59E0B", "#DC2626"]
 NAVY_SCALE = ["#EFF6FF", "#93C5FD", "#1D4ED8", "#0F2942"]
+CLUSTER_COLOR_MAP = {
+    "Rất ổn định": "#059669",
+    "Ổn định": "#10B981",
+    "Ổn định — Ít trễ": "#059669",
+    "Rủi ro trung bình": "#D97706",
+    "Rủi ro cao": "#EA580C",
+    "Điểm nóng tắc nghẽn": "#DC2626",
+}
 
 DOW_LABELS = {
     1: "Thứ 2",
@@ -48,6 +56,35 @@ CAUSE_ITEMS = [
     ("weather_delay_min", "Thời tiết bất lợi"),
     ("security_delay_min", "Kiểm tra an ninh"),
 ]
+
+REASON_VI_MAP = {
+    "A": "Nội bộ hãng (A)",
+    "B": "Thời tiết (B)",
+    "C": "Không lưu NAS (C)",
+    "D": "An ninh (D)",
+    "Carrier": "Nội bộ hãng (A)",
+    "Weather": "Thời tiết (B)",
+    "National Air System (NAS)": "Không lưu NAS (C)",
+    "Security": "An ninh (D)",
+    "Unknown": "Khác",
+}
+
+MODEL_LABELS = {
+    "logistic_regression": "Logistic Regression",
+    "random_forest": "Random Forest",
+    "gbt": "GBTClassifier",
+}
+
+BENCH_METHOD_VI = {
+    "spark_parquet": "Spark + Snappy Parquet",
+    "spark_raw_csv": "Spark + CSV thô",
+    "pandas_raw_csv": "Pandas + CSV thô",
+}
+
+BENCH_TASK_VI = {
+    "count_rows": "Đọc và đếm tổng số dòng",
+    "delay_rate_by_carrier_year": "Nhóm tính tỷ lệ trễ theo hãng & năm",
+}
 
 FEATURE_VI_MAP = {
     "origin_hour_rate": "Tắc nghẽn sân bay đi theo giờ",
@@ -182,32 +219,45 @@ h1, h2, h3 {
 )
 
 
-def style_plotly(fig: go.Figure, height: int = 380) -> go.Figure:
-    """Apply clean Swiss-style aviation theme to Plotly figures."""
-    fig.update_layout(
-        height=height,
-        font=dict(family="Fira Sans, sans-serif", color="#0F172A", size=12),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=16, r=16, t=42, b=24),
-        title=dict(font=dict(size=15, color="#0F2942")),
-        hoverlabel=dict(bgcolor="#FFFFFF", bordercolor="#CBD5E1", font=dict(color="#0F172A")),
-    )
+def style_plotly(fig: go.Figure, height: int = 380, top_legend: bool = False) -> go.Figure:
+    """Apply clean Swiss-style aviation theme to Plotly figures without title/legend overlap."""
+    top_margin = 76 if top_legend else 46
+    layout_kwargs: dict = {
+        "height": height,
+        "font": dict(family="Fira Sans, sans-serif", color="#0F172A", size=12),
+        "paper_bgcolor": "rgba(0,0,0,0)",
+        "plot_bgcolor": "rgba(0,0,0,0)",
+        "margin": dict(l=16, r=16, t=top_margin, b=24),
+        "title": dict(font=dict(size=15, color="#0F2942"), y=0.97, yanchor="top"),
+        "hoverlabel": dict(bgcolor="#FFFFFF", bordercolor="#CBD5E1", font=dict(color="#0F172A")),
+    }
+    if top_legend:
+        layout_kwargs["legend"] = dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="left",
+            x=0,
+            title_text="",
+        )
+    fig.update_layout(**layout_kwargs)
     fig.update_xaxes(showgrid=False, linecolor="#CBD5E1")
     fig.update_yaxes(gridcolor="#F1F5F9", zeroline=False)
     return fig
 
 
 def translate_feature(raw_name: str) -> str:
+    """Translate raw Spark MLlib feature names into natural Vietnamese."""
     if raw_name in FEATURE_VI_MAP:
         return FEATURE_VI_MAP[raw_name]
     if raw_name.startswith("month_str="):
         return f"Tháng {raw_name.split('=', 1)[1]}"
     if raw_name.startswith("dow_str="):
-        d = int(raw_name.split("=", 1)[1])
-        return DOW_LABELS.get(d, raw_name)
+        val = raw_name.split("=", 1)[1]
+        return DOW_LABELS.get(int(val), raw_name) if val.isdigit() else raw_name
     if raw_name.startswith("hour_str="):
-        return f"Khung {int(raw_name.split('=', 1)[1]):02d}:00"
+        val = raw_name.split("=", 1)[1]
+        return f"Khung {int(val):02d}:00" if val.isdigit() else raw_name
     if raw_name.startswith("op_carrier="):
         return f"Hãng bay {raw_name.split('=', 1)[1]}"
     return raw_name
@@ -240,6 +290,48 @@ def render_risk_card(title: str, res: dict) -> None:
     )
 
 
+def format_display_cols(
+    df: pd.DataFrame,
+    int_cols: tuple[str, ...] | list[str] = (),
+    pct_cols: tuple[str, ...] | list[str] = (),
+    float_cols: tuple[str, ...] | list[str] = (),
+) -> pd.DataFrame:
+    """Format integer, percentage, and 2-decimal float columns cleanly for Vietnamese tables."""
+    out = df.copy()
+    for col in int_cols:
+        if col in out.columns:
+            out[col] = out[col].map(lambda v: f"{int(round(float(v))):,}" if pd.notna(v) else "—")
+    for col in pct_cols:
+        if col in out.columns:
+            out[col] = out[col].map(lambda v: f"{float(v):.2f}%" if pd.notna(v) else "—")
+    for col in float_cols:
+        if col in out.columns:
+            out[col] = out[col].map(lambda v: f"{float(v):.2f}" if pd.notna(v) else "—")
+    return out
+
+
+def format_airport_table(df: pd.DataFrame, include_cluster: bool = False) -> pd.DataFrame:
+    """Prepare Vietnamese-labeled airport ranking table."""
+    cols = ["origin", "city", "state", "total_flights", "pct_delayed_15", "pct_severe_event"]
+    rename_map = {
+        "origin": "Mã sân bay",
+        "city": "Thành phố",
+        "state": "Bang",
+        "total_flights": "Tổng chuyến bay",
+        "pct_delayed_15": "Tỷ lệ trễ ≥ 15p (%)",
+        "pct_severe_event": "Sự cố nghiêm trọng (%)",
+    }
+    if include_cluster and "cluster_label" in df.columns:
+        cols.append("cluster_label")
+        rename_map["cluster_label"] = "Nhóm rủi ro"
+    out = df[cols].rename(columns=rename_map)
+    return format_display_cols(
+        out,
+        int_cols=["Tổng chuyến bay"],
+        pct_cols=["Tỷ lệ trễ ≥ 15p (%)", "Sự cố nghiêm trọng (%)"],
+    )
+
+
 @st.cache_data
 def load_analytics_data() -> dict[str, pd.DataFrame]:
     names = [
@@ -261,6 +353,16 @@ def load_analytics_data() -> dict[str, pd.DataFrame]:
 
 
 @st.cache_data
+def load_optional_csv(name: str) -> pd.DataFrame | None:
+    """Load an optional Phase-B CSV safely without raising if not generated yet."""
+    path = ANALYTICS_DIR / f"{name}.csv"
+    if not path.exists():
+        return None
+    df = pd.read_csv(path)
+    return df if len(df) > 0 else None
+
+
+@st.cache_data
 def load_model_artifacts() -> tuple[dict, dict]:
     metrics_path = MODELS_DIR / "metrics.json"
     bundle_path = MODELS_DIR / "inference_bundle.json"
@@ -269,6 +371,805 @@ def load_model_artifacts() -> tuple[dict, dict]:
     with open(metrics_path, "r", encoding="utf-8") as f:
         metrics = json.load(f)
     return metrics, load_inference_bundle(bundle_path)
+
+
+def render_tab_overview(
+    kpi_f: pd.DataFrame,
+    airports_df: pd.DataFrame,
+    clusters_df: pd.DataFrame | None,
+    extreme_df: pd.DataFrame | None,
+    year_range: tuple[int, int],
+    min_airport_flights: int,
+) -> None:
+    """Render Tab 1: Toàn cảnh, bản đồ rủi ro, phân cụm sân bay và ngày cực đoan."""
+    tot_flights = int(kpi_f["total_flights"].sum())
+    tot_cancelled = int(kpi_f["cancelled_flights"].sum())
+    tot_delayed = int(kpi_f["delayed_15_flights"].sum())
+    tot_severe = int(kpi_f["severe_event_flights"].sum())
+    non_cancelled = max(tot_flights - tot_cancelled, 1)
+
+    pct_del = tot_delayed * 100 / non_cancelled
+    pct_can = tot_cancelled * 100 / max(tot_flights, 1)
+    pct_sev = tot_severe * 100 / max(tot_flights, 1)
+
+    st.markdown(
+        f"""
+        <div class="afda-kpi-row">
+          <div class="afda-kpi">
+            <div class="afda-kpi-label">Tổng chuyến bay ({year_range[0]}–{year_range[1]})</div>
+            <div class="afda-kpi-val">{tot_flights:,}</div>
+            <div class="afda-kpi-sub">Dữ liệu sạch trên HDFS</div>
+          </div>
+          <div class="afda-kpi">
+            <div class="afda-kpi-label">Tỷ lệ trễ từ 15 phút trở lên</div>
+            <div class="afda-kpi-val">{pct_del:.2f}%</div>
+            <div class="afda-kpi-sub">{tot_delayed:,} chuyến bị trễ</div>
+          </div>
+          <div class="afda-kpi">
+            <div class="afda-kpi-label">Tỷ lệ hủy chuyến</div>
+            <div class="afda-kpi-val">{pct_can:.2f}%</div>
+            <div class="afda-kpi-sub">{tot_cancelled:,} chuyến bị hủy</div>
+          </div>
+          <div class="afda-kpi">
+            <div class="afda-kpi-label">Sự cố nghiêm trọng (Hủy hoặc ≥ 60p)</div>
+            <div class="afda-kpi-val">{pct_sev:.2f}%</div>
+            <div class="afda-kpi-sub">{tot_severe:,} chuyến ảnh hưởng nặng</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    peak_yr = kpi_f.loc[kpi_f["pct_delayed_15"].idxmax()]
+    st.markdown(
+        f'<p class="afda-insight"><strong>Nhận định chính:</strong> Giai đoạn {year_range[0]}–{year_range[1]} ghi nhận gần 1/5 số chuyến bay đến trễ từ 15 phút trở lên; '
+        f'năm căng thẳng nhất là <strong>{int(peak_yr["year"])}</strong> ({peak_yr["pct_delayed_15"]:.2f}% trễ, {peak_yr["pct_severe_event"]:.2f}% sự cố nghiêm trọng).</p>',
+        unsafe_allow_html=True,
+    )
+
+    # Interactive State filter + Map metric selector
+    base_ap = airports_df.copy()
+    has_clusters = clusters_df is not None and {"origin", "cluster_label"}.issubset(clusters_df.columns)
+    if has_clusters:
+        cluster_cols = [c for c in ["origin", "cluster_id", "cluster_label"] if c in clusters_df.columns]
+        base_ap = base_ap.merge(clusters_df[cluster_cols].drop_duplicates("origin"), on="origin", how="left")
+
+    all_states = sorted(base_ap["state"].dropna().astype(str).unique().tolist())
+    c_ctrl1, c_ctrl2 = st.columns([1.6, 1.0])
+    with c_ctrl1:
+        map_options = ["pct_delayed_15", "pct_severe_event"]
+        if has_clusters:
+            map_options.append("cluster_label")
+        map_labels = {
+            "pct_delayed_15": "Tỷ lệ trễ ≥ 15 phút (%)",
+            "pct_severe_event": "Tỷ lệ sự cố nghiêm trọng (%)",
+            "cluster_label": "Nhóm cụm rủi ro (K-Means)",
+        }
+        map_metric = st.radio(
+            "Chỉ số hiển thị trên bản đồ sân bay",
+            options=map_options,
+            format_func=lambda x: map_labels[x],
+            horizontal=True,
+        )
+    with c_ctrl2:
+        selected_states = st.multiselect(
+            "Lọc theo Bang của Hoa Kỳ (để trống = tất cả)",
+            options=all_states,
+            default=[],
+            placeholder="Ví dụ: CA, TX, IL, NY...",
+        )
+
+    ap_map = base_ap[
+        (base_ap["total_flights"] >= min_airport_flights)
+        & base_ap["latitude"].notna()
+        & base_ap["longitude"].notna()
+    ].copy()
+    if selected_states:
+        ap_map = ap_map[ap_map["state"].astype(str).isin(selected_states)]
+
+    if ap_map.empty:
+        st.info("Không có sân bay nào khớp với ngưỡng chuyến bay và bộ lọc Bang đang chọn.")
+    else:
+        geo_labels = {
+            "origin": "Mã sân bay",
+            "city": "Thành phố",
+            "state": "Bang",
+            "total_flights": "Tổng chuyến bay",
+            "pct_delayed_15": "Tỷ lệ trễ ≥ 15p (%)",
+            "pct_severe_event": "Sự cố nghiêm trọng (%)",
+            "cluster_label": "Nhóm rủi ro (K-Means)",
+        }
+        hover_cols = {
+            "origin": True,
+            "city": True,
+            "state": True,
+            "total_flights": ":,",
+            "pct_delayed_15": ":.2f",
+            "pct_severe_event": ":.2f",
+            "latitude": False,
+            "longitude": False,
+        }
+        if map_metric == "cluster_label":
+            ap_map_plot = ap_map.dropna(subset=["cluster_label"]).copy()
+            if ap_map_plot.empty:
+                st.info("Chưa có dữ liệu phân cụm cho các sân bay khớp với bộ lọc hiện tại.")
+                fig_geo = None
+            else:
+                fig_geo = px.scatter_geo(
+                    ap_map_plot,
+                    lat="latitude",
+                    lon="longitude",
+                    size="total_flights",
+                    color="cluster_label",
+                    hover_name="airport_name",
+                    hover_data=hover_cols,
+                    color_discrete_map=CLUSTER_COLOR_MAP,
+                    labels=geo_labels,
+                    size_max=34,
+                    scope="usa",
+                    title=f"Phân cụm rủi ro tại {len(ap_map_plot)} sân bay chính (≥ {min_airport_flights:,} chuyến)",
+                )
+                style_plotly(fig_geo, height=470, top_legend=True)
+        else:
+            fig_geo = px.scatter_geo(
+                ap_map,
+                lat="latitude",
+                lon="longitude",
+                size="total_flights",
+                color=map_metric,
+                hover_name="airport_name",
+                hover_data=hover_cols,
+                color_continuous_scale=HEAT_SCALE,
+                labels=geo_labels,
+                size_max=34,
+                scope="usa",
+                title=f"Bản đồ mức độ rủi ro tại {len(ap_map)} sân bay chính (≥ {min_airport_flights:,} chuyến)",
+            )
+            style_plotly(fig_geo, height=450)
+
+        if fig_geo is not None:
+            fig_geo.update_geos(
+                bgcolor="rgba(0,0,0,0)",
+                landcolor="#F1F5F9",
+                lakecolor="#FFFFFF",
+                subunitcolor="#CBD5E1",
+                countrycolor="#94A3B8",
+            )
+            fig_geo.update_layout(margin=dict(l=0, r=0, t=58 if map_metric == "cluster_label" else 44, b=0))
+            st.plotly_chart(fig_geo, width="stretch")
+
+    # Yearly trend chart with fixed margin so title never overlaps legend
+    fig_trend = go.Figure()
+    fig_trend.add_trace(
+        go.Scatter(
+            x=kpi_f["year"],
+            y=kpi_f["pct_delayed_15"],
+            name="Trễ ≥ 15 phút (%)",
+            mode="lines+markers+text",
+            text=[f"{v:.1f}%" for v in kpi_f["pct_delayed_15"]],
+            textposition="top center",
+            line=dict(color=PALETTE["navy"], width=3),
+            hovertemplate="Năm %{x}<br>Trễ ≥ 15p: %{y:.2f}%<extra></extra>",
+        )
+    )
+    fig_trend.add_trace(
+        go.Scatter(
+            x=kpi_f["year"],
+            y=kpi_f["pct_severe_event"],
+            name="Sự cố nghiêm trọng (%)",
+            mode="lines+markers",
+            line=dict(color=PALETTE["red"], width=2.5),
+            hovertemplate="Năm %{x}<br>Sự cố nghiêm trọng: %{y:.2f}%<extra></extra>",
+        )
+    )
+    fig_trend.update_xaxes(title_text="Năm", dtick=1)
+    fig_trend.update_yaxes(title_text="Tỷ lệ (%)", range=[0, max(float(kpi_f["pct_delayed_15"].max()) + 6.0, 26.0)])
+    style_plotly(fig_trend, height=340, top_legend=True)
+    fig_trend.update_layout(title="Diễn biến tỷ lệ trễ và sự cố nghiêm trọng theo năm")
+    st.plotly_chart(fig_trend, width="stretch")
+
+    if not ap_map.empty:
+        with st.expander("Xem bảng xếp hạng Top 15 sân bay bận rộn và trễ nhiều nhất"):
+            c_ap1, c_ap2 = st.columns(2)
+            with c_ap1:
+                st.caption("Top 15 sân bay có sản lượng cao nhất")
+                st.dataframe(
+                    format_airport_table(ap_map.nlargest(15, "total_flights"), include_cluster=has_clusters),
+                    width="stretch",
+                    hide_index=True,
+                )
+            with c_ap2:
+                st.caption("Top 15 sân bay có tỷ lệ trễ ≥ 15p cao nhất")
+                st.dataframe(
+                    format_airport_table(ap_map.nlargest(15, "pct_delayed_15"), include_cluster=has_clusters),
+                    width="stretch",
+                    hide_index=True,
+                )
+
+    # Phase B optional: K-Means Airport Clusters summary
+    with st.expander("Phân cụm rủi ro sân bay bằng K-Means (dữ liệu mở rộng)", expanded=has_clusters):
+        if not has_clusters:
+            st.caption(
+                "Chưa có tệp `exports/analytics/airport_clusters.csv`. "
+                "Bảng phân cụm sẽ tự động hiển thị sau khi chạy `03_cluster_airports.py`."
+            )
+        else:
+            cl_view = clusters_df.copy()
+            if selected_states and "state" in cl_view.columns:
+                cl_view = cl_view[cl_view["state"].astype(str).isin(selected_states)]
+            if cl_view.empty:
+                st.info("Không có sân bay thuộc cụm nào trong Bang đã chọn.")
+            else:
+                grp_cols = ["cluster_id", "cluster_label"] if "cluster_id" in cl_view.columns else ["cluster_label"]
+                summary_cl = (
+                    cl_view.groupby(grp_cols, as_index=False)
+                    .agg(
+                        so_san_bay=("origin", "count"),
+                        tb_chuyen_bay=("total_flights", "mean"),
+                        tb_tre_15=("pct_delayed_15", "mean"),
+                        tb_nghiem_trong=("pct_severe_event", "mean"),
+                        tb_huy=("pct_cancelled", "mean"),
+                    )
+                    .sort_values(grp_cols[0])
+                )
+                summary_cl = summary_cl.rename(columns={
+                    "cluster_label": "Nhóm rủi ro",
+                    "so_san_bay": "Số sân bay",
+                    "tb_chuyen_bay": "TB chuyến bay",
+                    "tb_tre_15": "TB trễ ≥ 15p (%)",
+                    "tb_nghiem_trong": "TB sự cố nặng (%)",
+                    "tb_huy": "TB tỷ lệ hủy (%)",
+                }).drop(columns=[c for c in ["cluster_id"] if c in summary_cl.columns])
+                st.dataframe(
+                    format_display_cols(
+                        summary_cl,
+                        int_cols=("Số sân bay", "TB chuyến bay"),
+                        pct_cols=("TB trễ ≥ 15p (%)", "TB sự cố nặng (%)", "TB tỷ lệ hủy (%)"),
+                    ),
+                    width="stretch",
+                    hide_index=True,
+                )
+
+    # Phase B optional: Top 10 Extreme Days
+    with st.expander("Top 10 ngày sự kiện thời tiết & gián đoạn cực đoan", expanded=extreme_df is not None):
+        if extreme_df is None:
+            st.caption(
+                "Chưa có tệp `exports/analytics/extreme_days.csv`. "
+                "Bảng Top 10 ngày cực đoan sẽ tự động hiển thị sau khi cập nhật từ nhánh `feat/analytics`."
+            )
+        else:
+            ex = extreme_df.copy()
+            if "fl_date" in ex.columns:
+                parsed = pd.to_datetime(ex["fl_date"], errors="coerce")
+                ex = ex[parsed.isna() | ((parsed.dt.year >= year_range[0]) & (parsed.dt.year <= year_range[1]))].copy()
+            sort_col = "pct_severe_event" if "pct_severe_event" in ex.columns else "pct_cancelled"
+            ex_top = ex.nlargest(10, sort_col).copy()
+            if "dominant_cancel_reason" in ex_top.columns:
+                ex_top["dominant_cancel_reason"] = (
+                    ex_top["dominant_cancel_reason"].astype(str).map(lambda x: REASON_VI_MAP.get(x, x))
+                )
+            rename_ex = {
+                "fl_date": "Ngày bay",
+                "total_flights": "Tổng chuyến",
+                "cancelled_flights": "Chuyến hủy",
+                "severe_event_flights": "Sự cố nặng",
+                "pct_cancelled": "Tỷ lệ hủy (%)",
+                "pct_severe_event": "Tỷ lệ sự cố nặng (%)",
+                "weather_delay_min": "Phút trễ thời tiết",
+                "dominant_cancel_reason": "Lý do hủy chính",
+            }
+            keep_ex = [c for c in rename_ex if c in ex_top.columns]
+            ex_show = format_display_cols(
+                ex_top[keep_ex].rename(columns=rename_ex),
+                int_cols=("Tổng chuyến", "Chuyến hủy", "Sự cố nặng", "Phút trễ thời tiết"),
+                pct_cols=("Tỷ lệ hủy (%)", "Tỷ lệ sự cố nặng (%)"),
+            )
+            st.dataframe(ex_show, width="stretch", hide_index=True)
+
+
+def render_tab_causes(
+    causes_f: pd.DataFrame,
+    heatmap_df: pd.DataFrame,
+    airlines_df: pd.DataFrame,
+    cancel_f: pd.DataFrame,
+    domino_df: pd.DataFrame | None,
+    year_range: tuple[int, int],
+) -> None:
+    """Render Tab 2: Nguyên nhân, giờ bay, hiệu ứng domino và so sánh hãng bay."""
+    view_mode = st.radio(
+        "Chế độ xem",
+        options=["causes_hours", "airlines_seasons"],
+        format_func=lambda x: "5 nguyên nhân & Khung giờ bay" if x == "causes_hours" else "So sánh hãng bay & Mùa vụ hủy chuyến",
+        horizontal=True,
+        label_visibility="collapsed",
+    )
+
+    if view_mode == "causes_hours":
+        cause_totals = [
+            {"Nguyên nhân": label, "Phút": float(causes_f[col].sum())}
+            for col, label in CAUSE_ITEMS
+        ]
+        c_df = pd.DataFrame(cause_totals)
+        c_df["Tỷ trọng (%)"] = (c_df["Phút"] * 100.0 / max(c_df["Phút"].sum(), 1.0)).round(2)
+        c_df = c_df.sort_values("Tỷ trọng (%)")
+
+        top_cause = c_df.iloc[-1]
+        st.markdown(
+            f'<p class="afda-insight"><strong>Nguyên nhân số 1:</strong> <strong>{top_cause["Nguyên nhân"]}</strong> chiếm tới '
+            f'<strong>{top_cause["Tỷ trọng (%)"]:.1f}%</strong> tổng thời gian trễ — cho thấy hiệu ứng trễ dây chuyền từ sáng đến chiều là nút thắt lớn nhất.</p>',
+            unsafe_allow_html=True,
+        )
+
+        fig_c = px.bar(
+            c_df,
+            x="Tỷ trọng (%)",
+            y="Nguyên nhân",
+            orientation="h",
+            text=[f"{v:.1f}%" for v in c_df["Tỷ trọng (%)"]],
+            title=f"Cơ cấu 5 nguyên nhân gây trễ chuyến ({year_range[0]}–{year_range[1]})",
+            color_discrete_sequence=[PALETTE["navy"]],
+            hover_data={"Phút": ":,.0f"},
+        )
+        fig_c.update_traces(textposition="outside")
+        fig_c.update_xaxes(range=[0, max(float(c_df["Tỷ trọng (%)"].max()) + 8.0, 48.0)])
+        style_plotly(fig_c, height=300)
+        st.plotly_chart(fig_c, width="stretch")
+
+        hm_pivot = heatmap_df.pivot(index="day_of_week", columns="dep_hour", values="pct_delayed_15")
+        hm_pivot.index = [DOW_LABELS.get(int(i), str(i)) for i in hm_pivot.index]
+        fig_hm = px.imshow(
+            hm_pivot,
+            aspect="auto",
+            color_continuous_scale=HEAT_SCALE,
+            labels={"x": "Giờ khởi hành dự kiến (00h–23h)", "y": "Ngày trong tuần", "color": "Trễ ≥ 15p (%)"},
+            title="Tỷ lệ trễ theo Thứ × Giờ khởi hành (Khung 05h–08h sáng ổn định nhất; tắc nghẽn dồn vào 17h–21h)",
+        )
+        fig_hm.update_xaxes(dtick=1)
+        style_plotly(fig_hm, height=350)
+        st.plotly_chart(fig_hm, width="stretch")
+
+        # Phase B optional: Domino hourly curve
+        st.subheader("Diễn biến hiệu ứng trễ dây chuyền (Domino) theo giờ trong ngày")
+        if domino_df is None:
+            st.caption(
+                "Chưa có tệp `exports/analytics/domino_hourly.csv`. "
+                "Biểu đồ hiệu ứng domino 05h–22h sẽ tự động hiển thị sau khi cập nhật từ nhánh `feat/analytics`."
+            )
+        else:
+            dom = domino_df.sort_values("dep_hour").copy()
+            dom_plot = dom[(dom["dep_hour"] >= 5) & (dom["dep_hour"] <= 22)] if (dom["dep_hour"] >= 5).any() else dom
+            fig_dom = go.Figure()
+            line_specs = [
+                ("avg_late_aircraft_min", "Máy bay chặng trước đến trễ (phút)", PALETTE["red"], 3),
+                ("avg_carrier_min", "Lỗi nội bộ hãng (phút)", PALETTE["navy"], 2.2),
+                ("avg_nas_min", "Hệ thống không lưu NAS (phút)", PALETTE["blue"], 2),
+                ("avg_weather_min", "Thời tiết (phút)", PALETTE["amber"], 1.8),
+            ]
+            for col_name, label_vi, color_hex, width_px in line_specs:
+                if col_name in dom_plot.columns:
+                    fig_dom.add_trace(
+                        go.Scatter(
+                            x=dom_plot["dep_hour"],
+                            y=dom_plot[col_name],
+                            name=label_vi,
+                            mode="lines+markers",
+                            line=dict(color=color_hex, width=width_px),
+                            hovertemplate=f"Khung %{{x:02d}}:00<br>{label_vi}: %{{y:.2f}} phút<extra></extra>",
+                        )
+                    )
+            fig_dom.update_xaxes(title_text="Giờ khởi hành dự kiến (05h–22h)", dtick=1)
+            fig_dom.update_yaxes(title_text="Phút trễ trung bình mỗi chuyến")
+            style_plotly(fig_dom, height=360, top_legend=True)
+            fig_dom.update_layout(title="Hiệu ứng Domino theo giờ: Trễ do tàu bay chặng trước tăng mạnh từ sáng đến tối")
+            st.plotly_chart(fig_dom, width="stretch")
+
+    else:
+        airline_opts = airlines_df.sort_values("total_flights", ascending=False)
+        airline_label_map = {
+            r["op_carrier"]: f"{r['op_carrier']} — {r['airline_name']}"
+            for _, r in airline_opts.iterrows()
+        }
+        selected_airlines = st.multiselect(
+            "Lọc theo Hãng hàng không (để trống = hiển thị 12 hãng sản lượng cao nhất)",
+            options=list(airline_label_map.keys()),
+            default=[],
+            format_func=lambda k: airline_label_map[k],
+            placeholder="Chọn một hoặc nhiều hãng để đối chiếu...",
+        )
+
+        if selected_airlines:
+            al_view = airlines_df[airlines_df["op_carrier"].isin(selected_airlines)].sort_values("pct_delayed_15")
+            chart_title = f"Tỷ lệ trễ ≥ 15 phút của {len(al_view)} hãng hàng không đã chọn"
+        else:
+            al_view = airlines_df.nlargest(12, "total_flights").sort_values("pct_delayed_15")
+            chart_title = "Tỷ lệ trễ ≥ 15 phút của 12 hãng bay có sản lượng cao nhất"
+
+        st.markdown(
+            '<p class="afda-insight"><strong>So sánh các hãng bay:</strong> Delta (DL) và Alaska (AS) giữ tỷ lệ trễ thấp nhất (~13.5%–15.1%), '
+            'trong khi JetBlue (B6) và ExpressJet (EV) có mức trễ trên 22%.</p>',
+            unsafe_allow_html=True,
+        )
+
+        fig_al = px.bar(
+            al_view,
+            x="pct_delayed_15",
+            y="airline_name",
+            orientation="h",
+            text=[f"{v:.1f}%" for v in al_view["pct_delayed_15"]],
+            color="pct_severe_event",
+            color_continuous_scale=HEAT_SCALE,
+            hover_data={"total_flights": ":,", "pct_cancelled": ":.2f", "airline_name": False},
+            title=chart_title,
+            labels={
+                "pct_delayed_15": "Tỷ lệ trễ ≥ 15p (%)",
+                "airline_name": "Hãng hàng không",
+                "pct_severe_event": "Sự cố nặng (%)",
+                "total_flights": "Tổng chuyến bay",
+                "pct_cancelled": "Tỷ lệ hủy (%)",
+            },
+        )
+        fig_al.update_traces(textposition="outside")
+        fig_al.update_xaxes(range=[0, max(float(al_view["pct_delayed_15"].max()) + 5.0, 29.0)])
+        style_plotly(fig_al, height=max(320, 32 * len(al_view) + 70))
+        st.plotly_chart(fig_al, width="stretch")
+
+        with st.expander("Xem bảng chi tiết chỉ số vận hành theo hãng"):
+            al_tbl = format_display_cols(
+                al_view.sort_values("total_flights", ascending=False)[[
+                    "op_carrier",
+                    "airline_name",
+                    "total_flights",
+                    "pct_delayed_15",
+                    "pct_severe_event",
+                    "pct_cancelled",
+                    "avg_arr_delay",
+                ]].rename(columns={
+                    "op_carrier": "Mã hãng",
+                    "airline_name": "Tên hãng hàng không",
+                    "total_flights": "Tổng chuyến bay",
+                    "pct_delayed_15": "Tỷ lệ trễ ≥ 15p (%)",
+                    "pct_severe_event": "Sự cố nặng (%)",
+                    "pct_cancelled": "Tỷ lệ hủy (%)",
+                    "avg_arr_delay": "Trễ đến TB (phút)",
+                }),
+                int_cols=("Tổng chuyến bay",),
+                pct_cols=("Tỷ lệ trễ ≥ 15p (%)", "Sự cố nặng (%)", "Tỷ lệ hủy (%)"),
+                float_cols=("Trễ đến TB (phút)",),
+            )
+            st.dataframe(al_tbl, width="stretch", hide_index=True)
+
+        cancel_mo = cancel_f.groupby(["month", "cancellation_reason"], as_index=False)["cancelled_flights"].sum()
+        cancel_mo["Lý do"] = cancel_mo["cancellation_reason"].map(lambda x: REASON_VI_MAP.get(x, x))
+        fig_cm = px.bar(
+            cancel_mo,
+            x="month",
+            y="cancelled_flights",
+            color="Lý do",
+            color_discrete_sequence=[PALETTE["navy"], PALETTE["blue"], PALETTE["amber"], PALETTE["red"], PALETTE["muted"]],
+            title="Mùa vụ hủy chuyến theo tháng (Cao điểm bão tuyết Tháng 1–3)",
+            labels={"month": "Tháng", "cancelled_flights": "Số chuyến hủy", "Lý do": "Nguyên nhân hủy"},
+        )
+        fig_cm.update_xaxes(dtick=1)
+        style_plotly(fig_cm, height=340)
+        st.plotly_chart(fig_cm, width="stretch")
+
+
+def render_tab_predict(
+    airlines_df: pd.DataFrame,
+    airports_df: pd.DataFrame,
+    routes_df: pd.DataFrame,
+    bundle: dict,
+) -> None:
+    """Render Tab 3: Live Demo dự báo rủi ro trễ & sự cố nghiêm trọng trước giờ bay."""
+    st.markdown(
+        '<p class="afda-insight">Chọn thông tin chuyến bay trước giờ khởi hành để hệ thống dự báo xác suất trễ và gợi ý khung giờ ít rủi ro hơn.</p>',
+        unsafe_allow_html=True,
+    )
+
+    defaults = {
+        "demo_carrier": "UA",
+        "demo_origin": "ORD",
+        "demo_dest": "EWR",
+        "demo_month": 7,
+        "demo_dow": 5,
+        "demo_hour": 18,
+    }
+    for k, v in defaults.items():
+        if k not in st.session_state:
+            st.session_state[k] = v
+
+    carrier_opts = sorted(
+        airlines_df[["op_carrier", "airline_name"]].drop_duplicates().to_dict("records"),
+        key=lambda x: x["op_carrier"],
+    )
+    carrier_labels = {r["op_carrier"]: f"{r['op_carrier']} — {r['airline_name']}" for r in carrier_opts}
+    carrier_keys = list(carrier_labels.keys())
+
+    ap_opts = airports_df[airports_df["total_flights"] >= 10000].sort_values("total_flights", ascending=False)
+    ap_labels = {
+        r["origin"]: f"{r['origin']} — {r['city']}, {r['state']}" if pd.notna(r["city"]) else str(r["origin"])
+        for _, r in ap_opts.iterrows()
+    }
+    ap_codes = list(ap_labels.keys())
+
+    col_in, col_out = st.columns([1.05, 1.65], gap="large")
+
+    with col_in:
+        st.subheader("Thông tin chuyến bay")
+        b1, b2 = st.columns(2)
+        with b1:
+            if st.button("Mẫu ít rủi ro (06h sáng)", width="stretch"):
+                st.session_state.update({
+                    "demo_carrier": "DL" if "DL" in carrier_keys else carrier_keys[0],
+                    "demo_origin": "ATL" if "ATL" in ap_codes else ap_codes[0],
+                    "demo_dest": "LAX" if "LAX" in ap_codes else ap_codes[1],
+                    "demo_month": 9,
+                    "demo_dow": 2,
+                    "demo_hour": 6,
+                })
+                st.rerun()
+        with b2:
+            if st.button("Mẫu cao điểm (18h tối)", width="stretch"):
+                st.session_state.update({
+                    "demo_carrier": "UA" if "UA" in carrier_keys else carrier_keys[0],
+                    "demo_origin": "ORD" if "ORD" in ap_codes else ap_codes[0],
+                    "demo_dest": "EWR" if "EWR" in ap_codes else ap_codes[1],
+                    "demo_month": 7,
+                    "demo_dow": 5,
+                    "demo_hour": 18,
+                })
+                st.rerun()
+
+        carrier = st.selectbox("Hãng hàng không", options=carrier_keys, format_func=lambda k: carrier_labels[k], key="demo_carrier")
+        origin = st.selectbox("Sân bay đi", options=ap_codes, format_func=lambda k: ap_labels[k], key="demo_origin")
+        dest = st.selectbox("Sân bay đến", options=ap_codes, format_func=lambda k: ap_labels[k], key="demo_dest")
+
+        c_m, c_d = st.columns(2)
+        with c_m:
+            month = st.selectbox("Tháng bay", options=list(range(1, 13)), key="demo_month")
+        with c_d:
+            dow = st.selectbox("Ngày trong tuần", options=list(DOW_LABELS.keys()), format_func=lambda k: DOW_LABELS[k], key="demo_dow")
+        dep_hour = st.slider("Giờ khởi hành dự kiến", 0, 23, key="demo_hour", format="%02d:00")
+
+        matched_route = routes_df[(routes_df["origin"] == origin) & (routes_df["dest"] == dest)]
+        default_dist = float(matched_route["avg_distance"].iloc[0]) if len(matched_route) > 0 else 1000.0
+        default_elapsed = round(default_dist / 7.5 + 45.0, 0)
+
+        with st.expander("Tùy chỉnh khoảng cách & thời gian bay"):
+            distance = st.number_input("Khoảng cách bay (dặm)", min_value=50.0, max_value=6000.0, value=default_dist, step=25.0)
+            elapsed = st.number_input("Thời gian bay dự kiến (phút)", min_value=30.0, max_value=800.0, value=default_elapsed, step=5.0)
+
+    with col_out:
+        if origin == dest:
+            st.warning("Sân bay đi và sân bay đến đang trùng nhau. Hãy chọn 2 sân bay khác nhau để xem dự báo.")
+        else:
+            delay_res = predict_flight(bundle, "delay15", carrier, origin, dest, month, dow, dep_hour, distance, elapsed)
+            severe_res = predict_flight(bundle, "severe", carrier, origin, dest, month, dow, dep_hour, distance, elapsed)
+
+            st.subheader(f"Kết quả dự báo: {origin} → {dest} ({carrier}, {dep_hour:02d}:00)")
+            r1, r2 = st.columns(2)
+            with r1:
+                render_risk_card("Nguy cơ trễ từ 15 phút trở lên", delay_res)
+            with r2:
+                render_risk_card("Nguy cơ sự cố nghiêm trọng (Hủy / ≥ 60p)", severe_res)
+
+            curve_delay = predict_24h_curve(bundle, "delay15", carrier, origin, dest, month, dow, distance, elapsed)
+            curve_severe = predict_24h_curve(bundle, "severe", carrier, origin, dest, month, dow, distance, elapsed)
+            best_hour = min(curve_delay, key=lambda x: x["probability"])
+
+            st.markdown("##### Khuyến nghị")
+            for rec in build_recommendations(delay_res, severe_res, best_hour, dep_hour):
+                st.write(f"- {rec}")
+
+            curve_df = pd.DataFrame({
+                "Giờ khởi hành": [c["dep_hour"] for c in curve_delay],
+                "Trễ ≥ 15p (%)": [c["probability_pct"] for c in curve_delay],
+                "Sự cố nghiêm trọng (%)": [c["probability_pct"] for c in curve_severe],
+            })
+            fig_curve = px.line(
+                curve_df,
+                x="Giờ khởi hành",
+                y=["Trễ ≥ 15p (%)", "Sự cố nghiêm trọng (%)"],
+                markers=True,
+                color_discrete_sequence=[PALETTE["navy"], PALETTE["red"]],
+                title="Biến động rủi ro theo 24 khung giờ trong ngày",
+                labels={"value": "Điểm rủi ro (%)", "variable": "Chỉ số", "Giờ khởi hành": "Giờ khởi hành (00h–23h)"},
+            )
+            fig_curve.add_vline(x=dep_hour, line_dash="dash", line_color=PALETTE["red"], annotation_text=f"Đang chọn ({dep_hour:02d}h)")
+            fig_curve.add_vline(
+                x=best_hour["dep_hour"],
+                line_dash="dot",
+                line_color=PALETTE["emerald"],
+                annotation_text=f"Thấp nhất ({best_hour['dep_hour']:02d}h)",
+                annotation_position="bottom right" if best_hour["dep_hour"] == dep_hour else "top right",
+            )
+            fig_curve.update_xaxes(dtick=2)
+            style_plotly(fig_curve, height=320, top_legend=True)
+            st.plotly_chart(fig_curve, width="stretch")
+
+            with st.expander("Vì sao mô hình đưa ra mức dự báo này? (Chỉ số lịch sử 2016–2017)"):
+                f_d, f_s = delay_res["factors"], severe_res["factors"]
+                explain_df = pd.DataFrame([
+                    {"Yếu tố lịch sử": "Tắc nghẽn tại sân bay đi theo giờ", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_hour_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_hour_rate']*100:.2f}%"},
+                    {"Yếu tố lịch sử": "Lịch sử tuyến bay", "Tỷ lệ trễ ≥ 15p": f"{f_d['route_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['route_rate']*100:.2f}%"},
+                    {"Yếu tố lịch sử": "Lịch sử hãng hàng không", "Tỷ lệ trễ ≥ 15p": f"{f_d['carrier_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['carrier_rate']*100:.2f}%"},
+                    {"Yếu tố lịch sử": "Sân bay đi", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_rate']*100:.2f}%"},
+                    {"Yếu tố lịch sử": "Sân bay đến", "Tỷ lệ trễ ≥ 15p": f"{f_d['dest_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['dest_rate']*100:.2f}%"},
+                    {"Yếu tố lịch sử": "Trung bình toàn hệ thống", "Tỷ lệ trễ ≥ 15p": f"{f_d['global_prior']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['global_prior']*100:.2f}%"},
+                ])
+                st.dataframe(explain_df, width="stretch", hide_index=True)
+
+
+def render_tab_models_perf(
+    metrics: dict,
+    routes_df: pd.DataFrame,
+    benchmark_df: pd.DataFrame | None,
+) -> None:
+    """Render Tab 4: Hiệu năng Spark/HDFS, đối chiếu mô hình MLlib và Top tuyến bay."""
+    st.markdown(
+        """
+        <div class="afda-kpi-row" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="afda-kpi">
+            <div class="afda-kpi-label">Nén lưu trữ HDFS (CSV → Parquet)</div>
+            <div class="afda-kpi-val">7.1 GB → 1.4 GB</div>
+            <div class="afda-kpi-sub">Giảm ~5 lần dung lượng gốc</div>
+          </div>
+          <div class="afda-kpi">
+            <div class="afda-kpi-label">Phân chia theo thời gian (Anti-Leakage)</div>
+            <div class="afda-kpi-val">16–17 → 2018</div>
+            <div class="afda-kpi-sub">Chỉ dùng đặc trưng trước giờ bay</div>
+          </div>
+          <div class="afda-kpi">
+            <div class="afda-kpi-label">Tốc độ suy luận Live Demo</div>
+            <div class="afda-kpi-val">&lt; 5 ms</div>
+            <div class="afda-kpi-sub">Tính trực tiếp từ trọng số MLlib</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.subheader("Đối chiếu mô hình Spark MLlib trên tập kiểm thử năm 2018")
+    rows_tbl = []
+    for target_key, info in metrics.items():
+        for model_key, m in info["models"].items():
+            rows_tbl.append({
+                "Bài toán": "Trễ ≥ 15 phút (delay15)" if target_key == "delay15" else "Sự cố nghiêm trọng (severe)",
+                "Mô hình": MODEL_LABELS.get(model_key, model_key),
+                "ROC-AUC": m["roc_auc"],
+                "PR-AUC": m["pr_auc"],
+                "F1-Score": m["f1"],
+                "Recall": m["recall"],
+                "Precision": m["precision"],
+                "Accuracy": m["accuracy"],
+                "Thời gian (s)": m["train_eval_sec"],
+            })
+    st.dataframe(pd.DataFrame(rows_tbl), width="stretch", hide_index=True)
+
+    sel_target = st.radio(
+        "Bài toán phân tích chi tiết",
+        options=["delay15", "severe"],
+        format_func=lambda x: "Dự đoán trễ ≥ 15 phút" if x == "delay15" else "Dự đoán sự cố nghiêm trọng (Hủy / ≥ 60p)",
+        horizontal=True,
+    )
+
+    col_m1, col_m2 = st.columns(2)
+    with col_m1:
+        top_feats = metrics[sel_target].get("gbt_top_features") or metrics[sel_target].get("rf_top_features") or []
+        if top_feats:
+            fi_df = pd.DataFrame(top_feats[:10]).copy()
+            fi_df["Yếu tố"] = fi_df["feature"].map(translate_feature)
+            fi_df = fi_df.sort_values("importance")
+            fig_fi = px.bar(
+                fi_df,
+                x="importance",
+                y="Yếu tố",
+                orientation="h",
+                color_discrete_sequence=[PALETTE["navy"]],
+                title="Top 10 yếu tố ảnh hưởng mạnh nhất",
+                labels={"importance": "Mức độ quan trọng", "Yếu tố": ""},
+            )
+            style_plotly(fig_fi, height=370)
+            st.plotly_chart(fig_fi, width="stretch")
+
+    with col_m2:
+        avail_models = list(metrics[sel_target]["models"].keys())
+        best_key = metrics[sel_target].get("best_model")
+        default_idx = avail_models.index(best_key) if best_key in avail_models else 0
+        sel_cm_model = st.selectbox(
+            "Mô hình xem ma trận nhầm lẫn",
+            options=avail_models,
+            index=default_idx,
+            format_func=lambda k: MODEL_LABELS.get(k, k),
+        )
+        cm = metrics[sel_target]["models"][sel_cm_model]["confusion_matrix"]
+        cm_mat = [[cm["tn"], cm["fp"]], [cm["fn"], cm["tp"]]]
+        fig_cm = px.imshow(
+            cm_mat,
+            text_auto=",",
+            x=["Dự đoán: Không", "Dự đoán: Có"],
+            y=["Thực tế: Không", "Thực tế: Có"],
+            color_continuous_scale=NAVY_SCALE,
+            labels={"color": "Số chuyến"},
+            title=f"Ma trận nhầm lẫn trên Test 2018 ({MODEL_LABELS.get(sel_cm_model, sel_cm_model)})",
+        )
+        style_plotly(fig_cm, height=370)
+        st.plotly_chart(fig_cm, width="stretch")
+
+    # Phase B optional: Benchmark results (Parquet vs CSV vs Pandas)
+    st.subheader("Benchmark hiệu năng lưu trữ và xử lý phân tán")
+    if benchmark_df is None:
+        st.caption(
+            "Chưa có tệp `exports/analytics/benchmark_results.csv`. "
+            "Biểu đồ và bảng đối chiếu Spark Parquet, Spark CSV và Pandas sẽ tự động hiển thị sau khi chạy `04_benchmark.py`."
+        )
+    else:
+        bm = benchmark_df.copy()
+        bm["Phương án"] = bm["method"].map(lambda x: BENCH_METHOD_VI.get(str(x), str(x)))
+        bm["Tác vụ"] = bm["task_name"].map(lambda x: BENCH_TASK_VI.get(str(x), str(x)))
+        bm["Nhãn chạy"] = bm["Phương án"] + " (" + bm["dataset_scope"].astype(str) + ")"
+
+        fig_bm = px.bar(
+            bm,
+            x="Tác vụ",
+            y="elapsed_sec",
+            color="Nhãn chạy",
+            barmode="group",
+            text=[f"{v:.2f}s" for v in bm["elapsed_sec"]],
+            color_discrete_sequence=[PALETTE["navy"], PALETTE["blue"], PALETTE["amber"], PALETTE["red"], PALETTE["slate"]],
+            title="Thời gian thực thi theo phương án và tác vụ (thấp hơn là nhanh hơn)",
+            labels={"elapsed_sec": "Thời gian (giây)", "Tác vụ": "Tác vụ kiểm thử", "Nhãn chạy": "Phương án & Phạm vi"},
+        )
+        fig_bm.update_traces(textposition="outside")
+        fig_bm.update_yaxes(range=[0, max(float(bm["elapsed_sec"].max()) * 1.18, 1.0)])
+        style_plotly(fig_bm, height=360, top_legend=True)
+        st.plotly_chart(fig_bm, width="stretch")
+
+        bm_tbl = format_display_cols(
+            bm[[
+                "Phương án",
+                "dataset_scope",
+                "Tác vụ",
+                "elapsed_sec",
+                "storage_gb",
+                "notes",
+            ]].rename(columns={
+                "dataset_scope": "Phạm vi dữ liệu",
+                "elapsed_sec": "Thời gian (giây)",
+                "storage_gb": "Dung lượng (GB)",
+                "notes": "Ghi chú thực nghiệm",
+            }),
+            float_cols=("Thời gian (giây)", "Dung lượng (GB)"),
+        )
+        st.dataframe(bm_tbl, width="stretch", hide_index=True)
+
+    with st.expander("Xem Top 15 tuyến bay có tỷ lệ sự cố nghiêm trọng cao nhất (≥ 10,000 chuyến)"):
+        top_r = routes_df[routes_df["total_flights"] >= 10000].nlargest(15, "pct_severe_event").copy()
+        top_r["Tuyến bay"] = top_r["origin"] + " → " + top_r["dest"]
+        top_r_tbl = format_display_cols(
+            top_r[[
+                "Tuyến bay",
+                "origin_city",
+                "dest_city",
+                "total_flights",
+                "pct_delayed_15",
+                "pct_severe_event",
+                "pct_cancelled",
+                "avg_arr_delay",
+            ]].rename(columns={
+                "origin_city": "Thành phố đi",
+                "dest_city": "Thành phố đến",
+                "total_flights": "Tổng chuyến bay",
+                "pct_delayed_15": "Tỷ lệ trễ ≥ 15p (%)",
+                "pct_severe_event": "Sự cố nặng (%)",
+                "pct_cancelled": "Tỷ lệ hủy (%)",
+                "avg_arr_delay": "Trễ đến TB (phút)",
+            }),
+            int_cols=("Tổng chuyến bay",),
+            pct_cols=("Tỷ lệ trễ ≥ 15p (%)", "Sự cố nặng (%)", "Tỷ lệ hủy (%)"),
+            float_cols=("Trễ đến TB (phút)",),
+        )
+        st.dataframe(top_r_tbl, width="stretch", hide_index=True)
 
 
 def main():
@@ -284,6 +1185,11 @@ def main():
     except FileNotFoundError as exc:
         st.error(str(exc))
         st.stop()
+
+    domino_df = load_optional_csv("domino_hourly")
+    extreme_df = load_optional_csv("extreme_days")
+    clusters_df = load_optional_csv("airport_clusters")
+    benchmark_df = load_optional_csv("benchmark_results")
 
     kpi_df = data["kpi_yearly"]
     causes_df = data["delay_causes_yearly"]
@@ -320,465 +1226,14 @@ def main():
         "Hiệu năng & Mô hình",
     ])
 
-    # ==================== TAB 1: TOÀN CẢNH ====================
     with tab1:
-        tot_flights = int(kpi_f["total_flights"].sum())
-        tot_cancelled = int(kpi_f["cancelled_flights"].sum())
-        tot_delayed = int(kpi_f["delayed_15_flights"].sum())
-        tot_severe = int(kpi_f["severe_event_flights"].sum())
-        non_cancelled = max(tot_flights - tot_cancelled, 1)
-
-        pct_del = tot_delayed * 100 / non_cancelled
-        pct_can = tot_cancelled * 100 / max(tot_flights, 1)
-        pct_sev = tot_severe * 100 / max(tot_flights, 1)
-
-        st.markdown(
-            f"""
-            <div class="afda-kpi-row">
-              <div class="afda-kpi">
-                <div class="afda-kpi-label">Tổng chuyến bay ({year_range[0]}–{year_range[1]})</div>
-                <div class="afda-kpi-val">{tot_flights:,}</div>
-                <div class="afda-kpi-sub">Dữ liệu sạch trên HDFS</div>
-              </div>
-              <div class="afda-kpi">
-                <div class="afda-kpi-label">Tỷ lệ trễ từ 15 phút trở lên</div>
-                <div class="afda-kpi-val">{pct_del:.2f}%</div>
-                <div class="afda-kpi-sub">{tot_delayed:,} chuyến bị trễ</div>
-              </div>
-              <div class="afda-kpi">
-                <div class="afda-kpi-label">Tỷ lệ hủy chuyến</div>
-                <div class="afda-kpi-val">{pct_can:.2f}%</div>
-                <div class="afda-kpi-sub">{tot_cancelled:,} chuyến bị hủy</div>
-              </div>
-              <div class="afda-kpi">
-                <div class="afda-kpi-label">Sự cố nghiêm trọng (Hủy hoặc ≥ 60p)</div>
-                <div class="afda-kpi-val">{pct_sev:.2f}%</div>
-                <div class="afda-kpi-sub">{tot_severe:,} chuyến ảnh hưởng nặng</div>
-              </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        peak_yr = kpi_f.loc[kpi_f["pct_delayed_15"].idxmax()]
-        st.markdown(
-            f'<p class="afda-insight"><strong>Nhận định chính:</strong> Giai đoạn {year_range[0]}–{year_range[1]} ghi nhận gần 1/5 số chuyến bay đến trễ từ 15 phút trở lên; '
-            f'năm căng thẳng nhất là <strong>{int(peak_yr["year"])}</strong> ({peak_yr["pct_delayed_15"]:.2f}% trễ, {peak_yr["pct_severe_event"]:.2f}% sự cố nghiêm trọng).</p>',
-            unsafe_allow_html=True,
-        )
-
-        ap_map = airports_df[
-            (airports_df["total_flights"] >= min_airport_flights)
-            & airports_df["latitude"].notna()
-            & airports_df["longitude"].notna()
-        ].copy()
-
-        map_metric = st.radio(
-            "Chỉ số hiển thị trên bản đồ sân bay",
-            options=["pct_delayed_15", "pct_severe_event"],
-            format_func=lambda x: "Tỷ lệ trễ ≥ 15 phút (%)" if x == "pct_delayed_15" else "Tỷ lệ sự cố nghiêm trọng (%)",
-            horizontal=True,
-        )
-
-        fig_geo = px.scatter_geo(
-            ap_map,
-            lat="latitude",
-            lon="longitude",
-            size="total_flights",
-            color=map_metric,
-            hover_name="airport_name",
-            hover_data={
-                "origin": True,
-                "city": True,
-                "state": True,
-                "total_flights": ":,",
-                "pct_delayed_15": ":.2f",
-                "pct_severe_event": ":.2f",
-                "latitude": False,
-                "longitude": False,
-            },
-            color_continuous_scale=HEAT_SCALE,
-            size_max=34,
-            scope="usa",
-            title=f"Bản đồ mức độ rủi ro tại {len(ap_map)} sân bay chính (≥ {min_airport_flights:,} chuyến)",
-        )
-        fig_geo.update_geos(
-            bgcolor="rgba(0,0,0,0)",
-            landcolor="#F1F5F9",
-            lakecolor="#FFFFFF",
-            subunitcolor="#CBD5E1",
-            countrycolor="#94A3B8",
-        )
-        style_plotly(fig_geo, height=450)
-        fig_geo.update_layout(margin=dict(l=0, r=0, t=40, b=0))
-        st.plotly_chart(fig_geo, width="stretch")
-
-        fig_trend = go.Figure()
-        fig_trend.add_trace(
-            go.Scatter(
-                x=kpi_f["year"],
-                y=kpi_f["pct_delayed_15"],
-                name="Trễ ≥ 15 phút (%)",
-                mode="lines+markers+text",
-                text=[f"{v:.1f}%" for v in kpi_f["pct_delayed_15"]],
-                textposition="top center",
-                line=dict(color=PALETTE["navy"], width=3),
-            )
-        )
-        fig_trend.add_trace(
-            go.Scatter(
-                x=kpi_f["year"],
-                y=kpi_f["pct_severe_event"],
-                name="Sự cố nghiêm trọng (%)",
-                mode="lines+markers",
-                line=dict(color=PALETTE["red"], width=2.5),
-            )
-        )
-        fig_trend.update_xaxes(dtick=1)
-        fig_trend.update_yaxes(title_text="Tỷ lệ (%)", range=[0, max(kpi_f["pct_delayed_15"].max() + 5, 25)])
-        style_plotly(fig_trend, height=320)
-        fig_trend.update_layout(title="Diễn biến tỷ lệ trễ và sự cố nghiêm trọng theo năm", legend=dict(orientation="h", y=1.15))
-        st.plotly_chart(fig_trend, width="stretch")
-
-        with st.expander("Xem bảng xếp hạng Top 15 sân bay bận rộn và trễ nhiều nhất"):
-            c_ap1, c_ap2 = st.columns(2)
-            with c_ap1:
-                st.caption("Top 15 sân bay có sản lượng cao nhất")
-                st.dataframe(
-                    ap_map.nlargest(15, "total_flights")[["origin", "city", "state", "total_flights", "pct_delayed_15", "pct_severe_event"]],
-                    width="stretch",
-                    hide_index=True,
-                )
-            with c_ap2:
-                st.caption("Top 15 sân bay có tỷ lệ trễ ≥ 15p cao nhất")
-                st.dataframe(
-                    ap_map.nlargest(15, "pct_delayed_15")[["origin", "city", "state", "total_flights", "pct_delayed_15", "pct_severe_event"]],
-                    width="stretch",
-                    hide_index=True,
-                )
-
-    # ==================== TAB 2: NGUYÊN NHÂN & GIỜ BAY ====================
+        render_tab_overview(kpi_f, airports_df, clusters_df, extreme_df, year_range, min_airport_flights)
     with tab2:
-        view_mode = st.radio(
-            "Chế độ xem",
-            options=["causes_hours", "airlines_seasons"],
-            format_func=lambda x: "5 nguyên nhân & Khung giờ bay" if x == "causes_hours" else "So sánh hãng bay & Mùa vụ hủy chuyến",
-            horizontal=True,
-            label_visibility="collapsed",
-        )
-
-        if view_mode == "causes_hours":
-            cause_totals = []
-            for col, label in CAUSE_ITEMS:
-                cause_totals.append({"Nguyên nhân": label, "Phút": float(causes_f[col].sum())})
-            c_df = pd.DataFrame(cause_totals)
-            c_df["Tỷ trọng (%)"] = (c_df["Phút"] * 100.0 / max(c_df["Phút"].sum(), 1.0)).round(2)
-            c_df = c_df.sort_values("Tỷ trọng (%)")
-
-            top_cause = c_df.iloc[-1]
-            st.markdown(
-                f'<p class="afda-insight"><strong>Nguyên nhân số 1:</strong> <strong>{top_cause["Nguyên nhân"]}</strong> chiếm tới '
-                f'<strong>{top_cause["Tỷ trọng (%)"]:.1f}%</strong> tổng thời gian trễ — cho thấy hiệu ứng trễ dây chuyền từ sáng đến chiều là nút thắt lớn nhất.</p>',
-                unsafe_allow_html=True,
-            )
-
-            fig_c = px.bar(
-                c_df,
-                x="Tỷ trọng (%)",
-                y="Nguyên nhân",
-                orientation="h",
-                text=[f"{v:.1f}%" for v in c_df["Tỷ trọng (%)"]],
-                title=f"Cơ cấu 5 nguyên nhân gây trễ chuyến ({year_range[0]}–{year_range[1]})",
-                color_discrete_sequence=[PALETTE["navy"]],
-            )
-            fig_c.update_traces(textposition="outside")
-            fig_c.update_xaxes(range=[0, max(c_df["Tỷ trọng (%)"].max() + 8, 48)])
-            style_plotly(fig_c, height=300)
-            st.plotly_chart(fig_c, width="stretch")
-
-            hm_pivot = heatmap_df.pivot(index="day_of_week", columns="dep_hour", values="pct_delayed_15")
-            hm_pivot.index = [DOW_LABELS.get(int(i), str(i)) for i in hm_pivot.index]
-            fig_hm = px.imshow(
-                hm_pivot,
-                aspect="auto",
-                color_continuous_scale=HEAT_SCALE,
-                labels={"x": "Giờ khởi hành dự kiến (00h–23h)", "y": "Ngày trong tuần", "color": "% Trễ ≥15p"},
-                title="Tỷ lệ trễ theo Thứ × Giờ khởi hành (Khung 05h–08h sáng ổn định nhất; tắc nghẽn dồn vào 17h–21h)",
-            )
-            style_plotly(fig_hm, height=350)
-            st.plotly_chart(fig_hm, width="stretch")
-
-        else:
-            top12 = airlines_df.nlargest(12, "total_flights").sort_values("pct_delayed_15")
-            st.markdown(
-                '<p class="afda-insight"><strong>So sánh 12 hãng lớn nhất:</strong> Delta (DL) và Alaska (AS) giữ tỷ lệ trễ thấp nhất (~13.5%–15.1%), '
-                'trong khi JetBlue (B6) và ExpressJet (EV) có mức trễ trên 22%.</p>',
-                unsafe_allow_html=True,
-            )
-
-            fig_al = px.bar(
-                top12,
-                x="pct_delayed_15",
-                y="airline_name",
-                orientation="h",
-                text=[f"{v:.1f}%" for v in top12["pct_delayed_15"]],
-                color="pct_severe_event",
-                color_continuous_scale=HEAT_SCALE,
-                hover_data={"total_flights": ":,", "pct_cancelled": ":.2f", "airline_name": False},
-                title="Tỷ lệ trễ ≥ 15 phút của 12 hãng bay có sản lượng cao nhất",
-                labels={"pct_delayed_15": "Tỷ lệ trễ ≥ 15p (%)", "airline_name": "Hãng hàng không", "pct_severe_event": "% Nghiêm trọng"},
-            )
-            fig_al.update_traces(textposition="outside")
-            fig_al.update_xaxes(range=[0, 29])
-            style_plotly(fig_al, height=400)
-            st.plotly_chart(fig_al, width="stretch")
-
-            cancel_mo = cancel_f.groupby(["month", "cancellation_reason"], as_index=False)["cancelled_flights"].sum()
-            reason_vi = {
-                "Carrier": "Nội bộ hãng (A)",
-                "Weather": "Thời tiết (B)",
-                "National Air System (NAS)": "Không lưu NAS (C)",
-                "Security": "An ninh (D)",
-                "Unknown": "Khác",
-            }
-            cancel_mo["Lý do"] = cancel_mo["cancellation_reason"].map(reason_vi).fillna(cancel_mo["cancellation_reason"])
-            fig_cm = px.bar(
-                cancel_mo,
-                x="month",
-                y="cancelled_flights",
-                color="Lý do",
-                color_discrete_sequence=[PALETTE["navy"], PALETTE["blue"], PALETTE["amber"], PALETTE["red"], PALETTE["muted"]],
-                title="Mùa vụ hủy chuyến theo tháng (Cao điểm bão tuyết Tháng 1–3)",
-                labels={"month": "Tháng", "cancelled_flights": "Số chuyến hủy"},
-            )
-            fig_cm.update_xaxes(dtick=1)
-            style_plotly(fig_cm, height=340)
-            st.plotly_chart(fig_cm, width="stretch")
-
-    # ==================== TAB 3: DỰ BÁO CHUYẾN BAY (LIVE DEMO) ====================
+        render_tab_causes(causes_f, heatmap_df, airlines_df, cancel_f, domino_df, year_range)
     with tab3:
-        st.markdown(
-            '<p class="afda-insight">Chọn thông tin chuyến bay trước giờ khởi hành để hệ thống dự báo xác suất trễ và gợi ý khung giờ ít rủi ro hơn.</p>',
-            unsafe_allow_html=True,
-        )
-
-        defaults = {
-            "demo_carrier": "UA",
-            "demo_origin": "ORD",
-            "demo_dest": "EWR",
-            "demo_month": 7,
-            "demo_dow": 5,
-            "demo_hour": 18,
-        }
-        for k, v in defaults.items():
-            if k not in st.session_state:
-                st.session_state[k] = v
-
-        carrier_opts = sorted(
-            airlines_df[["op_carrier", "airline_name"]].drop_duplicates().to_dict("records"),
-            key=lambda x: x["op_carrier"],
-        )
-        carrier_labels = {r["op_carrier"]: f"{r['op_carrier']} — {r['airline_name']}" for r in carrier_opts}
-        carrier_keys = list(carrier_labels.keys())
-
-        ap_opts = airports_df[airports_df["total_flights"] >= 10000].sort_values("total_flights", ascending=False)
-        ap_labels = {
-            r["origin"]: f"{r['origin']} — {r['city']}, {r['state']}" if pd.notna(r["city"]) else str(r["origin"])
-            for _, r in ap_opts.iterrows()
-        }
-        ap_codes = list(ap_labels.keys())
-
-        col_in, col_out = st.columns([1.05, 1.65], gap="large")
-
-        with col_in:
-            st.subheader("Thông tin chuyến bay")
-            b1, b2 = st.columns(2)
-            with b1:
-                if st.button("Mẫu ít rủi ro (06h sáng)", width="stretch"):
-                    st.session_state.update({
-                        "demo_carrier": "DL" if "DL" in carrier_keys else carrier_keys[0],
-                        "demo_origin": "ATL" if "ATL" in ap_codes else ap_codes[0],
-                        "demo_dest": "LAX" if "LAX" in ap_codes else ap_codes[1],
-                        "demo_month": 9,
-                        "demo_dow": 2,
-                        "demo_hour": 6,
-                    })
-                    st.rerun()
-            with b2:
-                if st.button("Mẫu cao điểm (18h tối)", width="stretch"):
-                    st.session_state.update({
-                        "demo_carrier": "UA" if "UA" in carrier_keys else carrier_keys[0],
-                        "demo_origin": "ORD" if "ORD" in ap_codes else ap_codes[0],
-                        "demo_dest": "EWR" if "EWR" in ap_codes else ap_codes[1],
-                        "demo_month": 7,
-                        "demo_dow": 5,
-                        "demo_hour": 18,
-                    })
-                    st.rerun()
-
-            carrier = st.selectbox("Hãng hàng không", options=carrier_keys, format_func=lambda k: carrier_labels[k], key="demo_carrier")
-            origin = st.selectbox("Sân bay đi", options=ap_codes, format_func=lambda k: ap_labels[k], key="demo_origin")
-            dest = st.selectbox("Sân bay đến", options=ap_codes, format_func=lambda k: ap_labels[k], key="demo_dest")
-
-            c_m, c_d = st.columns(2)
-            with c_m:
-                month = st.selectbox("Tháng bay", options=list(range(1, 13)), key="demo_month")
-            with c_d:
-                dow = st.selectbox("Ngày trong tuần", options=list(DOW_LABELS.keys()), format_func=lambda k: DOW_LABELS[k], key="demo_dow")
-            dep_hour = st.slider("Giờ khởi hành dự kiến", 0, 23, key="demo_hour", format="%02d:00")
-
-            matched_route = routes_df[(routes_df["origin"] == origin) & (routes_df["dest"] == dest)]
-            default_dist = float(matched_route["avg_distance"].iloc[0]) if len(matched_route) > 0 else 1000.0
-            default_elapsed = round(default_dist / 7.5 + 45.0, 0)
-
-            with st.expander("Tùy chỉnh khoảng cách & thời gian bay"):
-                distance = st.number_input("Khoảng cách bay (dặm)", min_value=50.0, max_value=6000.0, value=default_dist, step=25.0)
-                elapsed = st.number_input("Thời gian bay dự kiến (phút)", min_value=30.0, max_value=800.0, value=default_elapsed, step=5.0)
-
-        with col_out:
-            if origin == dest:
-                st.warning("Sân bay đi và sân bay đến đang trùng nhau. Hãy chọn 2 sân bay khác nhau.")
-                st.stop()
-
-            delay_res = predict_flight(bundle, "delay15", carrier, origin, dest, month, dow, dep_hour, distance, elapsed)
-            severe_res = predict_flight(bundle, "severe", carrier, origin, dest, month, dow, dep_hour, distance, elapsed)
-
-            st.subheader(f"Kết quả dự báo: {origin} → {dest} ({carrier}, {dep_hour:02d}:00)")
-            r1, r2 = st.columns(2)
-            with r1:
-                render_risk_card("Nguy cơ trễ từ 15 phút trở lên", delay_res)
-            with r2:
-                render_risk_card("Nguy cơ sự cố nghiêm trọng (Hủy / ≥ 60p)", severe_res)
-
-            curve_delay = predict_24h_curve(bundle, "delay15", carrier, origin, dest, month, dow, distance, elapsed)
-            curve_severe = predict_24h_curve(bundle, "severe", carrier, origin, dest, month, dow, distance, elapsed)
-            best_hour = min(curve_delay, key=lambda x: x["probability"])
-
-            st.markdown("##### Khuyến nghị")
-            for rec in build_recommendations(delay_res, severe_res, best_hour, dep_hour):
-                st.write(f"- {rec}")
-
-            curve_df = pd.DataFrame({
-                "Giờ khởi hành": [c["dep_hour"] for c in curve_delay],
-                "Trễ ≥ 15p (%)": [c["probability_pct"] for c in curve_delay],
-                "Sự cố nghiêm trọng (%)": [c["probability_pct"] for c in curve_severe],
-            })
-            fig_curve = px.line(
-                curve_df,
-                x="Giờ khởi hành",
-                y=["Trễ ≥ 15p (%)", "Sự cố nghiêm trọng (%)"],
-                markers=True,
-                color_discrete_sequence=[PALETTE["navy"], PALETTE["red"]],
-                title="Biến động rủi ro theo 24 khung giờ trong ngày",
-                labels={"value": "Điểm rủi ro (%)", "variable": "Chỉ số"},
-            )
-            fig_curve.add_vline(x=dep_hour, line_dash="dash", line_color=PALETTE["red"], annotation_text=f"Đang chọn ({dep_hour:02d}h)")
-            fig_curve.add_vline(x=best_hour["dep_hour"], line_dash="dot", line_color=PALETTE["emerald"], annotation_text=f"Thấp nhất ({best_hour['dep_hour']:02d}h)")
-            fig_curve.update_xaxes(dtick=2)
-            style_plotly(fig_curve, height=300)
-            fig_curve.update_layout(legend=dict(orientation="h", y=1.15))
-            st.plotly_chart(fig_curve, width="stretch")
-
-            with st.expander("Vì sao mô hình đưa ra mức dự báo này? (Chỉ số lịch sử 2016–2017)"):
-                f_d, f_s = delay_res["factors"], severe_res["factors"]
-                explain_df = pd.DataFrame([
-                    {"Yếu tố lịch sử": "Tắc nghẽn tại sân bay đi theo giờ", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_hour_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_hour_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Lịch sử tuyến bay", "Tỷ lệ trễ ≥ 15p": f"{f_d['route_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['route_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Lịch sử hãng hàng không", "Tỷ lệ trễ ≥ 15p": f"{f_d['carrier_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['carrier_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Sân bay đi", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Sân bay đến", "Tỷ lệ trễ ≥ 15p": f"{f_d['dest_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['dest_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Trung bình toàn hệ thống", "Tỷ lệ trễ ≥ 15p": f"{f_d['global_prior']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['global_prior']*100:.2f}%"},
-                ])
-                st.dataframe(explain_df, width="stretch", hide_index=True)
-
-    # ==================== TAB 4: HIỆU NĂNG & MÔ HÌNH ====================
+        render_tab_predict(airlines_df, airports_df, routes_df, bundle)
     with tab4:
-        st.markdown(
-            """
-            <div class="afda-kpi-row" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-              <div class="afda-kpi">
-                <div class="afda-kpi-label">Nén lưu trữ HDFS (CSV → Parquet)</div>
-                <div class="afda-kpi-val">7.1 GB → 1.4 GB</div>
-                <div class="afda-kpi-sub">Giảm ~5 lần dung lượng gốc</div>
-              </div>
-              <div class="afda-kpi">
-                <div class="afda-kpi-label">Phân chia theo thời gian (Anti-Leakage)</div>
-                <div class="afda-kpi-val">16–17 → 2018</div>
-                <div class="afda-kpi-sub">Chỉ dùng đặc trưng trước giờ bay</div>
-              </div>
-              <div class="afda-kpi">
-                <div class="afda-kpi-label">Tốc độ suy luận Live Demo</div>
-                <div class="afda-kpi-val">&lt; 5 ms</div>
-                <div class="afda-kpi-sub">Tính trực tiếp từ trọng số MLlib</div>
-              </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        st.subheader("Đối chiếu mô hình Spark MLlib trên tập kiểm thử năm 2018")
-        rows_tbl = []
-        for target_key, info in metrics.items():
-            for model_key, m in info["models"].items():
-                rows_tbl.append({
-                    "Bài toán": "Trễ ≥ 15 phút (delay15)" if target_key == "delay15" else "Sự cố nghiêm trọng (severe)",
-                    "Mô hình": "Logistic Regression" if model_key == "logistic_regression" else "GBTClassifier",
-                    "ROC-AUC": m["roc_auc"],
-                    "PR-AUC": m["pr_auc"],
-                    "F1-Score": m["f1"],
-                    "Recall": m["recall"],
-                    "Precision": m["precision"],
-                    "Accuracy": m["accuracy"],
-                    "Thời gian (s)": m["train_eval_sec"],
-                })
-        st.dataframe(pd.DataFrame(rows_tbl), width="stretch", hide_index=True)
-
-        sel_target = st.radio(
-            "Bài toán phân tích chi tiết",
-            options=["delay15", "severe"],
-            format_func=lambda x: "Dự đoán trễ ≥ 15 phút" if x == "delay15" else "Dự đoán sự cố nghiêm trọng (Hủy / ≥ 60p)",
-            horizontal=True,
-        )
-
-        col_m1, col_m2 = st.columns(2)
-        with col_m1:
-            fi_df = pd.DataFrame(metrics[sel_target]["gbt_top_features"][:10]).copy()
-            fi_df["Yếu tố"] = fi_df["feature"].map(translate_feature)
-            fi_df = fi_df.sort_values("importance")
-            fig_fi = px.bar(
-                fi_df,
-                x="importance",
-                y="Yếu tố",
-                orientation="h",
-                color_discrete_sequence=[PALETTE["navy"]],
-                title="Top 10 yếu tố ảnh hưởng mạnh nhất",
-                labels={"importance": "Mức độ quan trọng", "Yếu tố": ""},
-            )
-            style_plotly(fig_fi, height=370)
-            st.plotly_chart(fig_fi, width="stretch")
-
-        with col_m2:
-            cm = metrics[sel_target]["models"]["logistic_regression"]["confusion_matrix"]
-            cm_mat = [[cm["tn"], cm["fp"]], [cm["fn"], cm["tp"]]]
-            fig_cm = px.imshow(
-                cm_mat,
-                text_auto=",",
-                x=["Dự đoán: Không", "Dự đoán: Có"],
-                y=["Thực tế: Không", "Thực tế: Có"],
-                color_continuous_scale=NAVY_SCALE,
-                title="Ma trận nhầm lẫn trên Test 2018 (Logistic Regression)",
-            )
-            style_plotly(fig_cm, height=370)
-            st.plotly_chart(fig_cm, width="stretch")
-
-        with st.expander("Xem Top 15 tuyến bay có tỷ lệ sự cố nghiêm trọng cao nhất (≥ 10,000 chuyến)"):
-            top_r = routes_df[routes_df["total_flights"] >= 10000].nlargest(15, "pct_severe_event").copy()
-            top_r["Tuyến bay"] = top_r["origin"] + " → " + top_r["dest"]
-            st.dataframe(
-                top_r[["Tuyến bay", "origin_city", "dest_city", "total_flights", "pct_delayed_15", "pct_severe_event", "pct_cancelled", "avg_arr_delay"]],
-                width="stretch",
-                hide_index=True,
-            )
+        render_tab_models_perf(metrics, routes_df, benchmark_df)
 
 
 if __name__ == "__main__":
