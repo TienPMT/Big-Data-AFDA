@@ -1,0 +1,133 @@
+{
+  "total_rows": 61556964,
+  "total_cancelled": 973209,
+  "total_delayed_15": 11390741,
+  "total_severe_events": 4417598,
+  "overall_pct_cancelled": 1.58,
+  "overall_pct_delayed_15": 18.8,
+  "overall_pct_severe_event": 7.18,
+  "null_counts": {
+    "fl_date": 0,
+    "op_carrier": 0,
+    "origin": 0,
+    "dest": 0,
+    "dep_delay": 940675,
+    "arr_delay": 1121351,
+    "carrier_delay": 50166224,
+    "cancellation_code": 60583755,
+    "is_delayed_15": 1121351,
+    "is_severe_event": 148142
+  },
+  "yearly_summary": [
+    {
+      "year": 2009,
+      "total_flights": 6429338,
+      "cancelled_flights": 87038,
+      "delayed_15_flights": 1170501,
+      "severe_event_flights": 419360,
+      "avg_arr_delay": 4.29,
+      "pct_cancelled": 1.35,
+      "pct_delayed_15": 18.46,
+      "pct_severe_event": 6.52
+    },
+    {
+      "year": 2010,
+      "total_flights": 6450117,
+      "cancelled_flights": 113255,
+      "delayed_15_flights": 1174884,
+      "severe_event_flights": 443051,
+      "avg_arr_delay": 4.1,
+      "pct_cancelled": 1.76,
+      "pct_delayed_15": 18.54,
+      "pct_severe_event": 6.87
+    },
+    {
+      "year": 2011,
+      "total_flights": 6066650,
+      "cancelled_flights": 116036,
+      "delayed_15_flights": 1110531,
+      "severe_event_flights": 440731,
+      "avg_arr_delay": 4.77,
+      "pct_cancelled": 1.91,
+      "pct_delayed_15": 18.66,
+      "pct_severe_event": 7.26
+    },
+    {
+      "year": 2012,
+      "total_flights": 6096762,
+      "cancelled_flights": 78862,
+      "delayed_15_flights": 1015158,
+      "severe_event_flights": 375640,
+      "avg_arr_delay": 3.16,
+      "pct_cancelled": 1.29,
+      "pct_delayed_15": 16.87,
+      "pct_severe_event": 6.16
+    },
+    {
+      "year": 2013,
+      "total_flights": 6369482,
+      "cancelled_flights": 96012,
+      "delayed_15_flights": 1269277,
+      "severe_event_flights": 473851,
+      "avg_arr_delay": 6.01,
+      "pct_cancelled": 1.51,
+      "pct_delayed_15": 20.23,
+      "pct_severe_event": 7.44
+    },
+    {
+      "year": 2014,
+      "total_flights": 5819811,
+      "cancelled_flights": 126984,
+      "delayed_15_flights": 1240528,
+      "severe_event_flights": 492189,
+      "avg_arr_delay": 7.33,
+      "pct_cancelled": 2.18,
+      "pct_delayed_15": 21.79,
+      "pct_severe_event": 8.46
+    },
+    {
+      "year": 2015,
+      "total_flights": 5819079,
+      "cancelled_flights": 89884,
+      "delayed_15_flights": 1063439,
+      "severe_event_flights": 415475,
+      "avg_arr_delay": 4.41,
+      "pct_cancelled": 1.54,
+      "pct_delayed_15": 18.56,
+      "pct_severe_event": 7.14
+    },
+    {
+      "year": 2016,
+      "total_flights": 5617658,
+      "cancelled_flights": 65861,
+      "delayed_15_flights": 964239,
+      "severe_event_flights": 374201,
+      "avg_arr_delay": 3.52,
+      "pct_cancelled": 1.17,
+      "pct_delayed_15": 17.37,
+      "pct_severe_event": 6.66
+    },
+    {
+      "year": 2017,
+      "total_flights": 5674621,
+      "cancelled_flights": 82693,
+      "delayed_15_flights": 1029474,
+      "severe_event_flights": 418010,
+      "avg_arr_delay": 4.33,
+      "pct_cancelled": 1.46,
+      "pct_delayed_15": 18.41,
+      "pct_severe_event": 7.37
+    },
+    {
+      "year": 2018,
+      "total_flights": 7213446,
+      "cancelled_flights": 116584,
+      "delayed_15_flights": 1352710,
+      "severe_event_flights": 565090,
+      "avg_arr_delay": 5.05,
+      "pct_cancelled": 1.62,
+      "pct_delayed_15": 19.06,
+      "pct_severe_event": 7.83
+    }
+  ]
+}

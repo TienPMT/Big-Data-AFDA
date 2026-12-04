@@ -1,0 +1,374 @@
+{
+  "delay15": {
+    "description": "Arrival Delay >= 15 minutes (non-cancelled flights)",
+    "label_col": "is_delayed_15",
+    "train_years": [
+      2016,
+      2017
+    ],
+    "test_year": 2018,
+    "train_full_rows": 11117555,
+    "train_sampled_rows": 1669151,
+    "test_rows": 2476831,
+    "train_positive_rate": 0.1793,
+    "best_model": "random_forest",
+    "models": {
+      "logistic_regression": {
+        "roc_auc": 0.6365,
+        "pr_auc": 0.2824,
+        "accuracy": 0.6067,
+        "precision": 0.2643,
+        "recall": 0.5913,
+        "f1": 0.3653,
+        "confusion_matrix": {
+          "tp": 280352,
+          "fp": 780245,
+          "tn": 1222455,
+          "fn": 193779
+        },
+        "train_eval_sec": 30.84
+      },
+      "random_forest": {
+        "roc_auc": 0.6401,
+        "pr_auc": 0.2854,
+        "accuracy": 0.5887,
+        "precision": 0.2605,
+        "recall": 0.6248,
+        "f1": 0.3677,
+        "confusion_matrix": {
+          "tp": 296258,
+          "fp": 840809,
+          "tn": 1161891,
+          "fn": 177873
+        },
+        "train_eval_sec": 46.74
+      },
+      "gbt": {
+        "roc_auc": 0.637,
+        "pr_auc": 0.2855,
+        "accuracy": 0.6085,
+        "precision": 0.2633,
+        "recall": 0.5813,
+        "f1": 0.3624,
+        "confusion_matrix": {
+          "tp": 275591,
+          "fp": 771156,
+          "tn": 1231544,
+          "fn": 198540
+        },
+        "train_eval_sec": 52.4
+      }
+    },
+    "total_sec": 72.63,
+    "gbt_top_features": [
+      {
+        "feature": "origin_hour_rate",
+        "importance": 0.30212
+      },
+      {
+        "feature": "route_rate",
+        "importance": 0.10184
+      },
+      {
+        "feature": "month_cos",
+        "importance": 0.09836
+      },
+      {
+        "feature": "carrier_rate",
+        "importance": 0.05551
+      },
+      {
+        "feature": "origin_rate",
+        "importance": 0.04693
+      },
+      {
+        "feature": "dow_str=5",
+        "importance": 0.04049
+      },
+      {
+        "feature": "dest_rate",
+        "importance": 0.03861
+      },
+      {
+        "feature": "month_sin",
+        "importance": 0.03545
+      },
+      {
+        "feature": "dow_str=6",
+        "importance": 0.02429
+      },
+      {
+        "feature": "dow_str=4",
+        "importance": 0.02344
+      },
+      {
+        "feature": "month_str=11",
+        "importance": 0.02293
+      },
+      {
+        "feature": "hour_sin",
+        "importance": 0.01993
+      },
+      {
+        "feature": "is_weekend",
+        "importance": 0.01863
+      },
+      {
+        "feature": "month_str=5",
+        "importance": 0.01813
+      },
+      {
+        "feature": "dow_str=1",
+        "importance": 0.01632
+      }
+    ],
+    "rf_top_features": [
+      {
+        "feature": "origin_hour_rate",
+        "importance": 0.30665
+      },
+      {
+        "feature": "hour_sin",
+        "importance": 0.16038
+      },
+      {
+        "feature": "route_rate",
+        "importance": 0.11027
+      },
+      {
+        "feature": "hour_rate",
+        "importance": 0.09192
+      },
+      {
+        "feature": "origin_rate",
+        "importance": 0.04373
+      },
+      {
+        "feature": "carrier_rate",
+        "importance": 0.04121
+      },
+      {
+        "feature": "dest_rate",
+        "importance": 0.03967
+      },
+      {
+        "feature": "month_cos",
+        "importance": 0.03425
+      },
+      {
+        "feature": "hour_str=6",
+        "importance": 0.02638
+      },
+      {
+        "feature": "hour_cos",
+        "importance": 0.02309
+      },
+      {
+        "feature": "month_sin",
+        "importance": 0.01982
+      },
+      {
+        "feature": "hour_str=7",
+        "importance": 0.01409
+      },
+      {
+        "feature": "op_carrier=DL",
+        "importance": 0.01304
+      },
+      {
+        "feature": "hour_str=5",
+        "importance": 0.00843
+      },
+      {
+        "feature": "hour_str=19",
+        "importance": 0.00715
+      }
+    ]
+  },
+  "severe": {
+    "description": "Critical Event: Cancelled OR Arrival Delay >= 60 minutes",
+    "label_col": "is_severe_event",
+    "train_years": [
+      2016,
+      2017
+    ],
+    "test_year": 2018,
+    "train_full_rows": 11266109,
+    "train_sampled_rows": 1691526,
+    "test_rows": 2517567,
+    "train_positive_rate": 0.0703,
+    "best_model": "random_forest",
+    "models": {
+      "logistic_regression": {
+        "roc_auc": 0.6585,
+        "pr_auc": 0.1415,
+        "accuracy": 0.6323,
+        "precision": 0.122,
+        "recall": 0.5938,
+        "f1": 0.2024,
+        "confusion_matrix": {
+          "tp": 117439,
+          "fp": 845506,
+          "tn": 1474298,
+          "fn": 80324
+        },
+        "train_eval_sec": 32.56
+      },
+      "random_forest": {
+        "roc_auc": 0.6611,
+        "pr_auc": 0.1407,
+        "accuracy": 0.6221,
+        "precision": 0.121,
+        "recall": 0.6085,
+        "f1": 0.2019,
+        "confusion_matrix": {
+          "tp": 120332,
+          "fp": 874019,
+          "tn": 1445785,
+          "fn": 77431
+        },
+        "train_eval_sec": 47.21
+      },
+      "gbt": {
+        "roc_auc": 0.6549,
+        "pr_auc": 0.1418,
+        "accuracy": 0.6305,
+        "precision": 0.1199,
+        "recall": 0.5841,
+        "f1": 0.1989,
+        "confusion_matrix": {
+          "tp": 115507,
+          "fp": 847932,
+          "tn": 1471872,
+          "fn": 82256
+        },
+        "train_eval_sec": 53.49
+      }
+    },
+    "total_sec": 73.98,
+    "gbt_top_features": [
+      {
+        "feature": "origin_hour_rate",
+        "importance": 0.18654
+      },
+      {
+        "feature": "route_rate",
+        "importance": 0.14732
+      },
+      {
+        "feature": "month_cos",
+        "importance": 0.08928
+      },
+      {
+        "feature": "carrier_rate",
+        "importance": 0.0858
+      },
+      {
+        "feature": "origin_rate",
+        "importance": 0.05122
+      },
+      {
+        "feature": "month_sin",
+        "importance": 0.03549
+      },
+      {
+        "feature": "is_weekend",
+        "importance": 0.03351
+      },
+      {
+        "feature": "dest_rate",
+        "importance": 0.03321
+      },
+      {
+        "feature": "month_str=5",
+        "importance": 0.02562
+      },
+      {
+        "feature": "hour_sin",
+        "importance": 0.02465
+      },
+      {
+        "feature": "hour_rate",
+        "importance": 0.023
+      },
+      {
+        "feature": "month_str=11",
+        "importance": 0.02039
+      },
+      {
+        "feature": "month_str=4",
+        "importance": 0.01997
+      },
+      {
+        "feature": "dow_str=1",
+        "importance": 0.0188
+      },
+      {
+        "feature": "dow_str=2",
+        "importance": 0.01821
+      }
+    ],
+    "rf_top_features": [
+      {
+        "feature": "origin_hour_rate",
+        "importance": 0.26255
+      },
+      {
+        "feature": "route_rate",
+        "importance": 0.18311
+      },
+      {
+        "feature": "hour_sin",
+        "importance": 0.10164
+      },
+      {
+        "feature": "carrier_rate",
+        "importance": 0.08059
+      },
+      {
+        "feature": "hour_rate",
+        "importance": 0.06176
+      },
+      {
+        "feature": "dest_rate",
+        "importance": 0.06098
+      },
+      {
+        "feature": "origin_rate",
+        "importance": 0.05375
+      },
+      {
+        "feature": "month_cos",
+        "importance": 0.03461
+      },
+      {
+        "feature": "month_str=11",
+        "importance": 0.02244
+      },
+      {
+        "feature": "month_sin",
+        "importance": 0.02205
+      },
+      {
+        "feature": "hour_cos",
+        "importance": 0.01395
+      },
+      {
+        "feature": "hour_str=6",
+        "importance": 0.00941
+      },
+      {
+        "feature": "op_carrier=B6",
+        "importance": 0.00937
+      },
+      {
+        "feature": "month_str=7",
+        "importance": 0.00822
+      },
+      {
+        "feature": "op_carrier=DL",
+        "importance": 0.00819
+      }
+    ]
+  }
+}

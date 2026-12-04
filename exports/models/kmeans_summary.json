@@ -1,0 +1,228 @@
+{
+  "min_flights": 1000,
+  "airports_clustered": 337,
+  "features": [
+    "log_flights",
+    "pct_delayed_15",
+    "pct_severe_event",
+    "pct_cancelled",
+    "avg_arr_delay"
+  ],
+  "silhouette_scores": {
+    "3": 0.4618,
+    "4": 0.4717,
+    "5": 0.4722
+  },
+  "chosen_k": 4,
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "cluster_label": "Ổn định — Ít trễ",
+      "airport_count": 66,
+      "avg_flights": 33491,
+      "avg_pct_delayed_15": 11.84,
+      "avg_pct_severe_event": 4.99,
+      "avg_pct_cancelled": 1.53,
+      "avg_arr_delay": -0.44,
+      "top_airports": [
+        {
+          "origin": "HNL",
+          "city": "Honolulu",
+          "state": "HI",
+          "total_flights": 506885,
+          "pct_delayed_15": 10.31,
+          "pct_severe_event": 2.56
+        },
+        {
+          "origin": "OGG",
+          "city": "Kahului",
+          "state": "HI",
+          "total_flights": 225731,
+          "pct_delayed_15": 10.68,
+          "pct_severe_event": 2.82
+        },
+        {
+          "origin": "ANC",
+          "city": "Anchorage",
+          "state": "AK",
+          "total_flights": 177173,
+          "pct_delayed_15": 11.88,
+          "pct_severe_event": 3.4
+        },
+        {
+          "origin": "KOA",
+          "city": "Kailua/Kona",
+          "state": "HI",
+          "total_flights": 126437,
+          "pct_delayed_15": 9.54,
+          "pct_severe_event": 2.69
+        },
+        {
+          "origin": "LIH",
+          "city": "Lihue",
+          "state": "HI",
+          "total_flights": 121449,
+          "pct_delayed_15": 9.43,
+          "pct_severe_event": 2.69
+        }
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "cluster_label": "Rủi ro trung bình",
+      "airport_count": 93,
+      "avg_flights": 590503,
+      "avg_pct_delayed_15": 17.82,
+      "avg_pct_severe_event": 6.93,
+      "avg_pct_cancelled": 1.56,
+      "avg_arr_delay": 4.22,
+      "top_airports": [
+        {
+          "origin": "ATL",
+          "city": "Atlanta",
+          "state": "GA",
+          "total_flights": 3903244,
+          "pct_delayed_15": 18.02,
+          "pct_severe_event": 6.37
+        },
+        {
+          "origin": "ORD",
+          "city": "Chicago",
+          "state": "IL",
+          "total_flights": 3001285,
+          "pct_delayed_15": 23.95,
+          "pct_severe_event": 10.58
+        },
+        {
+          "origin": "DFW",
+          "city": "Dallas-Fort Worth",
+          "state": "TX",
+          "total_flights": 2546075,
+          "pct_delayed_15": 22.3,
+          "pct_severe_event": 8.44
+        },
+        {
+          "origin": "DEN",
+          "city": "Denver",
+          "state": "CO",
+          "total_flights": 2300550,
+          "pct_delayed_15": 20.9,
+          "pct_severe_event": 6.85
+        },
+        {
+          "origin": "LAX",
+          "city": "Los Angeles",
+          "state": "CA",
+          "total_flights": 2133445,
+          "pct_delayed_15": 19.06,
+          "pct_severe_event": 6.01
+        }
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "cluster_label": "Rủi ro cao",
+      "airport_count": 154,
+      "avg_flights": 27569,
+      "avg_pct_delayed_15": 17.88,
+      "avg_pct_severe_event": 9.15,
+      "avg_pct_cancelled": 2.81,
+      "avg_arr_delay": 5.61,
+      "top_airports": [
+        {
+          "origin": "DAY",
+          "city": "Dayton",
+          "state": "OH",
+          "total_flights": 111139,
+          "pct_delayed_15": 18.07,
+          "pct_severe_event": 8.66
+        },
+        {
+          "origin": "XNA",
+          "city": "Fayetteville/Springdale/Rogers",
+          "state": "AR",
+          "total_flights": 108981,
+          "pct_delayed_15": 19.71,
+          "pct_severe_event": 10.32
+        },
+        {
+          "origin": "TYS",
+          "city": "Knoxville",
+          "state": "TN",
+          "total_flights": 108278,
+          "pct_delayed_15": 19.44,
+          "pct_severe_event": 9.27
+        },
+        {
+          "origin": "ROC",
+          "city": "Rochester",
+          "state": "NY",
+          "total_flights": 103112,
+          "pct_delayed_15": 18.5,
+          "pct_severe_event": 9.11
+        },
+        {
+          "origin": "SAV",
+          "city": "Savannah",
+          "state": "GA",
+          "total_flights": 98821,
+          "pct_delayed_15": 19.78,
+          "pct_severe_event": 9.44
+        }
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "cluster_label": "Điểm nóng tắc nghẽn",
+      "airport_count": 24,
+      "avg_flights": 6842,
+      "avg_pct_delayed_15": 25.78,
+      "avg_pct_severe_event": 15.52,
+      "avg_pct_cancelled": 5.06,
+      "avg_arr_delay": 12.87,
+      "top_airports": [
+        {
+          "origin": "ASE",
+          "city": "Aspen",
+          "state": "CO",
+          "total_flights": 47755,
+          "pct_delayed_15": 23.11,
+          "pct_severe_event": 15.77
+        },
+        {
+          "origin": "ACV",
+          "city": "Arcata/Eureka",
+          "state": "CA",
+          "total_flights": 25292,
+          "pct_delayed_15": 27.39,
+          "pct_severe_event": 18.8
+        },
+        {
+          "origin": "RDD",
+          "city": "Redding",
+          "state": "CA",
+          "total_flights": 12419,
+          "pct_delayed_15": 22.62,
+          "pct_severe_event": 14.62
+        },
+        {
+          "origin": "MOD",
+          "city": null,
+          "state": null,
+          "total_flights": 7668,
+          "pct_delayed_15": 26.32,
+          "pct_severe_event": 18.79
+        },
+        {
+          "origin": "CIC",
+          "city": null,
+          "state": null,
+          "total_flights": 7570,
+          "pct_delayed_15": 25.19,
+          "pct_severe_event": 16.67
+        }
+      ]
+    }
+  ],
+  "elapsed_sec": 25.48
+}
