@@ -345,6 +345,75 @@ def main():
         )
         write_analytics_table(cancel_df, "cancellation_reasons")
 
+        # 8. extreme_days (Top 30 days with highest severe/cancelled rate)
+        extreme_base = (
+            flights.groupBy("fl_date")
+            .agg(
+                F.count("*").alias("total_flights"),
+                F.sum(F.when(F.col("cancelled") == 1, 1).otherwise(0)).alias("cancelled_flights"),
+                F.sum(F.when(F.col("is_severe_event") == 1, 1).otherwise(0)).alias("severe_event_flights"),
+                F.round(F.sum(F.coalesce(F.col("weather_delay"), F.lit(0.0))), 1).alias("weather_delay_min"),
+                F.sum(F.when(F.col("cancellation_code") == "A", 1).otherwise(0)).alias("_c_a"),
+                F.sum(F.when(F.col("cancellation_code") == "B", 1).otherwise(0)).alias("_c_b"),
+                F.sum(F.when(F.col("cancellation_code") == "C", 1).otherwise(0)).alias("_c_c"),
+                F.sum(F.when(F.col("cancellation_code") == "D", 1).otherwise(0)).alias("_c_d"),
+            )
+            .withColumn("pct_cancelled", safe_pct(F.col("cancelled_flights"), F.col("total_flights")))
+            .withColumn("pct_severe_event", safe_pct(F.col("severe_event_flights"), F.col("total_flights")))
+        )
+        max_c = F.greatest(F.col("_c_a"), F.col("_c_b"), F.col("_c_c"), F.col("_c_d"))
+        dominant_expr = (
+            F.when(max_c == 0, F.lit("None"))
+            .when(F.col("_c_b") == max_c, F.lit("Weather"))
+            .when(F.col("_c_a") == max_c, F.lit("Carrier"))
+            .when(F.col("_c_c") == max_c, F.lit("National Air System (NAS)"))
+            .otherwise(F.lit("Security"))
+        )
+        extreme_days_df = (
+            extreme_base.withColumn("dominant_cancel_reason", dominant_expr)
+            .select(
+                "fl_date",
+                "total_flights",
+                "cancelled_flights",
+                "severe_event_flights",
+                "pct_cancelled",
+                "pct_severe_event",
+                "weather_delay_min",
+                "dominant_cancel_reason",
+            )
+            .orderBy(F.desc("pct_severe_event"), F.desc("pct_cancelled"))
+            .limit(30)
+        )
+        write_analytics_table(extreme_days_df, "extreme_days")
+
+        # 9. domino_hourly (Hourly cascade delay effect 0-23)
+        domino_base = (
+            flights.filter(F.col("dep_hour").isNotNull())
+            .groupBy("dep_hour")
+            .agg(
+                F.round(F.avg(F.coalesce(F.col("late_aircraft_delay"), F.lit(0.0))), 2).alias("avg_late_aircraft_min"),
+                F.round(F.avg(F.coalesce(F.col("carrier_delay"), F.lit(0.0))), 2).alias("avg_carrier_min"),
+                F.round(F.avg(F.coalesce(F.col("nas_delay"), F.lit(0.0))), 2).alias("avg_nas_min"),
+                F.round(F.avg(F.coalesce(F.col("weather_delay"), F.lit(0.0))), 2).alias("avg_weather_min"),
+                F.round(F.avg(F.coalesce(F.col("security_delay"), F.lit(0.0))), 2).alias("avg_security_min"),
+            )
+        )
+        total_hourly_avg = (
+            F.col("avg_late_aircraft_min")
+            + F.col("avg_carrier_min")
+            + F.col("avg_nas_min")
+            + F.col("avg_weather_min")
+            + F.col("avg_security_min")
+        )
+        domino_hourly_df = (
+            domino_base.withColumn(
+                "pct_late_aircraft_share",
+                safe_pct(F.col("avg_late_aircraft_min"), total_hourly_avg),
+            )
+            .orderBy("dep_hour")
+        )
+        write_analytics_table(domino_hourly_df, "domino_hourly")
+
         # Concise insights summary
         total_flights_sum = sum(int(r["total_flights"]) for r in kpi_rows)
         tot_carrier = sum(float(r["carrier_delay_min"]) for r in cause_rows)
