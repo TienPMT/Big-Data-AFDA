@@ -204,21 +204,26 @@ def run_pandas_section(rows, pandas_year):
     local_csv, stage_sec, size_bytes = download_raw_to_local(pandas_year)
     storage_gb = size_bytes / 1e9
     base_rss = current_rss_mb()
-    for task in (TASK_COUNT, TASK_RATE):
-        pandas_run_task(task, local_csv, pandas_year)  # warm-up: nạp page cache, bỏ số đo lần 1
-        n_rows, elapsed, chunk_mb = pandas_run_task(task, local_csv, pandas_year)
-        notes = (
-            f"Pandas {pd.__version__}, usecols [FL_DATE, OP_CARRIER, ARR_DELAY, CANCELLED], "
-            f"doc theo chunk {PANDAS_CHUNK_ROWS:,} dong (doc tron 1 luc bi OOM-kill tren VM 3.5 GB); "
-            f"staging WebHDFS {pandas_year}.csv -> local {size_bytes / 1e6:.0f} MB mat {stage_sec:.1f}s "
-            f"(khong tinh vao elapsed); elapsed la run thu 2 sau warm-up; df RAM moi chunk {chunk_mb:.0f} MB; "
-            f"peak RSS tien trinh Python {peak_rss_mb():.0f} MB (truoc do {base_rss:.0f} MB); ket qua {n_rows:,}"
-        )
-        add_row(rows, "pandas_raw_csv", pandas_year, task, elapsed, storage_gb, notes)
-    os.remove(local_csv)
+    try:
+        for task in (TASK_COUNT, TASK_RATE):
+            pandas_run_task(task, local_csv, pandas_year)  # warm-up: nạp page cache, bỏ số đo lần 1
+            n_rows, elapsed, chunk_mb = pandas_run_task(task, local_csv, pandas_year)
+            notes = (
+                f"Pandas {pd.__version__}, usecols [FL_DATE, OP_CARRIER, ARR_DELAY, CANCELLED], "
+                f"doc theo chunk {PANDAS_CHUNK_ROWS:,} dong (doc tron 1 luc bi OOM-kill tren VM 3.5 GB); "
+                f"staging WebHDFS {pandas_year}.csv -> local {size_bytes / 1e6:.0f} MB mat {stage_sec:.1f}s "
+                f"(khong tinh vao elapsed); elapsed la run thu 2 sau warm-up; df RAM moi chunk {chunk_mb:.0f} MB; "
+                f"peak RSS tien trinh Python {peak_rss_mb():.0f} MB (truoc do {base_rss:.0f} MB); ket qua {n_rows:,}"
+            )
+            add_row(rows, "pandas_raw_csv", pandas_year, task, elapsed, storage_gb, notes)
+    finally:
+        if os.path.exists(local_csv):
+            os.remove(local_csv)
 
 
 def run_spark_scopes(rows, spark, scopes):
+    exec_mem = spark.conf.get("spark.executor.memory", "default")
+    exec_cores = spark.conf.get("spark.executor.cores", "default")
     for scope_years in scopes:
         label = scope_label(scope_years)
         for method, targets_fn, reader, cleaned in (
@@ -228,15 +233,15 @@ def run_spark_scopes(rows, spark, scopes):
             targets = targets_fn(scope_years)
             logical, physical = fs_summary(spark, targets)
             storage_gb = logical / 1e9
+            # Gọi reader 1 lần cho mỗi (method, scope) để tránh lặp lại inferSchema=True nhiều lần trên CSV 7.1 GB.
+            df = reader(spark, targets)
             for task in (TASK_COUNT, TASK_RATE):
                 # Warm-up: chạy cùng tác vụ 1 lần để khởi động executor + nạp page cache,
                 # lần đo chính thức là lần 2 nên không phụ thuộc thứ tự phương án.
-                df = reader(spark, targets)
                 spark_run_task(df, task, cleaned)
-                df = reader(spark, targets)
                 n_rows, elapsed = spark_run_task(df, task, cleaned)
                 notes = (
-                    f"Spark {spark.version}, 2 worker x 2 core x 1 GB (executor 512m, cores.max=2); "
+                    f"Spark {spark.version}, 2 workers (executor {exec_mem}, {exec_cores} cores); "
                     f"{'Snappy Parquet phan vung' if cleaned else 'CSV tho, inferSchema=true'}; "
                     f"logical {logical / 1e6:.0f} MB, dia {physical / 1e9:.2f} GB do replication=2; "
                     f"elapsed la run thu 2 sau warm-up; ket qua {n_rows:,} dong"
@@ -244,9 +249,34 @@ def run_spark_scopes(rows, spark, scopes):
                 add_row(rows, method, label, task, elapsed, storage_gb, notes)
 
 
+def save_merged_csv(out_path, new_rows, merge_existing: bool):
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    merged = {}
+    if merge_existing and os.path.exists(out_path):
+        with open(out_path, "r", newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                key = (row["method"], row["dataset_scope"], row["task_name"])
+                merged[key] = row
+    for row in new_rows:
+        key = (row["method"], row["dataset_scope"], row["task_name"])
+        merged[key] = row
+    final_rows = list(merged.values())
+    with open(out_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        writer.writerows(final_rows)
+    return final_rows
+
+
 def main():
     parser = argparse.ArgumentParser(description="Benchmark Parquet vs CSV vs Pandas cho AFDA.")
     parser.add_argument("--pandas-year", default="2018", help="Năm dùng cho baseline Pandas (default: 2018).")
+    parser.add_argument(
+        "--part",
+        choices=["all", "spark_full", "spark_year", "pandas_year"],
+        default="all",
+        help="Chạy toàn bộ hoặc từng phần (mặc định: all). Khi khác all sẽ gộp kết quả vào CSV hiện có.",
+    )
     args = parser.parse_args()
 
     try:
@@ -254,24 +284,38 @@ def main():
     except ImportError:
         sys.exit("LỖI: image thiếu pandas. Chạy `docker compose up -d --build` trong spark/ rồi thử lại.")
 
+    rows = []
+    if args.part == "pandas_year":
+        run_pandas_section(rows, args.pandas_year)
+        final_rows = save_merged_csv(OUT_PATH, rows, merge_existing=True)
+        print(f"\n[BENCH] Da cap nhat {len(rows)} dong (tong {len(final_rows)} dong) vao {OUT_PATH}")
+        return
+
     from pyspark.sql import SparkSession
 
-    spark = SparkSession.builder.appName("04-benchmark-afda").getOrCreate()
+    spark = SparkSession.builder.appName(f"04-benchmark-afda-{args.part}").getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
-    rows = []
     spark_running = True
     try:
         years = list_clean_years(spark)
-        scopes = [years]
-        if len(years) > 1 and args.pandas_year in years:
-            scopes.append([args.pandas_year])
+        if args.part == "spark_full":
+            scopes = [years]
+        elif args.part == "spark_year":
+            if args.pandas_year not in years:
+                sys.exit(f"LỖI: năm {args.pandas_year} chưa có trong {CLEAN_DIR}")
+            scopes = [[args.pandas_year]]
+        else:
+            scopes = [years]
+            if len(years) > 1 and args.pandas_year in years:
+                scopes.append([args.pandas_year])
 
         print(f"[BENCH] Clean years tren HDFS: {', '.join(years)}")
-        print(f"[BENCH] Scope so sanh: {', '.join(scope_label(s) for s in scopes)}")
+        print(f"[BENCH] Scope so sanh ({args.part}): {', '.join(scope_label(s) for s in scopes)}")
 
-        pandas_raw = fs_path(spark, f"{RAW_DIR}/{args.pandas_year}.csv")
-        if not pandas_raw.getFileSystem(spark._jsc.hadoopConfiguration()).exists(pandas_raw):
-            sys.exit(f"LỖI: {RAW_DIR}/{args.pandas_year}.csv không tồn tại trên HDFS để chạy baseline Pandas.")
+        if args.part == "all":
+            pandas_raw = fs_path(spark, f"{RAW_DIR}/{args.pandas_year}.csv")
+            if not pandas_raw.getFileSystem(spark._jsc.hadoopConfiguration()).exists(pandas_raw):
+                sys.exit(f"LỖI: {RAW_DIR}/{args.pandas_year}.csv không tồn tại trên HDFS để chạy baseline Pandas.")
 
         # Chạy Spark trước, dừng SparkSession để giải phóng executor JVM,
         # rồi mới chạy Pandas: trên laptop 8 GB (Docker VM ~3.5 GB) chạy song song sẽ OOM.
@@ -282,19 +326,17 @@ def main():
 
         gc.collect()
 
-        run_pandas_section(rows, args.pandas_year)
+        if args.part == "all":
+            run_pandas_section(rows, args.pandas_year)
 
-        os.makedirs(HOST_ANALYTICS_DIR, exist_ok=True)
-        with open(OUT_PATH, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
-            writer.writeheader()
-            writer.writerows(rows)
-        print(f"\n[BENCH] Da ghi {len(rows)} dong ket qua vao {OUT_PATH}")
+        final_rows = save_merged_csv(OUT_PATH, rows, merge_existing=(args.part != "all"))
+        print(f"\n[BENCH] Da ghi {len(rows)} dong moi (tong {len(final_rows)} dong) vao {OUT_PATH}")
 
         def elapsed_of(method, scope, task):
-            for row in rows:
+            for row in final_rows:
                 if row["method"] == method and row["dataset_scope"] == scope and row["task_name"] == task:
-                    return row["elapsed_sec"] * 1.0 if row["elapsed_sec"] > 0 else 0.001
+                    val = float(row["elapsed_sec"])
+                    return val if val > 0 else 0.001
             return None
 
         all_label = scope_label(years)
