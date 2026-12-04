@@ -717,12 +717,17 @@ def main():
         )
 
         st.subheader("Đối chiếu mô hình Spark MLlib trên tập kiểm thử năm 2018")
+        MODEL_LABELS = {
+            "logistic_regression": "Logistic Regression",
+            "random_forest": "Random Forest",
+            "gbt": "GBTClassifier",
+        }
         rows_tbl = []
         for target_key, info in metrics.items():
             for model_key, m in info["models"].items():
                 rows_tbl.append({
                     "Bài toán": "Trễ ≥ 15 phút (delay15)" if target_key == "delay15" else "Sự cố nghiêm trọng (severe)",
-                    "Mô hình": "Logistic Regression" if model_key == "logistic_regression" else "GBTClassifier",
+                    "Mô hình": MODEL_LABELS.get(model_key, model_key),
                     "ROC-AUC": m["roc_auc"],
                     "PR-AUC": m["pr_auc"],
                     "F1-Score": m["f1"],
@@ -742,7 +747,8 @@ def main():
 
         col_m1, col_m2 = st.columns(2)
         with col_m1:
-            fi_df = pd.DataFrame(metrics[sel_target]["gbt_top_features"][:10]).copy()
+            top_feats = metrics[sel_target].get("gbt_top_features") or metrics[sel_target].get("rf_top_features") or []
+            fi_df = pd.DataFrame(top_feats[:10]).copy()
             fi_df["Yếu tố"] = fi_df["feature"].map(translate_feature)
             fi_df = fi_df.sort_values("importance")
             fig_fi = px.bar(
@@ -758,7 +764,16 @@ def main():
             st.plotly_chart(fig_fi, width="stretch")
 
         with col_m2:
-            cm = metrics[sel_target]["models"]["logistic_regression"]["confusion_matrix"]
+            avail_models = list(metrics[sel_target]["models"].keys())
+            best_key = metrics[sel_target].get("best_model")
+            default_idx = avail_models.index(best_key) if best_key in avail_models else 0
+            sel_cm_model = st.selectbox(
+                "Mô hình xem ma trận nhầm lẫn",
+                options=avail_models,
+                index=default_idx,
+                format_func=lambda k: MODEL_LABELS.get(k, k),
+            )
+            cm = metrics[sel_target]["models"][sel_cm_model]["confusion_matrix"]
             cm_mat = [[cm["tn"], cm["fp"]], [cm["fn"], cm["tp"]]]
             fig_cm = px.imshow(
                 cm_mat,
@@ -766,7 +781,7 @@ def main():
                 x=["Dự đoán: Không", "Dự đoán: Có"],
                 y=["Thực tế: Không", "Thực tế: Có"],
                 color_continuous_scale=NAVY_SCALE,
-                title="Ma trận nhầm lẫn trên Test 2018 (Logistic Regression)",
+                title=f"Ma trận nhầm lẫn trên Test 2018 ({MODEL_LABELS.get(sel_cm_model, sel_cm_model)})",
             )
             style_plotly(fig_cm, height=370)
             st.plotly_chart(fig_cm, width="stretch")

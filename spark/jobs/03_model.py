@@ -18,7 +18,7 @@ import os
 import time
 from pyspark import StorageLevel
 from pyspark.ml import Pipeline, PipelineModel
-from pyspark.ml.classification import GBTClassifier, LogisticRegression
+from pyspark.ml.classification import GBTClassifier, LogisticRegression, RandomForestClassifier
 from pyspark.ml.evaluation import BinaryClassificationEvaluator
 from pyspark.ml.feature import OneHotEncoder, StringIndexer, VectorAssembler
 from pyspark.sql import DataFrame, SparkSession, functions as F
@@ -61,9 +61,30 @@ TARGET_CONFIG = {
 def parse_args():
     parser = argparse.ArgumentParser(description="Train and evaluate Spark MLlib flight delay models.")
     parser.add_argument("--target", choices=["delay15", "severe", "both"], default="both")
+    parser.add_argument("--models", type=str, default="all", help="Comma-separated subset of lr,rf,gbt or 'all'")
     parser.add_argument("--train-sample-frac", type=float, default=0.12)
     parser.add_argument("--test-sample-frac", type=float, default=0.35)
     return parser.parse_args()
+
+
+def parse_models_arg(raw: str) -> list[str]:
+    """Parse --models into an ordered, deduplicated subset of ['lr', 'rf', 'gbt']."""
+    cleaned = raw.strip().lower()
+    if cleaned == "all":
+        return ["lr", "rf", "gbt"]
+    valid = {"lr", "rf", "gbt"}
+    out = []
+    for tok in cleaned.split(","):
+        t = tok.strip()
+        if not t:
+            continue
+        if t not in valid:
+            raise ValueError(f"Unsupported model token '{t}'. Must be in {sorted(valid)} or 'all'.")
+        if t not in out:
+            out.append(t)
+    if not out:
+        raise ValueError("--models must specify at least one of lr, rf, gbt, or 'all'.")
+    return out
 
 
 def load_json_if_exists(path: str) -> dict:
@@ -185,11 +206,27 @@ def build_feature_names(prep_model) -> tuple[list[str], dict[str, list[str]]]:
     return feature_names, indexer_labels
 
 
-def run_target(spark: SparkSession, target: str, train_sample_frac: float, test_sample_frac: float) -> None:
+def extract_top_features(model, feature_names: list[str], top_n: int = 15) -> list[dict]:
+    """Extract sorted top-N feature importances from tree-based Spark ML models."""
+    importances = model.featureImportances.toArray().tolist()
+    return sorted(
+        [{"feature": name, "importance": round(float(imp), 5)} for name, imp in zip(feature_names, importances)],
+        key=lambda x: x["importance"],
+        reverse=True,
+    )[:top_n]
+
+
+def run_target(
+    spark: SparkSession,
+    target: str,
+    train_sample_frac: float,
+    test_sample_frac: float,
+    selected_models: list[str],
+) -> None:
     t0 = time.time()
     cfg = TARGET_CONFIG[target]
     label_col = cfg["label_col"]
-    print(f"\n==================== TRAINING TARGET: {target} ({label_col}) ====================")
+    print(f"\n==================== TRAINING TARGET: {target} ({label_col}) | models={selected_models} ====================", flush=True)
 
     base = spark.read.parquet(CLEAN_DIR).filter(
         F.col("year").isin(2016, 2017, 2018)
@@ -261,12 +298,16 @@ def run_target(spark: SparkSession, target: str, train_sample_frac: float, test_
     feature_names, indexer_labels = build_feature_names(prep_model)
 
     train_vec = prep_model.transform(train_joined).select("label", "features")
-    pos_cnt = train_vec.filter(F.col("label") == 1.0).count()
-    n_sampled = train_vec.count()
+    cnt_row = train_vec.agg(
+        F.count("*").alias("n"),
+        F.sum(F.when(F.col("label") == 1.0, 1).otherwise(0)).alias("pos"),
+    ).collect()[0]
+    n_sampled = int(cnt_row["n"])
+    pos_cnt = int(cnt_row["pos"])
     pos_rate_sampled = pos_cnt / max(n_sampled, 1)
     w_pos = 0.5 / max(pos_rate_sampled, 1e-6)
     w_neg = 0.5 / max(1.0 - pos_rate_sampled, 1e-6)
-    print(f"[{target}] Sampled Train rows: {n_sampled:,} | pos_rate={pos_rate_sampled:.4f} | w_pos={w_pos:.2f}, w_neg={w_neg:.2f}")
+    print(f"[{target}] Sampled Train rows: {n_sampled:,} | pos_rate={pos_rate_sampled:.4f} | w_pos={w_pos:.2f}, w_neg={w_neg:.2f}", flush=True)
 
     train_ready = train_vec.withColumn(
         "class_weight",
@@ -275,70 +316,128 @@ def run_target(spark: SparkSession, target: str, train_sample_frac: float, test_
     train_ready.count()  # materialize cache
 
     test_vec = prep_model.transform(test_joined).select("label", "features")
-    print(f"[{target}] Features dim: {len(feature_names)} | Fitting LogisticRegression...", flush=True)
+    print(f"[{target}] Features dim: {len(feature_names)} | Running selected models: {selected_models}", flush=True)
+
+    run_metrics: dict[str, dict] = {}
+    fitted_models: dict[str, object] = {}
+    gbt_feat_imp = None
+    rf_feat_imp = None
 
     # 1. Logistic Regression
-    t_lr = time.time()
-    lr = LogisticRegression(
-        featuresCol="features",
-        labelCol="label",
-        weightCol="class_weight",
-        maxIter=30,
-        regParam=0.01,
-    )
-    lr_model = lr.fit(train_ready)
-    assert len(feature_names) == lr_model.numFeatures, (
-        f"Feature name count {len(feature_names)} != LR numFeatures {lr_model.numFeatures}"
-    )
-    lr_preds = lr_model.transform(test_vec)
-    lr_metrics = evaluate_predictions(lr_preds)
-    n_test = sum(lr_metrics["confusion_matrix"].values())
-    lr_metrics["train_eval_sec"] = round(time.time() - t_lr, 2)
-    print(f"[{target}] Test 2018 rows: {n_test:,}", flush=True)
-    print(f"[{target}] LogisticRegression -> ROC-AUC={lr_metrics['roc_auc']}, PR-AUC={lr_metrics['pr_auc']}, "
-          f"F1={lr_metrics['f1']}, Recall={lr_metrics['recall']}, Precision={lr_metrics['precision']} ({lr_metrics['train_eval_sec']}s)", flush=True)
+    if "lr" in selected_models:
+        t_lr = time.time()
+        print(f"[{target}] Fitting LogisticRegression (maxIter=30, regParam=0.01)...", flush=True)
+        lr = LogisticRegression(
+            featuresCol="features",
+            labelCol="label",
+            weightCol="class_weight",
+            maxIter=30,
+            regParam=0.01,
+        )
+        lr_model = lr.fit(train_ready)
+        assert len(feature_names) == lr_model.numFeatures, (
+            f"Feature name count {len(feature_names)} != LR numFeatures {lr_model.numFeatures}"
+        )
+        lr_metrics = evaluate_predictions(lr_model.transform(test_vec))
+        lr_metrics["train_eval_sec"] = round(time.time() - t_lr, 2)
+        run_metrics["logistic_regression"] = lr_metrics
+        fitted_models["logistic_regression"] = lr_model
+        print(
+            f"[{target}] LogisticRegression -> ROC-AUC={lr_metrics['roc_auc']}, PR-AUC={lr_metrics['pr_auc']}, "
+            f"F1={lr_metrics['f1']}, Recall={lr_metrics['recall']}, Precision={lr_metrics['precision']} ({lr_metrics['train_eval_sec']}s)",
+            flush=True,
+        )
 
-    # 2. GBTClassifier
-    t_gbt = time.time()
-    print(f"[{target}] Fitting GBTClassifier (maxDepth=4, maxIter=15)...", flush=True)
-    gbt = GBTClassifier(
-        featuresCol="features",
-        labelCol="label",
-        weightCol="class_weight",
-        maxDepth=4,
-        maxIter=15,
-        stepSize=0.1,
-        subsamplingRate=0.8,
-        seed=42,
-    )
-    gbt_model = gbt.fit(train_ready)
-    gbt_preds = gbt_model.transform(test_vec)
-    gbt_metrics = evaluate_predictions(gbt_preds)
-    gbt_metrics["train_eval_sec"] = round(time.time() - t_gbt, 2)
-    print(f"[{target}] GBTClassifier      -> ROC-AUC={gbt_metrics['roc_auc']}, PR-AUC={gbt_metrics['pr_auc']}, "
-          f"F1={gbt_metrics['f1']}, Recall={gbt_metrics['recall']}, Precision={gbt_metrics['precision']} ({gbt_metrics['train_eval_sec']}s)", flush=True)
+    # 2. Random Forest
+    if "rf" in selected_models:
+        t_rf = time.time()
+        print(f"[{target}] Fitting RandomForestClassifier (numTrees=30, maxDepth=7)...", flush=True)
+        rf = RandomForestClassifier(
+            featuresCol="features",
+            labelCol="label",
+            weightCol="class_weight",
+            numTrees=30,
+            maxDepth=7,
+            subsamplingRate=0.8,
+            featureSubsetStrategy="sqrt",
+            maxBins=32,
+            seed=42,
+        )
+        rf_model = rf.fit(train_ready)
+        rf_metrics = evaluate_predictions(rf_model.transform(test_vec))
+        rf_metrics["train_eval_sec"] = round(time.time() - t_rf, 2)
+        run_metrics["random_forest"] = rf_metrics
+        fitted_models["random_forest"] = rf_model
+        rf_feat_imp = extract_top_features(rf_model, feature_names)
+        print(
+            f"[{target}] RandomForest       -> ROC-AUC={rf_metrics['roc_auc']}, PR-AUC={rf_metrics['pr_auc']}, "
+            f"F1={rf_metrics['f1']}, Recall={rf_metrics['recall']}, Precision={rf_metrics['precision']} ({rf_metrics['train_eval_sec']}s)",
+            flush=True,
+        )
+
+    # 3. GBTClassifier
+    if "gbt" in selected_models:
+        t_gbt = time.time()
+        print(f"[{target}] Fitting GBTClassifier (maxDepth=5, maxIter=20, stepSize=0.1)...", flush=True)
+        gbt = GBTClassifier(
+            featuresCol="features",
+            labelCol="label",
+            weightCol="class_weight",
+            maxDepth=5,
+            maxIter=20,
+            stepSize=0.1,
+            subsamplingRate=0.8,
+            maxBins=32,
+            seed=42,
+        )
+        gbt_model = gbt.fit(train_ready)
+        gbt_metrics = evaluate_predictions(gbt_model.transform(test_vec))
+        gbt_metrics["train_eval_sec"] = round(time.time() - t_gbt, 2)
+        run_metrics["gbt"] = gbt_metrics
+        fitted_models["gbt"] = gbt_model
+        gbt_feat_imp = extract_top_features(gbt_model, feature_names)
+        print(
+            f"[{target}] GBTClassifier      -> ROC-AUC={gbt_metrics['roc_auc']}, PR-AUC={gbt_metrics['pr_auc']}, "
+            f"F1={gbt_metrics['f1']}, Recall={gbt_metrics['recall']}, Precision={gbt_metrics['precision']} ({gbt_metrics['train_eval_sec']}s)",
+            flush=True,
+        )
 
     train_ready.unpersist()
 
-    # Feature importance from GBT
-    importances = gbt_model.featureImportances.toArray().tolist()
-    feat_imp = sorted(
-        [{"feature": name, "importance": round(float(imp), 5)} for name, imp in zip(feature_names, importances)],
-        key=lambda x: x["importance"],
-        reverse=True,
-    )[:15]
+    n_test = sum(next(iter(run_metrics.values()))["confusion_matrix"].values())
+    print(f"[{target}] Test 2018 rows: {n_test:,}", flush=True)
 
-    # Persist best Spark PipelineModel to HDFS
-    best_name = "gbt" if gbt_metrics["roc_auc"] >= lr_metrics["roc_auc"] else "logistic_regression"
-    best_estimator_model = gbt_model if best_name == "gbt" else lr_model
-    best_pipeline_model = PipelineModel(stages=list(prep_model.stages) + [best_estimator_model])
-    hdfs_model_path = f"{HDFS_MODELS_DIR}/{target}_best"
-    best_pipeline_model.write().overwrite().save(hdfs_model_path)
-    print(f"[{target}] Saved best model ({best_name}) -> {hdfs_model_path}")
-
-    # Update metrics.json
+    # Merge metrics safely if same train/test split
     metrics_all = load_json_if_exists(METRICS_PATH)
-    metrics_all[target] = {
+    prev_entry = metrics_all.get(target, {})
+    same_split = (
+        prev_entry.get("train_sampled_rows") == n_sampled
+        and prev_entry.get("test_rows") == n_test
+    )
+    if same_split:
+        merged_models = dict(prev_entry.get("models", {}))
+        merged_models.update(run_metrics)
+        if gbt_feat_imp is None:
+            gbt_feat_imp = prev_entry.get("gbt_top_features")
+        if rf_feat_imp is None:
+            rf_feat_imp = prev_entry.get("rf_top_features")
+    else:
+        merged_models = dict(run_metrics)
+
+    best_name = max(merged_models.keys(), key=lambda k: merged_models[k]["roc_auc"])
+    hdfs_model_path = f"{HDFS_MODELS_DIR}/{target}_best"
+    if best_name in fitted_models:
+        best_pipeline_model = PipelineModel(stages=list(prep_model.stages) + [fitted_models[best_name]])
+        best_pipeline_model.write().overwrite().save(hdfs_model_path)
+        print(f"[{target}] Saved best model ({best_name}, ROC-AUC={merged_models[best_name]['roc_auc']}) -> {hdfs_model_path}", flush=True)
+    else:
+        print(
+            f"[{target}] Existing HDFS best model ({best_name}, ROC-AUC={merged_models[best_name]['roc_auc']}) "
+            f"retains higher ROC-AUC and is preserved at {hdfs_model_path}",
+            flush=True,
+        )
+
+    target_payload = {
         "description": cfg["description"],
         "label_col": label_col,
         "train_years": [2016, 2017],
@@ -348,46 +447,59 @@ def run_target(spark: SparkSession, target: str, train_sample_frac: float, test_
         "test_rows": n_test,
         "train_positive_rate": round(prior, 4),
         "best_model": best_name,
-        "models": {
-            "logistic_regression": lr_metrics,
-            "gbt": gbt_metrics,
-        },
-        "gbt_top_features": feat_imp,
+        "models": merged_models,
         "total_sec": round(time.time() - t0, 2),
     }
+    if gbt_feat_imp is not None:
+        target_payload["gbt_top_features"] = gbt_feat_imp
+    if rf_feat_imp is not None:
+        target_payload["rf_top_features"] = rf_feat_imp
+    metrics_all[target] = target_payload
     save_json(METRICS_PATH, metrics_all)
 
     # Update lightweight inference_bundle.json for sub-50ms Streamlit live demo
     bundle_all = load_json_if_exists(BUNDLE_PATH)
-    lookups = {
-        out_col: extract_rate_dict(tbl, keys, out_col)
-        for out_col, (keys, tbl) in rate_tables.items()
-    }
-    bundle_all[target] = {
-        "description": cfg["description"],
-        "global_prior": round(prior, 6),
-        "mean_distance": round(mean_dist, 2),
-        "mean_elapsed_time": round(mean_elapsed, 2),
-        "cat_cols": CAT_COLS,
-        "numeric_cols": NUMERIC_COLS,
-        "indexer_labels": indexer_labels,
-        "lr_intercept": round(float(lr_model.intercept), 8),
-        "lr_coefficients": [round(float(c), 8) for c in lr_model.coefficients.toArray().tolist()],
-        "lookups": lookups,
-        "gbt_top_features": feat_imp,
-    }
+    if "logistic_regression" in fitted_models:
+        lr_fitted = fitted_models["logistic_regression"]
+        lookups = {
+            out_col: extract_rate_dict(tbl, keys, out_col)
+            for out_col, (keys, tbl) in rate_tables.items()
+        }
+        bundle_entry = {
+            "description": cfg["description"],
+            "global_prior": round(prior, 6),
+            "mean_distance": round(mean_dist, 2),
+            "mean_elapsed_time": round(mean_elapsed, 2),
+            "cat_cols": CAT_COLS,
+            "numeric_cols": NUMERIC_COLS,
+            "indexer_labels": indexer_labels,
+            "lr_intercept": round(float(lr_fitted.intercept), 8),
+            "lr_coefficients": [round(float(c), 8) for c in lr_fitted.coefficients.toArray().tolist()],
+            "lookups": lookups,
+        }
+        if gbt_feat_imp is not None:
+            bundle_entry["gbt_top_features"] = gbt_feat_imp
+        if rf_feat_imp is not None:
+            bundle_entry["rf_top_features"] = rf_feat_imp
+        bundle_all[target] = bundle_entry
+    elif target in bundle_all:
+        if gbt_feat_imp is not None:
+            bundle_all[target]["gbt_top_features"] = gbt_feat_imp
+        if rf_feat_imp is not None:
+            bundle_all[target]["rf_top_features"] = rf_feat_imp
     save_json(BUNDLE_PATH, bundle_all)
-    print(f"[{target}] Updated {METRICS_PATH} and {BUNDLE_PATH} in {round(time.time() - t0, 2)}s")
+    print(f"[{target}] Updated {METRICS_PATH} and {BUNDLE_PATH} in {round(time.time() - t0, 2)}s", flush=True)
 
 
 def main():
     args = parse_args()
-    spark = SparkSession.builder.appName(f"03-model-{args.target}").getOrCreate()
+    selected_models = parse_models_arg(args.models)
+    spark = SparkSession.builder.appName(f"03-model-{args.target}-{args.models}").getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
     try:
         targets = ["delay15", "severe"] if args.target == "both" else [args.target]
         for t in targets:
-            run_target(spark, t, args.train_sample_frac, args.test_sample_frac)
+            run_target(spark, t, args.train_sample_frac, args.test_sample_frac, selected_models)
     finally:
         spark.stop()
 
