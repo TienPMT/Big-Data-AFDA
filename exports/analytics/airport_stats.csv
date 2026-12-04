@@ -1,0 +1,381 @@
+origin,airport_name,city,state,country,latitude,longitude,total_flights,cancelled_flights,delayed_15_flights,severe_event_flights,pct_cancelled,pct_delayed_15,pct_severe_event,avg_dep_delay,avg_arr_delay
+ATL,Hartsfield-Jackson Atlanta International Airport,Atlanta,GA,USA,33.64044,-84.42694,3903244,44281,695453,248618,1.13,18.02,6.37,9.44,4.05
+ORD,Chicago O'Hare International Airport,Chicago,IL,USA,41.9796,-87.90446,3001285,78617,699911,317595,2.62,23.95,10.58,12.63,8.84
+DFW,Dallas/Fort Worth International Airport,Dallas-Fort Worth,TX,USA,32.89595,-97.0372,2546075,50643,556363,214892,1.99,22.3,8.44,10.9,8.2
+DEN,Denver International Airport,Denver,CO,USA,39.85841,-104.667,2300550,23727,475768,157564,1.03,20.9,6.85,10.42,5.98
+LAX,Los Angeles International Airport,Los Angeles,CA,USA,33.94254,-118.40807,2133445,22039,402465,128267,1.03,19.06,6.01,9.06,4.39
+PHX,Phoenix Sky Harbor International Airport,Phoenix,AZ,USA,33.43417,-112.00806,1720614,11339,289551,78420,0.66,16.94,4.56,7.22,3.09
+IAH,George Bush Intercontinental Airport,Houston,TX,USA,29.98047,-95.33972,1672053,21365,318091,112020,1.28,19.27,6.7,9.32,5.38
+SFO,San Francisco International Airport,San Francisco,CA,USA,37.619,-122.37484,1612933,28933,358184,150355,1.79,22.61,9.32,12.28,7.47
+LAS,McCarran International Airport,Las Vegas,NV,USA,36.08036,-115.15233,1472436,10674,276570,83256,0.72,18.92,5.65,9.83,4.37
+CLT,Charlotte Douglas International Airport,Charlotte,NC,USA,35.21401,-80.94313,1334522,19379,264458,91095,1.45,20.11,6.83,8.17,5.31
+DTW,Detroit Metropolitan Airport,Detroit,MI,USA,42.21206,-83.34884,1290013,16088,233635,87675,1.25,18.34,6.8,8.57,3.55
+MSP,Minneapolis-Saint Paul International Airport,Minneapolis,MN,USA,44.88055,-93.21692,1258951,12666,210244,72407,1.01,16.87,5.75,7.0,2.01
+MCO,Orlando International Airport,Orlando,FL,USA,28.42889,-81.31603,1227400,12427,228922,87806,1.01,18.84,7.15,10.49,5.44
+EWR,Newark Liberty International Airport,Newark,NJ,USA,40.6925,-74.16866,1182327,36856,281487,138481,3.12,24.57,11.71,14.38,7.63
+BOS,Gen. Edward Lawrence Logan International Airport,Boston,MA,USA,42.36435,-71.00518,1171494,25725,231293,99944,2.2,20.19,8.53,9.29,4.19
+SLC,Salt Lake City International Airport,Salt Lake City,UT,USA,40.78839,-111.97777,1146480,5999,155951,45482,0.52,13.67,3.97,4.78,0.64
+SEA,Seattle-Tacoma International Airport,Seattle,WA,USA,47.44898,-122.30931,1142246,5507,175766,46040,0.48,15.46,4.03,5.81,1.37
+LGA,LaGuardia Airport (Marine Air Terminal),New York,NY,USA,40.77724,-73.87261,1080902,41457,224766,121194,3.84,21.62,11.21,10.65,4.02
+JFK,John F. Kennedy International Airport (New York International Airport),New York,NY,USA,40.63975,-73.77893,1058511,23551,230513,104013,2.22,22.27,9.83,11.93,3.67
+BWI,Baltimore-Washington International Airport,Baltimore,MD,USA,39.1754,-76.6682,1003452,16164,203516,72075,1.61,20.61,7.18,11.09,5.61
+MDW,Chicago Midway International Airport,Chicago,IL,USA,41.78598,-87.75242,870692,13566,192027,61166,1.56,22.4,7.02,13.07,6.36
+PHL,Philadelphia International Airport,Philadelphia,PA,USA,39.87195,-75.24114,835271,15768,175651,72090,1.89,21.43,8.63,9.62,4.17
+DCA,Ronald Reagan Washington National Airport,Arlington,VA,USA,38.85208,-77.03772,814016,22528,143894,69450,2.77,18.18,8.53,7.37,3.61
+SAN,San Diego International Airport (Lindbergh Field),San Diego,CA,USA,32.73356,-117.18966,797453,9045,130428,43087,1.13,16.54,5.4,7.42,2.8
+MIA,Miami International Airport,Miami,FL,USA,25.79325,-80.29056,753511,9626,165480,60333,1.28,22.25,8.01,11.25,7.39
+FLL,Fort Lauderdale-Hollywood International Airport,Ft. Lauderdale,FL,USA,26.07258,-80.15275,737310,8970,150103,58480,1.22,20.61,7.93,11.13,6.17
+TPA,Tampa International Airport,Tampa,FL,USA,27.97547,-82.53325,686678,6616,114756,41973,0.96,16.87,6.11,8.66,3.83
+IAD,Washington Dulles International Airport,Chantilly,VA,USA,38.94453,-77.45581,605454,13090,119971,56621,2.16,20.25,9.35,11.1,5.62
+STL,St. Louis International Airport at Lambert Field,St Louis,MO,USA,38.74769,-90.35999,568963,7747,106504,36697,1.36,18.98,6.45,9.61,4.72
+BNA,Nashville International Airport,Nashville,TN,USA,36.12448,-86.67818,564660,8229,105616,38281,1.46,18.98,6.78,9.74,5.11
+DAL,Dallas Love Field,Dallas,TX,USA,32.84711,-96.85177,554886,7520,116991,35362,1.36,21.37,6.37,11.68,7.63
+PDX,Portland International Airport,Portland,OR,USA,45.58872,-122.5975,554122,3280,74592,22777,0.59,13.54,4.11,5.01,1.04
+HOU,William P. Hobby Airport,Houston,TX,USA,29.64542,-95.27889,553433,8773,119500,37334,1.59,21.94,6.75,12.31,7.46
+HNL,Honolulu International Airport,Honolulu,HI,USA,21.31869,-157.92241,506885,2304,52040,12964,0.45,10.31,2.56,2.37,0.88
+MCI,Kansas City International Airport,Kansas City,MO,USA,39.29761,-94.71391,481285,6414,78265,29286,1.33,16.48,6.08,7.98,3.19
+OAK,Oakland International Airport,Oakland,CA,USA,37.72129,-122.22072,473716,5544,83030,22112,1.17,17.73,4.67,8.41,4.25
+AUS,Austin-Bergstrom International Airport,Austin,TX,USA,30.19453,-97.66987,468601,4481,76566,26265,0.96,16.5,5.6,8.32,3.89
+CLE,Cleveland Hopkins International Airport,Cleveland,OH,USA,41.41089,-81.8494,447494,7905,75341,32308,1.77,17.14,7.22,7.54,3.46
+RDU,Raleigh-Durham International Airport,Raleigh,NC,USA,35.87764,-78.78747,442069,9288,80176,35517,2.1,18.53,8.03,9.22,5.04
+SJC,Norman Y. Mineta San José International Airport,San Jose,CA,USA,37.36186,-121.92901,440830,4392,67647,20143,1.0,15.5,4.57,6.54,2.95
+SMF,Sacramento International Airport,Sacramento,CA,USA,38.69542,-121.59077,437978,4175,68631,21108,0.95,15.82,4.82,7.36,3.57
+MSY,Louis Armstrong New Orleans International Airport,New Orleans,LA,USA,29.99339,-90.25803,422941,4615,71597,25125,1.09,17.12,5.94,8.25,4.0
+SNA,John Wayne Airport (Orange County Airport),Santa Ana,CA,USA,33.67566,-117.86822,414091,4397,61157,20237,1.06,14.93,4.89,6.39,1.81
+MKE,General Mitchell International Airport,Milwaukee,WI,USA,42.94722,-87.89658,367575,5865,65407,26280,1.6,18.08,7.15,7.89,4.12
+SAT,San Antonio International Airport,San Antonio,TX,USA,29.53369,-98.46978,363933,3484,55294,18538,0.96,15.34,5.09,7.16,2.9
+MEM,Memphis International Airport,Memphis,TN,USA,35.04242,-89.97667,349992,6325,55032,23613,1.81,16.01,6.75,6.66,2.87
+CVG,Cincinnati/Northern Kentucky International Airport,Covington,KY,USA,39.04614,-84.66217,327569,6604,61656,27077,2.02,19.21,8.27,8.76,5.29
+PIT,Pittsburgh International Airport,Pittsburgh,PA,USA,40.49147,-80.23287,327235,5009,54270,20968,1.53,16.84,6.41,6.9,1.98
+IND,Indianapolis International Airport,Indianapolis,IN,USA,39.71733,-86.29438,324193,5073,55193,22506,1.56,17.3,6.94,8.01,3.62
+CMH,Port Columbus International Airport,Columbus,OH,USA,39.99799,-82.89188,291251,5438,51418,21962,1.87,17.99,7.54,8.8,4.39
+RSW,Southwest Florida International Airport,Ft. Myers,FL,USA,26.53617,-81.75517,282794,3166,46017,18404,1.12,16.46,6.51,7.62,3.14
+ABQ,Albuquerque International Sunport,Albuquerque,NM,USA,35.04022,-106.60919,269861,2277,43336,13543,0.84,16.2,5.02,7.79,3.37
+BUR,Bob Hope Airport (Hollywood Burbank Airport),Burbank,CA,USA,34.20062,-118.3585,247125,4279,35860,14004,1.73,14.77,5.67,6.47,2.8
+SJU,Luis Muñoz Marín International Airport,San Juan,PR,USA,18.43942,-66.00183,244702,2956,46895,16415,1.21,19.4,6.71,9.51,4.58
+JAX,Jacksonville International Airport,Jacksonville,FL,USA,30.49406,-81.68786,243760,3505,39891,16117,1.44,16.6,6.61,7.72,3.89
+PBI,Palm Beach International Airport,West Palm Beach,FL,USA,26.68316,-80.09559,242554,3594,47736,19957,1.48,19.98,8.23,10.84,6.68
+BDL,Bradley International Airport,Windsor Locks,CT,USA,41.93887,-72.68323,226677,4180,35508,14462,1.84,15.96,6.38,6.7,0.83
+OGG,Kahului Airport,Kahului,HI,USA,20.89865,-156.43046,225731,1239,23968,6369,0.55,10.68,2.82,2.13,0.25
+ONT,Ontario International Airport,Ontario,CA,USA,34.056,-117.60119,219066,2151,32622,11085,0.98,15.04,5.06,6.92,2.88
+BUF,Buffalo Niagara International Airport,Buffalo,NY,USA,42.94052,-78.73217,216565,4266,36522,16339,1.97,17.2,7.54,8.13,3.4
+OMA,Eppley Airfield,Omaha,NE,USA,41.30252,-95.89417,214008,3325,34092,13786,1.55,16.18,6.44,6.93,2.93
+OKC,Will Rogers World Airport,Oklahoma City,OK,USA,35.39309,-97.60073,202299,3173,32395,12924,1.57,16.27,6.39,7.25,3.77
+TUS,Tucson International Airport,Tucson,AZ,USA,32.11608,-110.94103,190078,1483,26165,8734,0.78,13.87,4.59,5.14,1.7
+ANC,Ted Stevens Anchorage International Airport,Anchorage,AK,USA,61.17432,-149.99619,177173,1672,20841,6021,0.94,11.88,3.4,1.53,-1.32
+TUL,Tulsa International Airport,Tulsa,OK,USA,36.19837,-95.88824,176847,2982,27436,11556,1.69,15.78,6.53,6.9,3.46
+RIC,Richmond International Airport,Richmond,VA,USA,37.50517,-77.31967,175338,4106,32516,16066,2.34,18.99,9.16,9.37,5.81
+RNO,Reno/Tahoe International Airport,Reno,NV,USA,39.49858,-119.76806,175156,1641,28011,9427,0.94,16.14,5.38,7.34,3.46
+ELP,El Paso International Airport,El Paso,TX,USA,31.80667,-106.37781,174476,1836,26970,9449,1.05,15.62,5.42,7.63,4.08
+BHM,Birmingham-Shuttlesworth International Airport,Birmingham,AL,USA,33.56294,-86.75355,164557,2394,28311,11323,1.45,17.46,6.88,8.75,4.83
+SDF,Louisville International Airport (Standiford Field),Louisville,KY,USA,38.17439,-85.736,154351,2697,27923,11863,1.75,18.41,7.69,9.42,5.41
+PVD,Theodore Francis Green State Airport,Providence,RI,USA,41.724,-71.42822,153072,3030,24155,10424,1.98,16.1,6.81,7.38,1.25
+CHS,Charleston International Airport/Charleston AFB,Charleston,SC,USA,32.89865,-80.04051,147881,3639,26330,12843,2.46,18.25,8.68,9.23,5.12
+ORF,Norfolk International Airport,Norfolk,VA,USA,36.89461,-76.20122,144062,3465,24588,11791,2.41,17.49,8.18,9.32,4.74
+LIT,Bill and Hillary Clinton National Airport (Adams Field),Little Rock,AR,USA,34.7294,-92.22425,140200,2739,25767,10948,1.95,18.74,7.81,8.88,5.92
+BOI,Boise Airport (Boise Air Terminal),Boise,ID,USA,43.56444,-116.22278,137056,915,19818,7046,0.67,14.56,5.14,6.19,2.74
+LGB,Long Beach Airport (Daugherty Field),Long Beach,CA,USA,33.81772,-118.15161,135945,1022,21219,8065,0.75,15.73,5.93,6.14,3.09
+KOA,Kona International Airport at Keahole,Kailua/Kona,HI,USA,19.73877,-156.04563,126437,689,11993,3402,0.54,9.54,2.69,0.99,-0.19
+LIH,Lihue Airport,Lihue,HI,USA,21.97598,-159.33896,121449,713,11382,3263,0.59,9.43,2.69,0.52,0.01
+GRR,Gerald R. Ford International Airport,Grand Rapids,MI,USA,42.88082,-85.52277,120725,2447,21230,9560,2.03,17.95,7.92,7.7,4.17
+DSM,Des Moines International Airport,Des Moines,IA,USA,41.53493,-93.66068,117076,2585,21307,9636,2.21,18.61,8.23,8.25,5.3
+DAY,James M. Cox Dayton International Airport,Dayton,OH,USA,39.90238,-84.21938,111139,2859,19570,9622,2.57,18.07,8.66,8.03,5.25
+GEG,Spokane International Airport,Spokane,WA,USA,47.61986,-117.53384,110508,752,13572,4187,0.68,12.37,3.79,3.96,0.23
+XNA,Northwest Arkansas Regional Airport,Fayetteville/Springdale/Rogers,AR,USA,36.28187,-94.30681,108981,3228,20843,11250,2.96,19.71,10.32,10.09,7.75
+TYS,McGhee Tyson Airport,Knoxville,TN,USA,35.81249,-83.99286,108278,2385,20582,10032,2.2,19.44,9.27,9.45,6.44
+PSP,Palm Springs International Airport,Palm Springs,CA,USA,33.82922,-116.50625,107890,1327,18041,7934,1.23,16.93,7.35,7.86,5.49
+FAT,Fresno Yosemite International Airport,Fresno,CA,USA,36.77619,-119.71814,104671,1155,17989,7557,1.1,17.38,7.22,8.33,6.44
+COS,City of Colorado Springs Municipal Airport,Colorado Springs,CO,USA,38.80581,-104.70025,103270,1599,18417,7899,1.55,18.11,7.65,8.53,6.54
+ROC,Greater Rochester International Airport,Rochester,NY,USA,43.11887,-77.67238,103112,2661,18587,9390,2.58,18.5,9.11,8.59,4.47
+MSN,Dane County Regional Airport,Madison,WI,USA,43.13986,-89.33751,102679,2565,17062,8853,2.5,17.04,8.62,7.13,3.82
+ICT,Wichita Dwight D. Eisenhower National Airport (Wichita Mid-Continent Airport),Wichita,KS,USA,37.64996,-97.43305,102371,2109,16891,7935,2.06,16.85,7.75,7.29,4.3
+ALB,Albany International Airport,Albany,NY,USA,42.74812,-73.80298,101076,1780,16264,6735,1.76,16.38,6.66,7.4,1.18
+SAV,Savannah/Hilton Head International Airport,Savannah,GA,USA,32.12758,-81.20214,98821,2449,19061,9327,2.48,19.78,9.44,10.73,7.36
+MHT,Manchester-Boston Regional Airport,Manchester,NH,USA,42.93452,-71.43706,95535,1948,14334,6455,2.04,15.32,6.76,7.37,1.01
+GSP,Greenville-Spartanburg International Airport,Greer,SC,USA,34.89567,-82.21886,90681,2035,15856,7604,2.24,17.89,8.39,8.99,5.17
+GSO,Piedmont Triad International Airport,Greensboro,NC,USA,36.09775,-79.9373,88037,2628,16917,8970,2.99,19.81,10.19,9.84,6.45
+PNS,Pensacola International Airport (Pensacola Gulf Coast Regional Airport),Pensacola,FL,USA,30.47331,-87.18744,87965,1542,14194,5959,1.75,16.42,6.77,6.44,4.12
+SBA,Santa Barbara Municipal Airport (Santa Barbara Airport),Santa Barbara,CA,USA,34.42621,-119.84037,87302,1924,15448,8522,2.2,18.09,9.76,8.65,6.88
+HPN,Westchester County Airport,White Plains,NY,USA,41.06696,-73.70757,86925,2688,18467,9443,3.09,21.92,10.86,10.88,6.8
+JAN,Jackson-Evers International Airport,Jackson,MS,USA,32.31117,-90.07589,86913,1759,15644,6568,2.02,18.37,7.56,7.96,5.64
+SYR,Syracuse Hancock International Airport,Syracuse,NY,USA,43.11119,-76.10631,82127,2197,15733,7925,2.68,19.68,9.65,8.99,4.8
+BTR,Baton Rouge Metropolitan Airport,Baton Rouge,LA,USA,30.53316,-91.14963,80276,1853,15752,7730,2.31,20.09,9.63,10.86,9.2
+MAF,Midland International Airport,Midland,TX,USA,31.94253,-102.20191,76680,1543,11815,5342,2.01,15.72,6.97,7.04,4.78
+HSV,Huntsville International Airport,Huntsville,AL,USA,34.64045,-86.77311,75632,1713,12390,5943,2.26,16.76,7.86,7.22,3.77
+CAK,Akron-Canton Regional Airport,Akron,OH,USA,40.91631,-81.44247,75432,1357,13303,5910,1.8,17.96,7.83,7.59,4.43
+LEX,Blue Grass Airport,Lexington,KY,USA,38.03697,-84.60539,73149,1875,13405,6795,2.56,18.81,9.29,8.85,5.92
+CID,The Eastern Iowa Airport,Cedar Rapids,IA,USA,41.88459,-91.71087,69536,1990,12875,6445,2.86,19.06,9.27,8.39,5.7
+ITO,Hilo International Airport,Hilo,HI,USA,19.72026,-155.04847,67398,220,5296,1203,0.33,7.88,1.78,-0.94,0.43
+PWM,Portland International Jetport,Portland,ME,USA,43.64617,-70.30875,67385,2133,12614,6893,3.17,19.33,10.23,9.81,5.72
+CAE,Columbia Metropolitan Airport,Columbia,SC,USA,33.93884,-81.11954,67373,1631,13086,6528,2.42,19.91,9.69,10.51,7.61
+LBB,Lubbock Preston Smith International Airport,Lubbock,TX,USA,33.66364,-101.82278,65288,1366,9852,4496,2.09,15.41,6.89,7.08,4.61
+SGF,Springfield-Branson National Airport,Springfield,MO,USA,37.24433,-93.38686,65243,1677,12178,6163,2.57,19.16,9.45,9.73,7.77
+ISP,Long Island MacArthur Airport,Islip,NY,USA,40.79524,-73.10021,61037,1178,9363,4040,1.93,15.64,6.62,9.43,2.18
+VPS,Destin-Fort Walton Beach Airport/Eglin AFB,Valparaiso,FL,USA,30.48325,-86.5254,59725,1225,11118,4906,2.05,19.01,8.21,8.97,6.08
+SHV,Shreveport Regional Airport,Shreveport,LA,USA,32.44663,-93.8256,59227,1449,10158,5203,2.45,17.58,8.78,8.32,6.48
+CRP,Corpus Christi International Airport,Corpus Christi,TX,USA,27.77036,-97.50122,59088,1375,9138,4332,2.33,15.83,7.33,6.32,4.35
+AMA,Rick Husband Amarillo International Airport,Amarillo,TX,USA,35.21937,-101.70593,58619,1345,9710,4438,2.29,16.95,7.57,7.63,5.36
+FSD,Sioux Falls Regional Airport,Sioux Falls,SD,USA,43.58135,-96.7417,58066,1493,10926,5424,2.57,19.31,9.34,8.78,6.48
+MOB,Mobile Regional Airport,Mobile,AL,USA,30.69142,-88.24283,57346,1281,10224,4852,2.23,18.24,8.46,8.24,6.81
+FAR,Hector International Airport,Fargo,ND,USA,46.91935,-96.81499,51743,1321,8920,4372,2.55,17.69,8.45,7.12,4.52
+GRB,Green Bay-Austin Straubel International Airport,Green Bay,WI,USA,44.48507,-88.12959,50944,1655,8321,4646,3.25,16.88,9.12,5.91,3.77
+BTV,Burlington International Airport,Burlington,VT,USA,44.473,-73.15031,50895,1823,10544,5824,3.58,21.49,11.44,10.9,7.18
+MYR,Myrtle Beach International Airport,Myrtle Beach,SC,USA,33.67975,-78.92833,50480,1196,8965,4504,2.37,18.19,8.92,7.83,4.85
+MLI,Quad City International Airport,Moline,IL,USA,41.44853,-90.50754,50349,1281,9256,4538,2.54,18.86,9.01,8.62,5.77
+MDT,Harrisburg International Airport,Harrisburg,PA,USA,40.1935,-76.7634,50261,1151,8035,4111,2.29,16.36,8.18,7.34,3.16
+LFT,Lafayette Regional Airport,Lafayette,LA,USA,30.20528,-91.98766,49977,1289,8619,4286,2.58,17.7,8.58,7.36,5.8
+FWA,Fort Wayne International Airport,Fort Wayne,IN,USA,40.97847,-85.19515,49672,1339,8829,4729,2.7,18.27,9.52,9.22,6.16
+CHA,Chattanooga Metropolitan Airport (Lovell Field),Chattanooga,TN,USA,35.03527,-85.20379,49253,905,9546,4339,1.84,19.74,8.81,9.96,7.48
+SBN,South Bend International Airport (South Bend Regional),South Bend,IN,USA,41.70895,-86.31847,48006,1344,8870,4694,2.8,19.01,9.78,9.78,6.11
+ASE,Aspen-Pitkin County Airport,Aspen,CO,USA,39.22316,-106.86885,47755,3365,10257,7532,7.05,23.11,15.77,12.68,10.32
+SRQ,Sarasota-Bradenton International Airport,Sarasota,FL,USA,27.39533,-82.55411,46497,539,7745,3297,1.16,16.85,7.09,8.53,5.53
+GPT,Gulfport-Biloxi International Airport,Gulfport-Biloxi,MS,USA,30.40728,-89.07009,46460,1032,7927,3697,2.22,17.45,7.96,7.19,5.63
+EUG,Eugene Airport (Mahlon Sweet Field),Eugene,OR,USA,44.12326,-123.21869,46435,871,8080,4238,1.88,17.73,9.13,8.42,6.16
+FNT,Bishop International Airport,Flint,MI,USA,42.9655,-83.74346,46237,739,6835,2868,1.6,15.02,6.2,5.56,1.78
+MRY,Monterey Regional Airport (Monterey Peninsula Airport),Monterey,CA,USA,36.58698,-121.84295,45545,1662,8253,5034,3.65,18.81,11.05,8.08,7.39
+AVL,Asheville Regional Airport,Asheville,NC,USA,35.43619,-82.54181,45112,1072,9372,4519,2.38,21.28,10.02,11.1,8.17
+TLH,Tallahassee International Airport,Tallahassee,FL,USA,30.39653,-84.35033,44407,825,8280,3682,1.86,19.0,8.29,9.05,6.44
+ECP,Northwest Florida Beaches International Airport,Panama City,FL,USA,,,43986,546,6561,2832,1.24,15.1,6.44,7.93,3.66
+JNU,Juneau International Airport,Juneau,AK,USA,58.35496,-134.57628,43098,648,6345,2440,1.5,14.95,5.66,2.32,1.35
+SBP,San Luis Obispo County Regional Airport (McChesney Field),San Luis Obispo,CA,USA,35.23706,-120.64239,42985,1048,8459,4565,2.44,20.17,10.62,9.79,8.56
+BZN,Bozeman Yellowstone International Airport (Gallatin Field Airport),Bozeman,MT,USA,45.7769,-111.15301,42939,354,5916,2354,0.82,13.89,5.48,4.68,1.17
+GJT,Grand Junction Regional Airport (Walker Field),Grand Junction,CO,USA,39.12241,-108.52673,42429,629,5030,2245,1.48,12.03,5.29,2.37,0.85
+RAP,Rapid City Regional Airport,Rapid City,SD,USA,44.04532,-103.05737,42267,982,6557,3294,2.32,15.88,7.79,6.19,4.11
+PIA,General Wayne A. Downing Peoria International Airport,Peoria,IL,USA,40.66424,-89.69331,40829,1279,7309,3965,3.13,18.48,9.71,8.14,5.69
+HRL,Valley International Airport,Harlingen,TX,USA,26.22851,-97.65439,39527,639,5396,2176,1.62,13.88,5.51,5.86,3.32
+EVV,Evansville Regional Airport,Evansville,IN,USA,38.03799,-87.53063,37703,1023,6404,3349,2.71,17.46,8.88,6.98,4.56
+ATW,Appleton International Airport,Appleton,WI,USA,44.25741,-88.51948,37693,1196,6323,3443,3.17,17.32,9.13,6.23,3.8
+FAI,Fairbanks International Airport,Fairbanks,AK,USA,64.81368,-147.85967,37109,297,4391,1360,0.8,11.93,3.66,0.41,-1.68
+MFE,McAllen-Miller International Airport (McAllen Miller International),McAllen,TX,USA,26.17583,-98.23861,36989,819,5100,2680,2.21,14.1,7.25,5.67,3.65
+STT,Cyril E. King Airport,Charlotte Amalie,VI,USA,18.33731,-64.97336,36850,544,6101,2442,1.48,16.8,6.63,6.63,1.53
+MFR,Rogue Valley International Airport,Medford,OR,USA,42.37423,-122.8735,36286,1024,7324,4400,2.82,20.77,12.13,12.34,9.2
+MGM,Montgomery Regional Airport,Montgomery,AL,USA,32.30064,-86.39398,36169,727,7027,3189,2.01,19.83,8.82,8.88,6.68
+JAC,Jackson Hole Airport,Jackson,WY,USA,43.60732,-110.73774,35409,580,6157,2782,1.64,17.68,7.86,7.7,4.69
+BIL,Billings Logan International Airport,Billings,MT,USA,45.80766,-108.54286,35041,305,3671,1435,0.87,10.57,4.1,1.72,-1.06
+ILM,Wilmington International Airport,Wilmington,NC,USA,34.27061,-77.90256,34763,733,5423,2703,2.11,15.94,7.78,7.26,4.56
+CRW,Yeager Airport,Charleston,WV,USA,38.37315,-81.59319,34103,1046,7159,3671,3.07,21.66,10.76,11.6,8.7
+TVC,Cherry Capital Airport,Traverse City,MI,USA,44.74144,-85.58224,32686,1023,5852,3225,3.13,18.48,9.87,8.68,5.55
+AEX,Alexandria International Airport,Alexandria,LA,USA,31.32737,-92.54856,32543,765,5515,2789,2.35,17.35,8.57,8.08,5.93
+PSC,Tri-Cities Airport,Pasco,WA,USA,46.26468,-119.11903,32342,429,3767,1616,1.33,11.8,5.0,2.77,0.05
+RDM,Redmond Municipal Airport (Roberts Field),Redmond,OR,USA,44.25407,-121.14996,31790,539,4768,2415,1.7,15.26,7.6,6.67,3.45
+AGS,Augusta Regional Airport (Bush Field),Augusta,GA,USA,33.36996,-81.9645,31449,543,6564,2779,1.73,21.24,8.84,10.86,8.41
+BMI,Central Illinois Regional Airport at Bloomington-Normal,Bloomington,IL,USA,40.47799,-88.91595,31414,829,5622,2814,2.64,18.38,8.96,7.45,4.39
+BFL,Meadows Field,Bakersfield,CA,USA,35.4336,-119.05677,31337,519,4553,2335,1.66,14.77,7.45,5.64,3.25
+GRK,Killeen-Fort Hood Regional Airport,Killeen,TX,USA,31.0649,-97.8278,31073,986,4763,2658,3.17,15.83,8.55,6.73,4.55
+BIS,Bismarck Municipal Airport,Bismarck,ND,USA,46.77411,-100.74672,30998,607,4614,2169,1.96,15.18,7.0,5.6,2.86
+ABE,Lehigh Valley International Airport,Allentown,PA,USA,40.65236,-75.4404,30818,810,5211,2744,2.63,17.37,8.9,8.43,4.96
+MSO,Missoula International Airport,Missoula,MT,USA,46.91631,-114.09056,30102,299,3907,1467,0.99,13.11,4.87,4.15,1.56
+PHF,Newport News/Williamsburg International Airport,Newport News,VA,USA,37.1319,-76.49299,29537,581,5434,2464,1.97,18.77,8.34,8.86,6.83
+MLU,Monroe Regional Airport,Monroe,LA,USA,32.51087,-92.03769,28227,676,4845,2489,2.39,17.59,8.82,8.38,6.51
+LNK,Lincoln Airport (Lincoln Municipal),Lincoln,NE,USA,40.85097,-96.75925,27454,639,4574,2415,2.33,17.06,8.8,7.45,5.51
+GNV,Gainesville Regional Airport,Gainesville,FL,USA,29.69006,-82.27178,27433,409,5257,2336,1.49,19.45,8.52,10.13,7.71
+FAY,Fayetteville Regional Airport,Fayetteville,NC,USA,34.99147,-78.88,27220,590,5176,2448,2.17,19.44,8.99,10.51,8.36
+IDA,Idaho Falls Regional Airport,Idaho Falls,ID,USA,43.51456,-112.07017,27116,335,2916,1134,1.24,10.89,4.18,1.02,-1.07
+ROA,Roanoke Regional Airport (Woodrum Field),Roanoke,VA,USA,37.32547,-79.97543,27089,911,5331,3057,3.36,20.36,11.29,11.76,8.7
+YUM,Yuma International Airport,Yuma,AZ,USA,32.65658,-114.60597,26838,356,2608,1094,1.33,9.85,4.08,0.85,-0.6
+DRO,Durango-La Plata County Airport,Durango,CO,USA,37.15152,-107.75377,25709,561,4038,1933,2.18,16.06,7.52,5.24,3.97
+TRI,Tri-Cities Regional Airport,Bristol,TN,USA,36.47521,-82.40742,25594,458,4372,2075,1.79,17.39,8.11,8.08,4.51
+ACV,Arcata Airport,Arcata/Eureka,CA,USA,40.97812,-124.10862,25292,1432,6535,4755,5.66,27.39,18.8,17.66,15.69
+EYW,Key West International Airport,Key West,FL,USA,24.55611,-81.75956,24944,385,3460,1509,1.54,14.09,6.05,6.01,2.06
+LAN,Capital Region International Airport ( Lansing Capital City),Lansing,MI,USA,42.7787,-84.58736,24891,754,4197,2289,3.03,17.39,9.2,7.07,4.35
+KTN,Ketchikan International Airport,Ketchikan,AK,USA,55.35557,-131.71374,24088,347,3630,1335,1.44,15.29,5.54,0.76,0.22
+LRD,Laredo International Airport,Laredo,TX,USA,27.54374,-99.46154,23861,583,3447,1835,2.44,14.81,7.69,5.91,4.41
+MBS,MBS International Airport,Saginaw,MI,USA,43.53291,-84.07965,23469,720,3693,2137,3.07,16.23,9.11,5.78,3.06
+DLH,Duluth International Airport,Duluth,MN,USA,46.84209,-92.19365,23439,767,3771,2172,3.27,16.63,9.27,7.22,5.01
+SGU,St. George Regional Airport,St George,UT,USA,37.09058,-113.59306,22821,120,2305,713,0.53,10.15,3.12,1.73,-0.82
+BRO,Brownsville/South Padre Island International Airport,Brownsville,TX,USA,25.90683,-97.42586,22686,583,2993,1730,2.57,13.54,7.63,4.84,2.66
+CHO,Charlottesville-Albemarle Airport,Charlottesville,VA,USA,38.13864,-78.45286,22259,705,4171,2425,3.17,19.35,10.89,11.58,8.02
+FCA,Glacier Park International Airport,Kalispell,MT,USA,48.3114,-114.25507,21999,184,2359,894,0.84,10.81,4.06,1.8,-1.48
+RST,Rochester International Airport,Rochester,MN,USA,43.90883,-92.49799,21593,756,3695,2022,3.5,17.73,9.36,6.64,4.59
+AZO,Kalamazoo/Battle Creek International Airport,Kalamazoo,MI,USA,42.23488,-85.55206,21236,852,2984,1931,4.01,14.64,9.09,3.95,1.1
+DAB,Daytona Beach International Airport,Daytona Beach,FL,USA,29.17992,-81.05806,20515,247,3346,1401,1.2,16.51,6.83,7.79,4.67
+ABI,Abilene Regional Airport,Abilene,TX,USA,32.41132,-99.6819,20242,609,3050,1642,3.01,15.54,8.11,6.38,5.13
+CWA,Central Wisconsin Airport,Mosinee,WI,USA,44.77762,-89.66678,19496,795,3483,2157,4.08,18.62,11.06,7.19,5.58
+AVP,Wilkes-Barre/Scranton International Airport,Wilkes-Barre/Scranton,PA,USA,41.33815,-75.72427,19388,541,3282,1767,2.79,17.41,9.11,8.85,5.34
+GTF,Great Falls International Airport,Great Falls,MT,USA,47.482,-111.37069,18926,143,1932,715,0.76,10.29,3.78,1.26,-1.47
+MOT,Minot International Airport,Minot,ND,USA,48.25938,-101.28033,18761,401,3050,1314,2.14,16.61,7.0,6.41,3.97
+CMI,University of Illinois - Willard Airport,Champaign/Urbana,IL,USA,40.03925,-88.27806,18690,745,3226,1973,3.99,17.98,10.56,7.38,5.62
+CPR,Natrona County International Airport,Casper,WY,USA,42.90836,-106.46447,18587,311,2220,996,1.67,12.15,5.36,1.61,-0.85
+FSM,Fort Smith Regional Airport,Fort Smith,AR,USA,35.33659,-94.36744,18344,475,2705,1437,2.59,15.14,7.83,5.13,3.35
+FLG,Flagstaff Pulliam Airport,Flagstaff,AZ,USA,35.13845,-111.67122,18084,552,1793,1121,3.05,10.23,6.2,0.85,-0.79
+EGE,Eagle County Regional Airport,Eagle,CO,USA,39.64257,-106.9177,17986,542,3203,1852,3.01,18.36,10.3,11.68,6.04
+SPI,Abraham Lincoln Capital Airport,Springfield,IL,USA,39.84395,-89.67762,17378,709,2921,1916,4.08,17.52,11.03,7.62,6.42
+ACY,Atlantic City International Airport,Atlantic City,NJ,USA,39.45758,-74.57717,16902,334,3021,1468,1.98,18.23,8.69,8.1,5.62
+CLL,Easterwood Airport,College Station,TX,USA,30.58859,-96.36382,16758,528,2276,1367,3.15,14.02,8.16,5.12,2.7
+HLN,Helena Regional Airport,Helena,MT,USA,46.60682,-111.98275,16551,127,1505,547,0.77,9.16,3.3,0.19,-2.91
+MLB,Melbourne International Airport,Melbourne,FL,USA,28.10275,-80.64581,16504,182,2670,1095,1.1,16.36,6.63,8.28,4.99
+OAJ,Albert J. Ellis Airport,Jacksonville,NC,USA,34.82916,-77.61214,16170,387,2949,1514,2.39,18.68,9.36,10.35,7.55
+SUN,Friedman Memorial Airport,Hailey,ID,USA,43.50484,-114.29659,16128,1422,1805,2048,8.82,12.27,12.7,2.89,0.91
+LSE,La Crosse Regional Airport,La Crosse,WI,USA,43.87938,-91.25654,16086,445,2426,1265,2.77,15.51,7.86,4.68,2.49
+BQN,Rafael Hernández Airport,Aguadilla,PR,USA,18.49486,-67.12944,15706,297,3022,1271,1.89,19.61,8.09,9.44,4.66
+LCH,Lake Charles Regional Airport,Lake Charles,LA,USA,30.1261,-93.2234,15545,375,1872,1058,2.41,12.34,6.81,3.25,0.54
+MTJ,Montrose Regional Airport,Montrose,CO,USA,38.50887,-107.89383,15400,363,2761,1296,2.36,18.36,8.42,7.2,4.22
+TYR,Tyler Pounds Regional Airport,Tyler,TX,USA,32.35414,-95.40239,14982,536,2237,1284,3.58,15.49,8.57,5.39,3.4
+CSG,Columbus Metropolitan Airport,Columbus,GA,USA,32.51633,-84.93886,14940,286,2775,1313,1.91,18.94,8.79,8.87,7.18
+GFK,Grand Forks International Airport,Grand Forks,ND,USA,47.94926,-97.17611,14921,335,1811,940,2.25,12.42,6.3,2.21,-0.28
+CLD,McClellan-Palomar Airport,San Diego,CA,USA,33.12723,-117.27873,14274,294,2022,819,2.06,14.46,5.74,3.93,3.43
+TTN,Trenton Mercer Airport,Trenton,NJ,USA,40.27669,-74.81347,14263,261,3425,1684,1.83,24.46,11.81,15.5,11.59
+RKS,Rock Springs-Sweetwater County Airport,Rock Springs,WY,USA,41.59422,-109.06519,14204,408,1980,977,2.87,14.35,6.88,2.13,0.6
+SWF,Stewart International Airport,Newburgh,NY,USA,41.50409,-74.10484,14152,298,2869,1379,2.11,20.71,9.74,10.0,6.15
+SAF,Santa Fe Municipal Airport,Santa Fe,NM,USA,35.61678,-106.08814,13715,344,2628,1261,2.51,19.65,9.19,9.25,7.79
+DHN,Dothan Regional Airport,Dothan,AL,USA,31.32134,-85.44963,13585,255,2686,1284,1.88,20.15,9.45,9.81,8.31
+SIT,Sitka Rocky Gutierrez Airport,Sitka,AK,USA,57.04714,-135.3616,13166,135,1727,650,1.03,13.25,4.94,2.06,0.96
+GCC,Gillette-Campbell County Airport,Gillette,WY,USA,44.3489,-105.53936,13047,290,1606,819,2.22,12.59,6.28,2.13,0.25
+ELM,Elmira/Corning Regional Airport,Elmira,NY,USA,42.15991,-76.89144,12936,212,1964,929,1.64,15.44,7.18,5.52,1.04
+MHK,Manhattan Regional Airport,Manhattan,KS,USA,39.14097,-96.67083,12638,351,2220,1149,2.78,18.07,9.09,7.39,5.09
+RDD,Redding Municipal Airport,Redding,CA,USA,40.50898,-122.2934,12419,536,2688,1816,4.32,22.62,14.62,12.97,10.33
+BGR,Bangor International Airport,Bangor,ME,USA,44.80744,-68.82814,12354,430,2535,1397,3.48,21.26,11.31,10.31,6.7
+ISN,Sloulin Field International Airport,Williston,ND,USA,48.17794,-103.64235,12214,250,2014,973,2.05,16.83,7.97,6.53,3.66
+TWF,Magic Valley Regional Airport (Joslin Field),Twin Falls,ID,USA,42.4818,-114.48774,12064,140,1263,461,1.16,10.59,3.82,-0.11,-2.16
+ACT,Waco Regional Airport,Waco,TX,USA,31.61129,-97.23052,11691,461,1792,1046,3.94,15.96,8.95,6.16,4.25
+HDN,Yampa Valley Airport (Yampa Valley Regional),Hayden,CO,USA,40.48118,-107.21766,11388,281,1946,981,2.47,17.52,8.61,6.87,2.98
+PIH,Pocatello Regional Airport,Pocatello,ID,USA,42.91131,-112.59586,11082,116,1060,341,1.05,9.67,3.08,-2.11,-3.92
+SJT,San Angelo Regional Airport (Mathis Field),San Angelo,TX,USA,31.35775,-100.49631,10541,351,1803,983,3.33,17.69,9.33,7.39,5.48
+ROW,Roswell International Air Center,Roswell,NM,USA,33.30156,-104.53056,10005,256,1575,780,2.56,16.16,7.8,5.82,4.43
+LAW,Lawton-Fort Sill Regional Airport,Lawton,OK,USA,34.56771,-98.41664,9997,406,1513,989,4.06,15.78,9.89,5.68,3.87
+VLD,Valdosta Regional Airport,Valdosta,GA,USA,30.7825,-83.27672,9976,146,1699,811,1.46,17.28,8.13,7.82,6.53
+TXK,Texarkana Regional Airport (Webb Field),Texarkana,AR,USA,33.45371,-93.99102,9910,431,1436,920,4.35,15.15,9.28,5.77,4.8
+BET,Bethel Airport,Bethel,AK,USA,60.77978,-161.838,9767,277,1239,573,2.84,13.06,5.87,-1.08,0.24
+EKO,Elko Regional Airport,Elko,NV,USA,40.82493,-115.7917,9753,171,811,365,1.75,8.46,3.74,0.01,-2.41
+ABY,Southwest Georgia Regional Airport,Albany,GA,USA,31.53552,-84.19447,9669,142,1718,802,1.47,18.03,8.29,9.21,7.91
+BQK,Brunswick Golden Isles Airport,Brunswick,GA,USA,31.25903,-81.46631,9659,186,1870,826,1.93,19.74,8.55,7.82,6.41
+SFB,,,,,,,9581,42,2011,706,0.44,21.08,7.37,10.67,7.07
+EWN,Coastal Carolina Regional Airport (Craven County Regional),New Bern,NC,USA,35.07297,-77.04294,9517,226,1520,808,2.37,16.36,8.49,7.82,4.99
+SMX,Santa Maria Public Airport (Capt G. Allan Hancock Field),Santa Maria,CA,USA,34.89925,-120.45758,9442,265,1086,601,2.81,11.83,6.37,2.69,0.3
+COD,Yellowstone Regional Airport,Cody,WY,USA,44.52019,-109.0238,9400,222,1304,597,2.36,14.21,6.35,3.04,1.92
+GTR,Golden Triangle Regional Airport,Columbus-Starkville-West Point,MS,USA,33.45033,-88.59137,9386,160,1671,790,1.7,18.11,8.42,8.05,6.18
+OME,Nome Airport,Nome,AK,USA,64.5122,-165.44525,8892,345,1455,673,3.88,17.02,7.57,2.59,3.03
+STX,Henry E. Rohlsen Airport,Christiansted,VI,USA,17.70189,-64.79856,8846,96,1500,506,1.09,17.14,5.72,5.97,2.51
+OTZ,Ralph Wien Memorial Airport,Kotzebue,AK,USA,66.88468,-162.59855,8835,319,1420,650,3.61,16.67,7.36,2.41,2.26
+BRW,Wiley Post-Will Rogers Memorial Airport,Barrow,AK,USA,71.28545,-156.766,8575,217,1504,574,2.53,17.99,6.69,2.67,2.58
+SPS,Wichita Falls Municipal Airport/Sheppard AFB,Wichita Falls,TX,USA,33.9888,-98.49189,8363,383,1260,787,4.58,15.79,9.41,6.52,4.71
+SCE,University Park Airport,State College,PA,USA,40.85121,-77.8463,8121,209,1341,739,2.57,16.95,9.1,7.7,4.08
+COU,Columbia Regional Airport,Columbia,MO,USA,38.81809,-92.21963,8026,220,1626,846,2.74,20.83,10.54,11.08,9.22
+BLI,Bellingham International Airport,Bellingham,WA,USA,48.79275,-122.53753,7981,45,997,309,0.56,12.56,3.87,2.07,-0.44
+SCC,Deadhorse Airport (Prudhoe Bay Airport),Deadhorse,AK,USA,70.19476,-148.46516,7945,176,999,431,2.22,12.86,5.42,-0.43,-0.71
+ERI,Erie International Airport,Erie,PA,USA,42.08202,-80.17622,7938,233,1405,700,2.94,18.23,8.82,6.0,4.02
+PSE,Mercedita Airport,Ponce,PR,USA,18.0083,-66.56301,7899,201,1227,632,2.54,15.94,8.0,2.98,-0.21
+MQT,Sawyer International Airport,Marquette,MI,USA,46.35364,-87.39536,7671,212,1308,745,2.76,17.54,9.71,9.31,6.33
+MOD,,,,,,,7668,562,1870,1441,7.33,26.32,18.79,14.84,14.01
+PIE,,,,,,,7600,48,1203,550,0.63,15.93,7.24,7.15,3.39
+CIC,,,,,,,7570,374,1813,1262,4.94,25.19,16.67,14.4,13.62
+WRG,Wrangell Airport,Wrangell,AK,USA,56.48433,-132.36982,7250,140,1068,458,1.93,15.02,6.32,0.27,-0.04
+CDV,Merle K. (Mudhole) Smith Airport,Cordova,AK,USA,60.49183,-145.47765,7229,108,1023,397,1.49,14.37,5.49,-2.71,-1.66
+YAK,Yakutat Airport,Yakutat,AK,USA,59.50336,-139.66023,7227,117,896,405,1.62,12.6,5.6,-4.94,-4.35
+PSG,Petersburg James A. Johnson Airport,Petersburg,AK,USA,56.80165,-132.94528,7189,129,1172,465,1.79,16.6,6.47,1.25,0.24
+BTM,Bert Mooney Airport,Butte,MT,USA,45.9548,-112.49746,7164,179,481,358,2.5,6.89,5.0,-0.33,-3.9
+TOL,Toledo Express Airport,Toledo,OH,USA,41.58681,-83.80783,7146,286,1221,722,4.0,17.8,10.1,7.6,4.46
+OTH,Southwest Oregon Regional Airport (North Bend Municipal),North Bend,OR,USA,43.41714,-124.24603,6964,263,2420,1526,3.78,36.11,21.91,25.7,22.98
+CMX,Houghton County Memorial Airport,Hancock,MI,USA,47.16842,-88.48906,6880,483,1185,1019,7.02,18.52,14.81,11.25,10.61
+MEI,Meridian Regional Airport,Meridian,MS,USA,32.33313,-88.75121,6844,133,1518,737,1.94,22.62,10.77,13.01,12.21
+LWS,Lewiston-Nez Perce County Airport,Lewiston,ID,USA,46.3745,-117.01539,6832,37,375,142,0.54,5.52,2.08,-1.9,-5.6
+EAU,Chippewa Valley Regional Airport,Eau Claire,WI,USA,44.86526,-91.48507,6673,266,1111,734,3.99,17.34,11.0,8.48,7.31
+BKG,,,,,,,6522,96,1139,408,1.47,17.72,6.26,6.05,4.66
+MKG,Muskegon County Airport,Muskegon,MI,USA,43.16949,-86.23822,6438,400,1260,950,6.21,20.87,14.76,6.84,5.69
+PAH,Barkley Regional Airport,Paducah,KY,USA,37.06083,-88.77375,6377,286,1075,716,4.48,17.65,11.23,7.52,6.8
+CDC,Cedar City Regional Airport,Cedar City,UT,USA,37.70097,-113.09858,6343,46,686,204,0.73,10.89,3.22,-0.18,-1.81
+CEC,Del Norte County Airport (Jack McNamara Field),Crescent City,CA,USA,41.78016,-124.23653,6199,408,2056,1568,6.58,35.5,25.29,24.16,21.33
+ADQ,Kodiak Airport,Kodiak,AK,USA,57.74997,-152.49386,6129,436,743,630,7.11,13.05,10.28,0.13,1.13
+PLN,Pellston Regional Airport of Emmet County,Pellston,MI,USA,45.57093,-84.79672,5953,232,739,578,3.9,12.92,9.71,8.75,3.36
+GUC,Gunnison-Crested Butte Regional Airport,Gunnison,CO,USA,38.53396,-106.93318,5843,218,1056,626,3.73,18.77,10.71,8.85,5.92
+LMT,,,,,,,5771,189,1028,709,3.27,18.42,12.29,10.43,6.64
+RHI,Rhinelander-Oneida County Airport,Rhinelander,WI,USA,45.63119,-89.46745,5696,185,855,465,3.25,15.51,8.16,3.86,1.81
+DBQ,Dubuque Regional Airport,Dubuque,IA,USA,42.40296,-90.70917,5643,312,879,652,5.53,16.49,11.55,5.95,4.11
+PGD,,,,,,,5512,40,943,435,0.73,17.23,7.89,10.5,6.26
+BGM,Greater Binghamton Airport,Binghamton,NY,USA,42.20848,-75.97961,5504,116,779,434,2.11,14.46,7.89,6.08,2.18
+GGG,East Texas Regional Airport,Longview,TX,USA,32.38486,-94.71171,5431,230,946,525,4.23,18.19,9.67,7.12,7.69
+AZA,,,,,,,5382,38,892,309,0.71,16.69,5.74,8.41,3.52
+PFN,,,,,,,5378,107,1376,534,1.99,26.11,9.93,10.12,12.49
+BJI,Bemidji Regional Airport,Bemidji,MN,USA,47.50942,-94.93372,5133,79,531,269,1.54,10.51,5.24,4.44,0.69
+ITH,Ithaca Tompkins Regional Airport,Ithaca,NY,USA,42.49103,-76.45844,5089,128,880,433,2.52,17.74,8.51,8.89,4.32
+ABR,Aberdeen Regional Airport,Aberdeen,SD,USA,45.44906,-98.42183,5072,85,590,268,1.68,11.83,5.28,5.4,1.92
+HIB,Range Regional Airport (Chisholm-Hibbing Airport),Hibbing,MN,USA,47.3866,-92.83899,4828,128,539,310,2.65,11.47,6.42,1.79,-1.58
+ACK,Nantucket Memorial Airport,Nantucket,MA,USA,41.25305,-70.06018,4797,105,1189,643,2.19,25.34,13.4,17.8,14.22
+GRI,Central Nebraska Regional Airport,Grand Island,NE,USA,40.96747,-98.30861,4732,110,829,377,2.32,17.94,7.97,7.43,4.13
+BPT,Jack Brooks Regional Airport (Southeast Texas Regional),Beaumont/Port Arthur,TX,USA,29.95083,-94.02069,4701,215,1004,598,4.57,22.38,12.72,12.15,11.11
+HOB,Lea County Regional Airport,Hobbs,NM,USA,32.68753,-103.21703,4623,124,554,345,2.68,12.31,7.46,4.44,0.46
+LBE,Arnold Palmer Regional Airport,Latrobe,PA,USA,40.27594,-79.4048,4613,118,784,420,2.56,17.44,9.1,6.08,2.52
+BRD,Brainerd Lakes Regional Airport,Brainerd,MN,USA,46.39786,-94.13723,4537,89,669,270,1.96,15.04,5.95,3.67,1.21
+JMS,Jamestown Regional Airport,Jamestown,ND,USA,46.92972,-98.6782,4321,236,618,486,5.46,15.13,11.25,5.09,3.2
+JLN,Joplin Regional Airport,Joplin,MO,USA,37.15181,-94.49827,4260,130,809,415,3.05,19.59,9.74,9.23,9.53
+IMT,Ford Airport,Iron Mountain/Kingsford,MI,USA,45.81835,-88.11454,4205,100,546,310,2.38,13.3,7.37,6.69,2.21
+IYK,,,,,,,4149,167,203,208,4.03,5.1,5.01,-2.81,-4.96
+ALO,Waterloo Regional Airport,Waterloo,IA,USA,42.55708,-92.40034,4128,199,744,462,4.82,18.94,11.19,8.27,5.6
+LAR,Laramie Regional Airport,Laramie,WY,USA,41.31205,-105.67499,4079,156,565,387,3.82,14.4,9.49,6.37,2.61
+GCK,Garden City Regional Airport,Garden City,KS,USA,37.92752,-100.72441,4071,110,644,352,2.7,16.26,8.65,8.78,5.45
+SUX,Sioux Gateway Airport,Sioux City,IA,USA,42.4026,-96.38437,4031,154,945,503,3.82,24.37,12.48,11.2,10.44
+INL,Falls International Airport,International Falls,MN,USA,48.56619,-93.40307,3990,87,477,264,2.18,12.22,6.62,4.02,0.63
+APN,Alpena County Regional Airport,Alpena,MI,USA,45.07807,-83.56029,3969,116,509,336,2.92,13.21,8.47,7.94,2.88
+ORH,Worcester Regional Airport,Worcester,MA,USA,42.26734,-71.87571,3969,182,928,525,4.59,24.5,13.23,11.61,7.52
+CIU,Chippewa County International Airport,Sault Ste. Marie,MI,USA,46.25075,-84.47239,3655,99,586,305,2.71,16.48,8.34,11.27,8.34
+DIK,Dickinson Theodore Roosevelt Regional Airport,Dickinson,ND,USA,46.79739,-102.80195,3488,110,655,322,3.15,19.39,9.23,6.4,6.14
+ESC,Delta County Airport,Escanaba,MI,USA,45.72267,-87.09373,3443,107,427,304,3.11,12.8,8.83,9.07,3.8
+HYS,Hays Regional Airport,Hays,KS,USA,38.84494,-99.27403,3217,93,456,281,2.89,14.6,8.73,5.79,3.84
+GUM,Guam International Airport,Agana,GU,USA,13.48345,-144.79598,3197,28,605,139,0.88,19.09,4.35,12.47,5.62
+IPL,,,,,,,3095,46,317,111,1.49,10.4,3.59,0.2,-1.21
+LYH,,,,,,,2883,95,595,323,3.3,21.34,11.2,11.11,7.43
+PIB,Hattiesburg-Laurel Regional Airport,Hattiesburg-Laurel,MS,USA,31.46715,-89.33706,2763,53,492,284,1.92,18.15,10.28,11.93,11.77
+DVL,Devils Lake Regional Airport,Devils Lake,ND,USA,48.11425,-98.90878,2761,133,358,273,4.82,13.62,9.89,9.39,5.76
+STS,,,,,,,2615,97,551,336,3.71,21.88,12.85,13.88,10.77
+WYS,Westerly State Airport,West Yellowstone,MT,USA,44.6884,-111.11764,2593,14,166,54,0.54,6.44,2.08,-1.43,-4.14
+IAG,Niagara Falls International Airport,Niagara Falls,NY,USA,43.10726,-78.94538,2094,74,420,220,3.53,20.79,10.51,11.21,7.27
+PBG,Plattsburgh International Airport,Plattsburgh,NY,USA,,,2079,27,450,182,1.3,21.93,8.75,11.9,6.89
+MVY,Martha's Vineyard Airport,Marthas Vineyard,MA,USA,41.39303,-70.61433,1794,34,521,274,1.9,29.6,15.27,23.39,19.54
+LWB,,,,,,,1718,63,391,235,3.67,23.63,13.68,16.61,11.87
+PUB,Pueblo Memorial Airport,Pueblo,CO,USA,38.28909,-104.49657,1689,34,323,175,2.01,19.52,10.36,8.64,12.01
+MMH,Mammoth Yosemite Airport,Mammoth Lakes,CA,USA,37.62405,-118.83777,1683,267,424,412,15.86,29.94,24.48,15.66,13.63
+OXR,,,,,,,1623,38,93,65,2.34,5.87,4.0,-1.92,-5.25
+ART,,,,,,,1595,96,307,217,6.02,20.48,13.61,12.4,2.33
+HTS,,,,,,,1377,53,258,151,3.85,19.49,10.97,11.83,7.51
+FLO,,,,,,,1177,28,264,90,2.38,22.98,7.65,9.16,7.85
+ILG,Wilmington Airport,Wilmington,DE,USA,39.67872,-75.60653,1155,11,334,128,0.95,29.2,11.08,15.5,16.79
+CNY,Canyonlands Field,Moab,UT,USA,38.75496,-109.75484,1147,8,88,43,0.7,7.73,3.75,-1.6,-8.32
+LCK,,,,,,,1084,11,287,136,1.01,26.75,12.55,19.77,17.67
+VEL,Valdez Airport,Vernal,UT,USA,40.4409,-109.50992,1044,20,70,42,1.92,6.84,4.02,-1.94,-3.98
+ADK,Adak Airport,Adak,AK,USA,51.87796,-176.64603,1040,59,271,114,5.67,27.62,10.96,4.21,3.56
+HVN,,,,,,,1031,109,179,207,10.57,19.41,20.08,10.38,3.66
+BLV,,,,,,,1019,8,287,114,0.79,28.39,11.19,21.37,18.68
+UIN,,,,,,,1013,73,226,175,7.21,24.04,17.28,12.26,12.29
+USA,,,,,,,999,20,278,131,2.0,28.4,13.11,17.07,17.01
+CKB,,,,,,,920,22,197,115,2.39,21.94,12.5,17.37,16.29
+PGV,,,,,,,896,69,199,152,7.7,24.06,16.96,20.69,12.08
+RFD,,,,,,,816,7,173,73,0.86,21.38,8.95,9.78,7.31
+CYS,,,,,,,812,19,174,78,2.34,21.94,9.61,10.11,11.33
+DLG,Dillingham Airport,Dillingham,AK,USA,59.04541,-158.50334,799,8,157,41,1.0,19.85,5.13,2.57,2.51
+SWO,,,,,,,798,18,107,57,2.26,13.72,7.14,3.04,-0.38
+GST,Gustavus Airport,Gustavus,AK,USA,58.42438,-135.70738,764,29,170,62,3.8,23.13,8.12,3.1,3.16
+SCK,,,,,,,747,6,287,92,0.8,38.73,12.32,24.27,23.02
+SHD,,,,,,,722,17,124,75,2.35,17.59,10.39,15.98,14.29
+AKN,King Salmon Airport,King Salmon,AK,USA,58.6768,-156.64922,709,2,143,17,0.28,20.23,2.4,0.81,1.23
+PPG,Pago Pago International Airport (Tafuna Airport),Pago Pago,AS,USA,14.33102,-170.71053,696,1,170,45,0.14,24.46,6.47,33.64,35.02
+STC,St. Cloud Regional Airport,St Cloud,MN,USA,45.54532,-94.05834,695,34,214,117,4.89,32.38,16.83,17.08,20.57
+SLN,,,,,,,685,5,169,85,0.73,24.85,12.41,22.28,25.26
+CGI,,,,,,,675,23,121,74,3.41,18.56,10.96,10.11,11.59
+MWH,,,,,,,674,12,24,15,1.78,3.63,2.23,-3.99,-11.25
+DRT,,,,,,,661,9,59,33,1.36,9.05,4.99,2.27,-7.62
+UST,Northeast Florida Regional Airport (St. Augustine Airport),St. Augustine,FL,USA,,,606,20,179,86,3.3,30.55,14.19,21.94,17.54
+BFF,,,,,,,574,3,80,33,0.52,14.01,5.75,0.43,0.63
+LBF,,,,,,,569,7,36,24,1.23,6.41,4.22,-3.28,-5.78
+LBL,,,,,,,561,6,75,41,1.07,13.51,7.31,7.06,6.43
+PVU,,,,,,,547,7,108,46,1.28,20.0,8.41,14.47,10.87
+HHH,,,,,,,535,30,89,59,5.61,17.62,11.03,2.69,5.56
+TEX,,,,,,,520,62,63,80,11.92,13.76,15.38,0.56,0.1
+HYA,Barnstable Municipal Airport,Hyannis,MA,USA,41.66934,-70.28036,463,5,96,50,1.08,20.96,10.8,17.84,9.28
+FOE,,,,,,,449,28,123,85,6.24,29.22,18.93,17.06,21.17
+IFP,,,,,,,364,0,76,21,0.0,20.88,5.77,7.1,11.79
+PSM,,,,,,,303,6,83,44,1.98,27.95,14.52,24.23,18.11
+SPN,,,,,,,263,7,38,18,2.66,14.84,6.84,5.38,3.35
+PRC,,,,,,,236,1,48,20,0.42,20.43,8.47,9.95,14.66
+UTM,,,,,,,208,4,29,11,1.92,14.22,5.29,3.63,-5.33
+EAR,,,,,,,200,1,14,5,0.5,7.04,2.5,-7.88,-14.61
+HGR,,,,,,,138,0,46,17,0.0,33.33,12.32,26.76,22.46
+OGS,,,,,,,137,11,32,19,8.03,25.4,13.87,13.98,6.74
+OGD,,,,,,,126,1,38,14,0.79,30.4,11.11,19.06,16.29
+OWB,,,,,,,111,4,34,15,3.6,31.78,13.51,27.64,24.93
+PIR,,,,,,,3,0,2,0,0.0,66.67,0.0,37.0,13.33
+MCN,,,,,,,2,0,1,0,0.0,50.0,0.0,33.5,14.0
+YNG,,,,,,,2,0,1,1,0.0,50.0,50.0,63.0,75.0
+TKI,,,,,,,1,0,0,0,0.0,0.0,0.0,45.0,
+TUP,,,,,,,1,0,0,0,0.0,0.0,0.0,-2.0,-12.0
+ENV,,,,,,,1,0,0,0,0.0,0.0,0.0,157.0,
+EFD,,,,,,,1,0,1,0,0.0,100.0,0.0,7.0,56.0

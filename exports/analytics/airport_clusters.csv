@@ -1,0 +1,338 @@
+origin,airport_name,city,state,latitude,longitude,total_flights,pct_delayed_15,pct_severe_event,pct_cancelled,avg_arr_delay,cluster_id,cluster_label
+HNL,Honolulu International Airport,Honolulu,HI,21.31869,-157.92241,506885,10.31,2.56,0.45,0.88,0,Ổn định — Ít trễ
+OGG,Kahului Airport,Kahului,HI,20.89865,-156.43046,225731,10.68,2.82,0.55,0.25,0,Ổn định — Ít trễ
+ANC,Ted Stevens Anchorage International Airport,Anchorage,AK,61.17432,-149.99619,177173,11.88,3.4,0.94,-1.32,0,Ổn định — Ít trễ
+KOA,Kona International Airport at Keahole,Kailua/Kona,HI,19.73877,-156.04563,126437,9.54,2.69,0.54,-0.19,0,Ổn định — Ít trễ
+LIH,Lihue Airport,Lihue,HI,21.97598,-159.33896,121449,9.43,2.69,0.59,0.01,0,Ổn định — Ít trễ
+GEG,Spokane International Airport,Spokane,WA,47.61986,-117.53384,110508,12.37,3.79,0.68,0.23,0,Ổn định — Ít trễ
+ITO,Hilo International Airport,Hilo,HI,19.72026,-155.04847,67398,7.88,1.78,0.33,0.43,0,Ổn định — Ít trễ
+FNT,Bishop International Airport,Flint,MI,42.9655,-83.74346,46237,15.02,6.2,1.6,1.78,0,Ổn định — Ít trễ
+JNU,Juneau International Airport,Juneau,AK,58.35496,-134.57628,43098,14.95,5.66,1.5,1.35,0,Ổn định — Ít trễ
+BZN,Bozeman Yellowstone International Airport (Gallatin Field Airport),Bozeman,MT,45.7769,-111.15301,42939,13.89,5.48,0.82,1.17,0,Ổn định — Ít trễ
+GJT,Grand Junction Regional Airport (Walker Field),Grand Junction,CO,39.12241,-108.52673,42429,12.03,5.29,1.48,0.85,0,Ổn định — Ít trễ
+HRL,Valley International Airport,Harlingen,TX,26.22851,-97.65439,39527,13.88,5.51,1.62,3.32,0,Ổn định — Ít trễ
+FAI,Fairbanks International Airport,Fairbanks,AK,64.81368,-147.85967,37109,11.93,3.66,0.8,-1.68,0,Ổn định — Ít trễ
+BIL,Billings Logan International Airport,Billings,MT,45.80766,-108.54286,35041,10.57,4.1,0.87,-1.06,0,Ổn định — Ít trễ
+PSC,Tri-Cities Airport,Pasco,WA,46.26468,-119.11903,32342,11.8,5.0,1.33,0.05,0,Ổn định — Ít trễ
+MSO,Missoula International Airport,Missoula,MT,46.91631,-114.09056,30102,13.11,4.87,0.99,1.56,0,Ổn định — Ít trễ
+IDA,Idaho Falls Regional Airport,Idaho Falls,ID,43.51456,-112.07017,27116,10.89,4.18,1.24,-1.07,0,Ổn định — Ít trễ
+YUM,Yuma International Airport,Yuma,AZ,32.65658,-114.60597,26838,9.85,4.08,1.33,-0.6,0,Ổn định — Ít trễ
+EYW,Key West International Airport,Key West,FL,24.55611,-81.75956,24944,14.09,6.05,1.54,2.06,0,Ổn định — Ít trễ
+KTN,Ketchikan International Airport,Ketchikan,AK,55.35557,-131.71374,24088,15.29,5.54,1.44,0.22,0,Ổn định — Ít trễ
+SGU,St. George Regional Airport,St George,UT,37.09058,-113.59306,22821,10.15,3.12,0.53,-0.82,0,Ổn định — Ít trễ
+FCA,Glacier Park International Airport,Kalispell,MT,48.3114,-114.25507,21999,10.81,4.06,0.84,-1.48,0,Ổn định — Ít trễ
+GTF,Great Falls International Airport,Great Falls,MT,47.482,-111.37069,18926,10.29,3.78,0.76,-1.47,0,Ổn định — Ít trễ
+CPR,Natrona County International Airport,Casper,WY,42.90836,-106.46447,18587,12.15,5.36,1.67,-0.85,0,Ổn định — Ít trễ
+FLG,Flagstaff Pulliam Airport,Flagstaff,AZ,35.13845,-111.67122,18084,10.23,6.2,3.05,-0.79,0,Ổn định — Ít trễ
+HLN,Helena Regional Airport,Helena,MT,46.60682,-111.98275,16551,9.16,3.3,0.77,-2.91,0,Ổn định — Ít trễ
+LCH,Lake Charles Regional Airport,Lake Charles,LA,30.1261,-93.2234,15545,12.34,6.81,2.41,0.54,0,Ổn định — Ít trễ
+GFK,Grand Forks International Airport,Grand Forks,ND,47.94926,-97.17611,14921,12.42,6.3,2.25,-0.28,0,Ổn định — Ít trễ
+CLD,McClellan-Palomar Airport,San Diego,CA,33.12723,-117.27873,14274,14.46,5.74,2.06,3.43,0,Ổn định — Ít trễ
+RKS,Rock Springs-Sweetwater County Airport,Rock Springs,WY,41.59422,-109.06519,14204,14.35,6.88,2.87,0.6,0,Ổn định — Ít trễ
+SIT,Sitka Rocky Gutierrez Airport,Sitka,AK,57.04714,-135.3616,13166,13.25,4.94,1.03,0.96,0,Ổn định — Ít trễ
+GCC,Gillette-Campbell County Airport,Gillette,WY,44.3489,-105.53936,13047,12.59,6.28,2.22,0.25,0,Ổn định — Ít trễ
+ELM,Elmira/Corning Regional Airport,Elmira,NY,42.15991,-76.89144,12936,15.44,7.18,1.64,1.04,0,Ổn định — Ít trễ
+TWF,Magic Valley Regional Airport (Joslin Field),Twin Falls,ID,42.4818,-114.48774,12064,10.59,3.82,1.16,-2.16,0,Ổn định — Ít trễ
+PIH,Pocatello Regional Airport,Pocatello,ID,42.91131,-112.59586,11082,9.67,3.08,1.05,-3.92,0,Ổn định — Ít trễ
+BET,Bethel Airport,Bethel,AK,60.77978,-161.838,9767,13.06,5.87,2.84,0.24,0,Ổn định — Ít trễ
+EKO,Elko Regional Airport,Elko,NV,40.82493,-115.7917,9753,8.46,3.74,1.75,-2.41,0,Ổn định — Ít trễ
+SMX,Santa Maria Public Airport (Capt G. Allan Hancock Field),Santa Maria,CA,34.89925,-120.45758,9442,11.83,6.37,2.81,0.3,0,Ổn định — Ít trễ
+COD,Yellowstone Regional Airport,Cody,WY,44.52019,-109.0238,9400,14.21,6.35,2.36,1.92,0,Ổn định — Ít trễ
+STX,Henry E. Rohlsen Airport,Christiansted,VI,17.70189,-64.79856,8846,17.14,5.72,1.09,2.51,0,Ổn định — Ít trễ
+BLI,Bellingham International Airport,Bellingham,WA,48.79275,-122.53753,7981,12.56,3.87,0.56,-0.44,0,Ổn định — Ít trễ
+SCC,Deadhorse Airport (Prudhoe Bay Airport),Deadhorse,AK,70.19476,-148.46516,7945,12.86,5.42,2.22,-0.71,0,Ổn định — Ít trễ
+PSE,Mercedita Airport,Ponce,PR,18.0083,-66.56301,7899,15.94,8.0,2.54,-0.21,0,Ổn định — Ít trễ
+PIE,,,,,,7600,15.93,7.24,0.63,3.39,0,Ổn định — Ít trễ
+WRG,Wrangell Airport,Wrangell,AK,56.48433,-132.36982,7250,15.02,6.32,1.93,-0.04,0,Ổn định — Ít trễ
+CDV,Merle K. (Mudhole) Smith Airport,Cordova,AK,60.49183,-145.47765,7229,14.37,5.49,1.49,-1.66,0,Ổn định — Ít trễ
+YAK,Yakutat Airport,Yakutat,AK,59.50336,-139.66023,7227,12.6,5.6,1.62,-4.35,0,Ổn định — Ít trễ
+PSG,Petersburg James A. Johnson Airport,Petersburg,AK,56.80165,-132.94528,7189,16.6,6.47,1.79,0.24,0,Ổn định — Ít trễ
+BTM,Bert Mooney Airport,Butte,MT,45.9548,-112.49746,7164,6.89,5.0,2.5,-3.9,0,Ổn định — Ít trễ
+LWS,Lewiston-Nez Perce County Airport,Lewiston,ID,46.3745,-117.01539,6832,5.52,2.08,0.54,-5.6,0,Ổn định — Ít trễ
+CDC,Cedar City Regional Airport,Cedar City,UT,37.70097,-113.09858,6343,10.89,3.22,0.73,-1.81,0,Ổn định — Ít trễ
+BGM,Greater Binghamton Airport,Binghamton,NY,42.20848,-75.97961,5504,14.46,7.89,2.11,2.18,0,Ổn định — Ít trễ
+AZA,,,,,,5382,16.69,5.74,0.71,3.52,0,Ổn định — Ít trễ
+BJI,Bemidji Regional Airport,Bemidji,MN,47.50942,-94.93372,5133,10.51,5.24,1.54,0.69,0,Ổn định — Ít trễ
+ABR,Aberdeen Regional Airport,Aberdeen,SD,45.44906,-98.42183,5072,11.83,5.28,1.68,1.92,0,Ổn định — Ít trễ
+HIB,Range Regional Airport (Chisholm-Hibbing Airport),Hibbing,MN,47.3866,-92.83899,4828,11.47,6.42,2.65,-1.58,0,Ổn định — Ít trễ
+HOB,Lea County Regional Airport,Hobbs,NM,32.68753,-103.21703,4623,12.31,7.46,2.68,0.46,0,Ổn định — Ít trễ
+BRD,Brainerd Lakes Regional Airport,Brainerd,MN,46.39786,-94.13723,4537,15.04,5.95,1.96,1.21,0,Ổn định — Ít trễ
+IMT,Ford Airport,Iron Mountain/Kingsford,MI,45.81835,-88.11454,4205,13.3,7.37,2.38,2.21,0,Ổn định — Ít trễ
+IYK,,,,,,4149,5.1,5.01,4.03,-4.96,0,Ổn định — Ít trễ
+INL,Falls International Airport,International Falls,MN,48.56619,-93.40307,3990,12.22,6.62,2.18,0.63,0,Ổn định — Ít trễ
+IPL,,,,,,3095,10.4,3.59,1.49,-1.21,0,Ổn định — Ít trễ
+WYS,Westerly State Airport,West Yellowstone,MT,44.6884,-111.11764,2593,6.44,2.08,0.54,-4.14,0,Ổn định — Ít trễ
+OXR,,,,,,1623,5.87,4.0,2.34,-5.25,0,Ổn định — Ít trễ
+CNY,Canyonlands Field,Moab,UT,38.75496,-109.75484,1147,7.73,3.75,0.7,-8.32,0,Ổn định — Ít trễ
+VEL,Valdez Airport,Vernal,UT,40.4409,-109.50992,1044,6.84,4.02,1.92,-3.98,0,Ổn định — Ít trễ
+ATL,Hartsfield-Jackson Atlanta International Airport,Atlanta,GA,33.64044,-84.42694,3903244,18.02,6.37,1.13,4.05,1,Rủi ro trung bình
+ORD,Chicago O'Hare International Airport,Chicago,IL,41.9796,-87.90446,3001285,23.95,10.58,2.62,8.84,1,Rủi ro trung bình
+DFW,Dallas/Fort Worth International Airport,Dallas-Fort Worth,TX,32.89595,-97.0372,2546075,22.3,8.44,1.99,8.2,1,Rủi ro trung bình
+DEN,Denver International Airport,Denver,CO,39.85841,-104.667,2300550,20.9,6.85,1.03,5.98,1,Rủi ro trung bình
+LAX,Los Angeles International Airport,Los Angeles,CA,33.94254,-118.40807,2133445,19.06,6.01,1.03,4.39,1,Rủi ro trung bình
+PHX,Phoenix Sky Harbor International Airport,Phoenix,AZ,33.43417,-112.00806,1720614,16.94,4.56,0.66,3.09,1,Rủi ro trung bình
+IAH,George Bush Intercontinental Airport,Houston,TX,29.98047,-95.33972,1672053,19.27,6.7,1.28,5.38,1,Rủi ro trung bình
+SFO,San Francisco International Airport,San Francisco,CA,37.619,-122.37484,1612933,22.61,9.32,1.79,7.47,1,Rủi ro trung bình
+LAS,McCarran International Airport,Las Vegas,NV,36.08036,-115.15233,1472436,18.92,5.65,0.72,4.37,1,Rủi ro trung bình
+CLT,Charlotte Douglas International Airport,Charlotte,NC,35.21401,-80.94313,1334522,20.11,6.83,1.45,5.31,1,Rủi ro trung bình
+DTW,Detroit Metropolitan Airport,Detroit,MI,42.21206,-83.34884,1290013,18.34,6.8,1.25,3.55,1,Rủi ro trung bình
+MSP,Minneapolis-Saint Paul International Airport,Minneapolis,MN,44.88055,-93.21692,1258951,16.87,5.75,1.01,2.01,1,Rủi ro trung bình
+MCO,Orlando International Airport,Orlando,FL,28.42889,-81.31603,1227400,18.84,7.15,1.01,5.44,1,Rủi ro trung bình
+EWR,Newark Liberty International Airport,Newark,NJ,40.6925,-74.16866,1182327,24.57,11.71,3.12,7.63,1,Rủi ro trung bình
+BOS,Gen. Edward Lawrence Logan International Airport,Boston,MA,42.36435,-71.00518,1171494,20.19,8.53,2.2,4.19,1,Rủi ro trung bình
+SLC,Salt Lake City International Airport,Salt Lake City,UT,40.78839,-111.97777,1146480,13.67,3.97,0.52,0.64,1,Rủi ro trung bình
+SEA,Seattle-Tacoma International Airport,Seattle,WA,47.44898,-122.30931,1142246,15.46,4.03,0.48,1.37,1,Rủi ro trung bình
+LGA,LaGuardia Airport (Marine Air Terminal),New York,NY,40.77724,-73.87261,1080902,21.62,11.21,3.84,4.02,1,Rủi ro trung bình
+JFK,John F. Kennedy International Airport (New York International Airport),New York,NY,40.63975,-73.77893,1058511,22.27,9.83,2.22,3.67,1,Rủi ro trung bình
+BWI,Baltimore-Washington International Airport,Baltimore,MD,39.1754,-76.6682,1003452,20.61,7.18,1.61,5.61,1,Rủi ro trung bình
+MDW,Chicago Midway International Airport,Chicago,IL,41.78598,-87.75242,870692,22.4,7.02,1.56,6.36,1,Rủi ro trung bình
+PHL,Philadelphia International Airport,Philadelphia,PA,39.87195,-75.24114,835271,21.43,8.63,1.89,4.17,1,Rủi ro trung bình
+DCA,Ronald Reagan Washington National Airport,Arlington,VA,38.85208,-77.03772,814016,18.18,8.53,2.77,3.61,1,Rủi ro trung bình
+SAN,San Diego International Airport (Lindbergh Field),San Diego,CA,32.73356,-117.18966,797453,16.54,5.4,1.13,2.8,1,Rủi ro trung bình
+MIA,Miami International Airport,Miami,FL,25.79325,-80.29056,753511,22.25,8.01,1.28,7.39,1,Rủi ro trung bình
+FLL,Fort Lauderdale-Hollywood International Airport,Ft. Lauderdale,FL,26.07258,-80.15275,737310,20.61,7.93,1.22,6.17,1,Rủi ro trung bình
+TPA,Tampa International Airport,Tampa,FL,27.97547,-82.53325,686678,16.87,6.11,0.96,3.83,1,Rủi ro trung bình
+IAD,Washington Dulles International Airport,Chantilly,VA,38.94453,-77.45581,605454,20.25,9.35,2.16,5.62,1,Rủi ro trung bình
+STL,St. Louis International Airport at Lambert Field,St Louis,MO,38.74769,-90.35999,568963,18.98,6.45,1.36,4.72,1,Rủi ro trung bình
+BNA,Nashville International Airport,Nashville,TN,36.12448,-86.67818,564660,18.98,6.78,1.46,5.11,1,Rủi ro trung bình
+DAL,Dallas Love Field,Dallas,TX,32.84711,-96.85177,554886,21.37,6.37,1.36,7.63,1,Rủi ro trung bình
+PDX,Portland International Airport,Portland,OR,45.58872,-122.5975,554122,13.54,4.11,0.59,1.04,1,Rủi ro trung bình
+HOU,William P. Hobby Airport,Houston,TX,29.64542,-95.27889,553433,21.94,6.75,1.59,7.46,1,Rủi ro trung bình
+MCI,Kansas City International Airport,Kansas City,MO,39.29761,-94.71391,481285,16.48,6.08,1.33,3.19,1,Rủi ro trung bình
+OAK,Oakland International Airport,Oakland,CA,37.72129,-122.22072,473716,17.73,4.67,1.17,4.25,1,Rủi ro trung bình
+AUS,Austin-Bergstrom International Airport,Austin,TX,30.19453,-97.66987,468601,16.5,5.6,0.96,3.89,1,Rủi ro trung bình
+CLE,Cleveland Hopkins International Airport,Cleveland,OH,41.41089,-81.8494,447494,17.14,7.22,1.77,3.46,1,Rủi ro trung bình
+RDU,Raleigh-Durham International Airport,Raleigh,NC,35.87764,-78.78747,442069,18.53,8.03,2.1,5.04,1,Rủi ro trung bình
+SJC,Norman Y. Mineta San José International Airport,San Jose,CA,37.36186,-121.92901,440830,15.5,4.57,1.0,2.95,1,Rủi ro trung bình
+SMF,Sacramento International Airport,Sacramento,CA,38.69542,-121.59077,437978,15.82,4.82,0.95,3.57,1,Rủi ro trung bình
+MSY,Louis Armstrong New Orleans International Airport,New Orleans,LA,29.99339,-90.25803,422941,17.12,5.94,1.09,4.0,1,Rủi ro trung bình
+SNA,John Wayne Airport (Orange County Airport),Santa Ana,CA,33.67566,-117.86822,414091,14.93,4.89,1.06,1.81,1,Rủi ro trung bình
+MKE,General Mitchell International Airport,Milwaukee,WI,42.94722,-87.89658,367575,18.08,7.15,1.6,4.12,1,Rủi ro trung bình
+SAT,San Antonio International Airport,San Antonio,TX,29.53369,-98.46978,363933,15.34,5.09,0.96,2.9,1,Rủi ro trung bình
+MEM,Memphis International Airport,Memphis,TN,35.04242,-89.97667,349992,16.01,6.75,1.81,2.87,1,Rủi ro trung bình
+CVG,Cincinnati/Northern Kentucky International Airport,Covington,KY,39.04614,-84.66217,327569,19.21,8.27,2.02,5.29,1,Rủi ro trung bình
+PIT,Pittsburgh International Airport,Pittsburgh,PA,40.49147,-80.23287,327235,16.84,6.41,1.53,1.98,1,Rủi ro trung bình
+IND,Indianapolis International Airport,Indianapolis,IN,39.71733,-86.29438,324193,17.3,6.94,1.56,3.62,1,Rủi ro trung bình
+CMH,Port Columbus International Airport,Columbus,OH,39.99799,-82.89188,291251,17.99,7.54,1.87,4.39,1,Rủi ro trung bình
+RSW,Southwest Florida International Airport,Ft. Myers,FL,26.53617,-81.75517,282794,16.46,6.51,1.12,3.14,1,Rủi ro trung bình
+ABQ,Albuquerque International Sunport,Albuquerque,NM,35.04022,-106.60919,269861,16.2,5.02,0.84,3.37,1,Rủi ro trung bình
+BUR,Bob Hope Airport (Hollywood Burbank Airport),Burbank,CA,34.20062,-118.3585,247125,14.77,5.67,1.73,2.8,1,Rủi ro trung bình
+SJU,Luis Muñoz Marín International Airport,San Juan,PR,18.43942,-66.00183,244702,19.4,6.71,1.21,4.58,1,Rủi ro trung bình
+JAX,Jacksonville International Airport,Jacksonville,FL,30.49406,-81.68786,243760,16.6,6.61,1.44,3.89,1,Rủi ro trung bình
+PBI,Palm Beach International Airport,West Palm Beach,FL,26.68316,-80.09559,242554,19.98,8.23,1.48,6.68,1,Rủi ro trung bình
+BDL,Bradley International Airport,Windsor Locks,CT,41.93887,-72.68323,226677,15.96,6.38,1.84,0.83,1,Rủi ro trung bình
+ONT,Ontario International Airport,Ontario,CA,34.056,-117.60119,219066,15.04,5.06,0.98,2.88,1,Rủi ro trung bình
+BUF,Buffalo Niagara International Airport,Buffalo,NY,42.94052,-78.73217,216565,17.2,7.54,1.97,3.4,1,Rủi ro trung bình
+OMA,Eppley Airfield,Omaha,NE,41.30252,-95.89417,214008,16.18,6.44,1.55,2.93,1,Rủi ro trung bình
+OKC,Will Rogers World Airport,Oklahoma City,OK,35.39309,-97.60073,202299,16.27,6.39,1.57,3.77,1,Rủi ro trung bình
+TUS,Tucson International Airport,Tucson,AZ,32.11608,-110.94103,190078,13.87,4.59,0.78,1.7,1,Rủi ro trung bình
+TUL,Tulsa International Airport,Tulsa,OK,36.19837,-95.88824,176847,15.78,6.53,1.69,3.46,1,Rủi ro trung bình
+RIC,Richmond International Airport,Richmond,VA,37.50517,-77.31967,175338,18.99,9.16,2.34,5.81,1,Rủi ro trung bình
+RNO,Reno/Tahoe International Airport,Reno,NV,39.49858,-119.76806,175156,16.14,5.38,0.94,3.46,1,Rủi ro trung bình
+ELP,El Paso International Airport,El Paso,TX,31.80667,-106.37781,174476,15.62,5.42,1.05,4.08,1,Rủi ro trung bình
+BHM,Birmingham-Shuttlesworth International Airport,Birmingham,AL,33.56294,-86.75355,164557,17.46,6.88,1.45,4.83,1,Rủi ro trung bình
+SDF,Louisville International Airport (Standiford Field),Louisville,KY,38.17439,-85.736,154351,18.41,7.69,1.75,5.41,1,Rủi ro trung bình
+PVD,Theodore Francis Green State Airport,Providence,RI,41.724,-71.42822,153072,16.1,6.81,1.98,1.25,1,Rủi ro trung bình
+CHS,Charleston International Airport/Charleston AFB,Charleston,SC,32.89865,-80.04051,147881,18.25,8.68,2.46,5.12,1,Rủi ro trung bình
+ORF,Norfolk International Airport,Norfolk,VA,36.89461,-76.20122,144062,17.49,8.18,2.41,4.74,1,Rủi ro trung bình
+LIT,Bill and Hillary Clinton National Airport (Adams Field),Little Rock,AR,34.7294,-92.22425,140200,18.74,7.81,1.95,5.92,1,Rủi ro trung bình
+BOI,Boise Airport (Boise Air Terminal),Boise,ID,43.56444,-116.22278,137056,14.56,5.14,0.67,2.74,1,Rủi ro trung bình
+LGB,Long Beach Airport (Daugherty Field),Long Beach,CA,33.81772,-118.15161,135945,15.73,5.93,0.75,3.09,1,Rủi ro trung bình
+GRR,Gerald R. Ford International Airport,Grand Rapids,MI,42.88082,-85.52277,120725,17.95,7.92,2.03,4.17,1,Rủi ro trung bình
+DSM,Des Moines International Airport,Des Moines,IA,41.53493,-93.66068,117076,18.61,8.23,2.21,5.3,1,Rủi ro trung bình
+PSP,Palm Springs International Airport,Palm Springs,CA,33.82922,-116.50625,107890,16.93,7.35,1.23,5.49,1,Rủi ro trung bình
+FAT,Fresno Yosemite International Airport,Fresno,CA,36.77619,-119.71814,104671,17.38,7.22,1.1,6.44,1,Rủi ro trung bình
+COS,City of Colorado Springs Municipal Airport,Colorado Springs,CO,38.80581,-104.70025,103270,18.11,7.65,1.55,6.54,1,Rủi ro trung bình
+MSN,Dane County Regional Airport,Madison,WI,43.13986,-89.33751,102679,17.04,8.62,2.5,3.82,1,Rủi ro trung bình
+ICT,Wichita Dwight D. Eisenhower National Airport (Wichita Mid-Continent Airport),Wichita,KS,37.64996,-97.43305,102371,16.85,7.75,2.06,4.3,1,Rủi ro trung bình
+ALB,Albany International Airport,Albany,NY,42.74812,-73.80298,101076,16.38,6.66,1.76,1.18,1,Rủi ro trung bình
+MHT,Manchester-Boston Regional Airport,Manchester,NH,42.93452,-71.43706,95535,15.32,6.76,2.04,1.01,1,Rủi ro trung bình
+GSP,Greenville-Spartanburg International Airport,Greer,SC,34.89567,-82.21886,90681,17.89,8.39,2.24,5.17,1,Rủi ro trung bình
+PNS,Pensacola International Airport (Pensacola Gulf Coast Regional Airport),Pensacola,FL,30.47331,-87.18744,87965,16.42,6.77,1.75,4.12,1,Rủi ro trung bình
+JAN,Jackson-Evers International Airport,Jackson,MS,32.31117,-90.07589,86913,18.37,7.56,2.02,5.64,1,Rủi ro trung bình
+MAF,Midland International Airport,Midland,TX,31.94253,-102.20191,76680,15.72,6.97,2.01,4.78,1,Rủi ro trung bình
+HSV,Huntsville International Airport,Huntsville,AL,34.64045,-86.77311,75632,16.76,7.86,2.26,3.77,1,Rủi ro trung bình
+CAK,Akron-Canton Regional Airport,Akron,OH,40.91631,-81.44247,75432,17.96,7.83,1.8,4.43,1,Rủi ro trung bình
+LBB,Lubbock Preston Smith International Airport,Lubbock,TX,33.66364,-101.82278,65288,15.41,6.89,2.09,4.61,1,Rủi ro trung bình
+ISP,Long Island MacArthur Airport,Islip,NY,40.79524,-73.10021,61037,15.64,6.62,1.93,2.18,1,Rủi ro trung bình
+SRQ,Sarasota-Bradenton International Airport,Sarasota,FL,27.39533,-82.55411,46497,16.85,7.09,1.16,5.53,1,Rủi ro trung bình
+ECP,Northwest Florida Beaches International Airport,Panama City,FL,,,43986,15.1,6.44,1.24,3.66,1,Rủi ro trung bình
+STT,Cyril E. King Airport,Charlotte Amalie,VI,18.33731,-64.97336,36850,16.8,6.63,1.48,1.53,1,Rủi ro trung bình
+DAY,James M. Cox Dayton International Airport,Dayton,OH,39.90238,-84.21938,111139,18.07,8.66,2.57,5.25,2,Rủi ro cao
+XNA,Northwest Arkansas Regional Airport,Fayetteville/Springdale/Rogers,AR,36.28187,-94.30681,108981,19.71,10.32,2.96,7.75,2,Rủi ro cao
+TYS,McGhee Tyson Airport,Knoxville,TN,35.81249,-83.99286,108278,19.44,9.27,2.2,6.44,2,Rủi ro cao
+ROC,Greater Rochester International Airport,Rochester,NY,43.11887,-77.67238,103112,18.5,9.11,2.58,4.47,2,Rủi ro cao
+SAV,Savannah/Hilton Head International Airport,Savannah,GA,32.12758,-81.20214,98821,19.78,9.44,2.48,7.36,2,Rủi ro cao
+GSO,Piedmont Triad International Airport,Greensboro,NC,36.09775,-79.9373,88037,19.81,10.19,2.99,6.45,2,Rủi ro cao
+SBA,Santa Barbara Municipal Airport (Santa Barbara Airport),Santa Barbara,CA,34.42621,-119.84037,87302,18.09,9.76,2.2,6.88,2,Rủi ro cao
+HPN,Westchester County Airport,White Plains,NY,41.06696,-73.70757,86925,21.92,10.86,3.09,6.8,2,Rủi ro cao
+SYR,Syracuse Hancock International Airport,Syracuse,NY,43.11119,-76.10631,82127,19.68,9.65,2.68,4.8,2,Rủi ro cao
+BTR,Baton Rouge Metropolitan Airport,Baton Rouge,LA,30.53316,-91.14963,80276,20.09,9.63,2.31,9.2,2,Rủi ro cao
+LEX,Blue Grass Airport,Lexington,KY,38.03697,-84.60539,73149,18.81,9.29,2.56,5.92,2,Rủi ro cao
+CID,The Eastern Iowa Airport,Cedar Rapids,IA,41.88459,-91.71087,69536,19.06,9.27,2.86,5.7,2,Rủi ro cao
+PWM,Portland International Jetport,Portland,ME,43.64617,-70.30875,67385,19.33,10.23,3.17,5.72,2,Rủi ro cao
+CAE,Columbia Metropolitan Airport,Columbia,SC,33.93884,-81.11954,67373,19.91,9.69,2.42,7.61,2,Rủi ro cao
+SGF,Springfield-Branson National Airport,Springfield,MO,37.24433,-93.38686,65243,19.16,9.45,2.57,7.77,2,Rủi ro cao
+VPS,Destin-Fort Walton Beach Airport/Eglin AFB,Valparaiso,FL,30.48325,-86.5254,59725,19.01,8.21,2.05,6.08,2,Rủi ro cao
+SHV,Shreveport Regional Airport,Shreveport,LA,32.44663,-93.8256,59227,17.58,8.78,2.45,6.48,2,Rủi ro cao
+CRP,Corpus Christi International Airport,Corpus Christi,TX,27.77036,-97.50122,59088,15.83,7.33,2.33,4.35,2,Rủi ro cao
+AMA,Rick Husband Amarillo International Airport,Amarillo,TX,35.21937,-101.70593,58619,16.95,7.57,2.29,5.36,2,Rủi ro cao
+FSD,Sioux Falls Regional Airport,Sioux Falls,SD,43.58135,-96.7417,58066,19.31,9.34,2.57,6.48,2,Rủi ro cao
+MOB,Mobile Regional Airport,Mobile,AL,30.69142,-88.24283,57346,18.24,8.46,2.23,6.81,2,Rủi ro cao
+FAR,Hector International Airport,Fargo,ND,46.91935,-96.81499,51743,17.69,8.45,2.55,4.52,2,Rủi ro cao
+GRB,Green Bay-Austin Straubel International Airport,Green Bay,WI,44.48507,-88.12959,50944,16.88,9.12,3.25,3.77,2,Rủi ro cao
+BTV,Burlington International Airport,Burlington,VT,44.473,-73.15031,50895,21.49,11.44,3.58,7.18,2,Rủi ro cao
+MYR,Myrtle Beach International Airport,Myrtle Beach,SC,33.67975,-78.92833,50480,18.19,8.92,2.37,4.85,2,Rủi ro cao
+MLI,Quad City International Airport,Moline,IL,41.44853,-90.50754,50349,18.86,9.01,2.54,5.77,2,Rủi ro cao
+MDT,Harrisburg International Airport,Harrisburg,PA,40.1935,-76.7634,50261,16.36,8.18,2.29,3.16,2,Rủi ro cao
+LFT,Lafayette Regional Airport,Lafayette,LA,30.20528,-91.98766,49977,17.7,8.58,2.58,5.8,2,Rủi ro cao
+FWA,Fort Wayne International Airport,Fort Wayne,IN,40.97847,-85.19515,49672,18.27,9.52,2.7,6.16,2,Rủi ro cao
+CHA,Chattanooga Metropolitan Airport (Lovell Field),Chattanooga,TN,35.03527,-85.20379,49253,19.74,8.81,1.84,7.48,2,Rủi ro cao
+SBN,South Bend International Airport (South Bend Regional),South Bend,IN,41.70895,-86.31847,48006,19.01,9.78,2.8,6.11,2,Rủi ro cao
+GPT,Gulfport-Biloxi International Airport,Gulfport-Biloxi,MS,30.40728,-89.07009,46460,17.45,7.96,2.22,5.63,2,Rủi ro cao
+EUG,Eugene Airport (Mahlon Sweet Field),Eugene,OR,44.12326,-123.21869,46435,17.73,9.13,1.88,6.16,2,Rủi ro cao
+MRY,Monterey Regional Airport (Monterey Peninsula Airport),Monterey,CA,36.58698,-121.84295,45545,18.81,11.05,3.65,7.39,2,Rủi ro cao
+AVL,Asheville Regional Airport,Asheville,NC,35.43619,-82.54181,45112,21.28,10.02,2.38,8.17,2,Rủi ro cao
+TLH,Tallahassee International Airport,Tallahassee,FL,30.39653,-84.35033,44407,19.0,8.29,1.86,6.44,2,Rủi ro cao
+SBP,San Luis Obispo County Regional Airport (McChesney Field),San Luis Obispo,CA,35.23706,-120.64239,42985,20.17,10.62,2.44,8.56,2,Rủi ro cao
+RAP,Rapid City Regional Airport,Rapid City,SD,44.04532,-103.05737,42267,15.88,7.79,2.32,4.11,2,Rủi ro cao
+PIA,General Wayne A. Downing Peoria International Airport,Peoria,IL,40.66424,-89.69331,40829,18.48,9.71,3.13,5.69,2,Rủi ro cao
+EVV,Evansville Regional Airport,Evansville,IN,38.03799,-87.53063,37703,17.46,8.88,2.71,4.56,2,Rủi ro cao
+ATW,Appleton International Airport,Appleton,WI,44.25741,-88.51948,37693,17.32,9.13,3.17,3.8,2,Rủi ro cao
+MFE,McAllen-Miller International Airport (McAllen Miller International),McAllen,TX,26.17583,-98.23861,36989,14.1,7.25,2.21,3.65,2,Rủi ro cao
+MFR,Rogue Valley International Airport,Medford,OR,42.37423,-122.8735,36286,20.77,12.13,2.82,9.2,2,Rủi ro cao
+MGM,Montgomery Regional Airport,Montgomery,AL,32.30064,-86.39398,36169,19.83,8.82,2.01,6.68,2,Rủi ro cao
+JAC,Jackson Hole Airport,Jackson,WY,43.60732,-110.73774,35409,17.68,7.86,1.64,4.69,2,Rủi ro cao
+ILM,Wilmington International Airport,Wilmington,NC,34.27061,-77.90256,34763,15.94,7.78,2.11,4.56,2,Rủi ro cao
+CRW,Yeager Airport,Charleston,WV,38.37315,-81.59319,34103,21.66,10.76,3.07,8.7,2,Rủi ro cao
+TVC,Cherry Capital Airport,Traverse City,MI,44.74144,-85.58224,32686,18.48,9.87,3.13,5.55,2,Rủi ro cao
+AEX,Alexandria International Airport,Alexandria,LA,31.32737,-92.54856,32543,17.35,8.57,2.35,5.93,2,Rủi ro cao
+RDM,Redmond Municipal Airport (Roberts Field),Redmond,OR,44.25407,-121.14996,31790,15.26,7.6,1.7,3.45,2,Rủi ro cao
+AGS,Augusta Regional Airport (Bush Field),Augusta,GA,33.36996,-81.9645,31449,21.24,8.84,1.73,8.41,2,Rủi ro cao
+BMI,Central Illinois Regional Airport at Bloomington-Normal,Bloomington,IL,40.47799,-88.91595,31414,18.38,8.96,2.64,4.39,2,Rủi ro cao
+BFL,Meadows Field,Bakersfield,CA,35.4336,-119.05677,31337,14.77,7.45,1.66,3.25,2,Rủi ro cao
+GRK,Killeen-Fort Hood Regional Airport,Killeen,TX,31.0649,-97.8278,31073,15.83,8.55,3.17,4.55,2,Rủi ro cao
+BIS,Bismarck Municipal Airport,Bismarck,ND,46.77411,-100.74672,30998,15.18,7.0,1.96,2.86,2,Rủi ro cao
+ABE,Lehigh Valley International Airport,Allentown,PA,40.65236,-75.4404,30818,17.37,8.9,2.63,4.96,2,Rủi ro cao
+PHF,Newport News/Williamsburg International Airport,Newport News,VA,37.1319,-76.49299,29537,18.77,8.34,1.97,6.83,2,Rủi ro cao
+MLU,Monroe Regional Airport,Monroe,LA,32.51087,-92.03769,28227,17.59,8.82,2.39,6.51,2,Rủi ro cao
+LNK,Lincoln Airport (Lincoln Municipal),Lincoln,NE,40.85097,-96.75925,27454,17.06,8.8,2.33,5.51,2,Rủi ro cao
+GNV,Gainesville Regional Airport,Gainesville,FL,29.69006,-82.27178,27433,19.45,8.52,1.49,7.71,2,Rủi ro cao
+FAY,Fayetteville Regional Airport,Fayetteville,NC,34.99147,-78.88,27220,19.44,8.99,2.17,8.36,2,Rủi ro cao
+ROA,Roanoke Regional Airport (Woodrum Field),Roanoke,VA,37.32547,-79.97543,27089,20.36,11.29,3.36,8.7,2,Rủi ro cao
+DRO,Durango-La Plata County Airport,Durango,CO,37.15152,-107.75377,25709,16.06,7.52,2.18,3.97,2,Rủi ro cao
+TRI,Tri-Cities Regional Airport,Bristol,TN,36.47521,-82.40742,25594,17.39,8.11,1.79,4.51,2,Rủi ro cao
+LAN,Capital Region International Airport ( Lansing Capital City),Lansing,MI,42.7787,-84.58736,24891,17.39,9.2,3.03,4.35,2,Rủi ro cao
+LRD,Laredo International Airport,Laredo,TX,27.54374,-99.46154,23861,14.81,7.69,2.44,4.41,2,Rủi ro cao
+MBS,MBS International Airport,Saginaw,MI,43.53291,-84.07965,23469,16.23,9.11,3.07,3.06,2,Rủi ro cao
+DLH,Duluth International Airport,Duluth,MN,46.84209,-92.19365,23439,16.63,9.27,3.27,5.01,2,Rủi ro cao
+BRO,Brownsville/South Padre Island International Airport,Brownsville,TX,25.90683,-97.42586,22686,13.54,7.63,2.57,2.66,2,Rủi ro cao
+CHO,Charlottesville-Albemarle Airport,Charlottesville,VA,38.13864,-78.45286,22259,19.35,10.89,3.17,8.02,2,Rủi ro cao
+RST,Rochester International Airport,Rochester,MN,43.90883,-92.49799,21593,17.73,9.36,3.5,4.59,2,Rủi ro cao
+AZO,Kalamazoo/Battle Creek International Airport,Kalamazoo,MI,42.23488,-85.55206,21236,14.64,9.09,4.01,1.1,2,Rủi ro cao
+DAB,Daytona Beach International Airport,Daytona Beach,FL,29.17992,-81.05806,20515,16.51,6.83,1.2,4.67,2,Rủi ro cao
+ABI,Abilene Regional Airport,Abilene,TX,32.41132,-99.6819,20242,15.54,8.11,3.01,5.13,2,Rủi ro cao
+CWA,Central Wisconsin Airport,Mosinee,WI,44.77762,-89.66678,19496,18.62,11.06,4.08,5.58,2,Rủi ro cao
+AVP,Wilkes-Barre/Scranton International Airport,Wilkes-Barre/Scranton,PA,41.33815,-75.72427,19388,17.41,9.11,2.79,5.34,2,Rủi ro cao
+MOT,Minot International Airport,Minot,ND,48.25938,-101.28033,18761,16.61,7.0,2.14,3.97,2,Rủi ro cao
+CMI,University of Illinois - Willard Airport,Champaign/Urbana,IL,40.03925,-88.27806,18690,17.98,10.56,3.99,5.62,2,Rủi ro cao
+FSM,Fort Smith Regional Airport,Fort Smith,AR,35.33659,-94.36744,18344,15.14,7.83,2.59,3.35,2,Rủi ro cao
+EGE,Eagle County Regional Airport,Eagle,CO,39.64257,-106.9177,17986,18.36,10.3,3.01,6.04,2,Rủi ro cao
+SPI,Abraham Lincoln Capital Airport,Springfield,IL,39.84395,-89.67762,17378,17.52,11.03,4.08,6.42,2,Rủi ro cao
+ACY,Atlantic City International Airport,Atlantic City,NJ,39.45758,-74.57717,16902,18.23,8.69,1.98,5.62,2,Rủi ro cao
+CLL,Easterwood Airport,College Station,TX,30.58859,-96.36382,16758,14.02,8.16,3.15,2.7,2,Rủi ro cao
+MLB,Melbourne International Airport,Melbourne,FL,28.10275,-80.64581,16504,16.36,6.63,1.1,4.99,2,Rủi ro cao
+OAJ,Albert J. Ellis Airport,Jacksonville,NC,34.82916,-77.61214,16170,18.68,9.36,2.39,7.55,2,Rủi ro cao
+SUN,Friedman Memorial Airport,Hailey,ID,43.50484,-114.29659,16128,12.27,12.7,8.82,0.91,2,Rủi ro cao
+LSE,La Crosse Regional Airport,La Crosse,WI,43.87938,-91.25654,16086,15.51,7.86,2.77,2.49,2,Rủi ro cao
+BQN,Rafael Hernández Airport,Aguadilla,PR,18.49486,-67.12944,15706,19.61,8.09,1.89,4.66,2,Rủi ro cao
+MTJ,Montrose Regional Airport,Montrose,CO,38.50887,-107.89383,15400,18.36,8.42,2.36,4.22,2,Rủi ro cao
+TYR,Tyler Pounds Regional Airport,Tyler,TX,32.35414,-95.40239,14982,15.49,8.57,3.58,3.4,2,Rủi ro cao
+CSG,Columbus Metropolitan Airport,Columbus,GA,32.51633,-84.93886,14940,18.94,8.79,1.91,7.18,2,Rủi ro cao
+TTN,Trenton Mercer Airport,Trenton,NJ,40.27669,-74.81347,14263,24.46,11.81,1.83,11.59,2,Rủi ro cao
+SWF,Stewart International Airport,Newburgh,NY,41.50409,-74.10484,14152,20.71,9.74,2.11,6.15,2,Rủi ro cao
+SAF,Santa Fe Municipal Airport,Santa Fe,NM,35.61678,-106.08814,13715,19.65,9.19,2.51,7.79,2,Rủi ro cao
+DHN,Dothan Regional Airport,Dothan,AL,31.32134,-85.44963,13585,20.15,9.45,1.88,8.31,2,Rủi ro cao
+MHK,Manhattan Regional Airport,Manhattan,KS,39.14097,-96.67083,12638,18.07,9.09,2.78,5.09,2,Rủi ro cao
+BGR,Bangor International Airport,Bangor,ME,44.80744,-68.82814,12354,21.26,11.31,3.48,6.7,2,Rủi ro cao
+ISN,Sloulin Field International Airport,Williston,ND,48.17794,-103.64235,12214,16.83,7.97,2.05,3.66,2,Rủi ro cao
+ACT,Waco Regional Airport,Waco,TX,31.61129,-97.23052,11691,15.96,8.95,3.94,4.25,2,Rủi ro cao
+HDN,Yampa Valley Airport (Yampa Valley Regional),Hayden,CO,40.48118,-107.21766,11388,17.52,8.61,2.47,2.98,2,Rủi ro cao
+SJT,San Angelo Regional Airport (Mathis Field),San Angelo,TX,31.35775,-100.49631,10541,17.69,9.33,3.33,5.48,2,Rủi ro cao
+ROW,Roswell International Air Center,Roswell,NM,33.30156,-104.53056,10005,16.16,7.8,2.56,4.43,2,Rủi ro cao
+LAW,Lawton-Fort Sill Regional Airport,Lawton,OK,34.56771,-98.41664,9997,15.78,9.89,4.06,3.87,2,Rủi ro cao
+VLD,Valdosta Regional Airport,Valdosta,GA,30.7825,-83.27672,9976,17.28,8.13,1.46,6.53,2,Rủi ro cao
+TXK,Texarkana Regional Airport (Webb Field),Texarkana,AR,33.45371,-93.99102,9910,15.15,9.28,4.35,4.8,2,Rủi ro cao
+ABY,Southwest Georgia Regional Airport,Albany,GA,31.53552,-84.19447,9669,18.03,8.29,1.47,7.91,2,Rủi ro cao
+BQK,Brunswick Golden Isles Airport,Brunswick,GA,31.25903,-81.46631,9659,19.74,8.55,1.93,6.41,2,Rủi ro cao
+SFB,,,,,,9581,21.08,7.37,0.44,7.07,2,Rủi ro cao
+EWN,Coastal Carolina Regional Airport (Craven County Regional),New Bern,NC,35.07297,-77.04294,9517,16.36,8.49,2.37,4.99,2,Rủi ro cao
+GTR,Golden Triangle Regional Airport,Columbus-Starkville-West Point,MS,33.45033,-88.59137,9386,18.11,8.42,1.7,6.18,2,Rủi ro cao
+OME,Nome Airport,Nome,AK,64.5122,-165.44525,8892,17.02,7.57,3.88,3.03,2,Rủi ro cao
+OTZ,Ralph Wien Memorial Airport,Kotzebue,AK,66.88468,-162.59855,8835,16.67,7.36,3.61,2.26,2,Rủi ro cao
+BRW,Wiley Post-Will Rogers Memorial Airport,Barrow,AK,71.28545,-156.766,8575,17.99,6.69,2.53,2.58,2,Rủi ro cao
+SPS,Wichita Falls Municipal Airport/Sheppard AFB,Wichita Falls,TX,33.9888,-98.49189,8363,15.79,9.41,4.58,4.71,2,Rủi ro cao
+SCE,University Park Airport,State College,PA,40.85121,-77.8463,8121,16.95,9.1,2.57,4.08,2,Rủi ro cao
+COU,Columbia Regional Airport,Columbia,MO,38.81809,-92.21963,8026,20.83,10.54,2.74,9.22,2,Rủi ro cao
+ERI,Erie International Airport,Erie,PA,42.08202,-80.17622,7938,18.23,8.82,2.94,4.02,2,Rủi ro cao
+MQT,Sawyer International Airport,Marquette,MI,46.35364,-87.39536,7671,17.54,9.71,2.76,6.33,2,Rủi ro cao
+TOL,Toledo Express Airport,Toledo,OH,41.58681,-83.80783,7146,17.8,10.1,4.0,4.46,2,Rủi ro cao
+MEI,Meridian Regional Airport,Meridian,MS,32.33313,-88.75121,6844,22.62,10.77,1.94,12.21,2,Rủi ro cao
+EAU,Chippewa Valley Regional Airport,Eau Claire,WI,44.86526,-91.48507,6673,17.34,11.0,3.99,7.31,2,Rủi ro cao
+BKG,,,,,,6522,17.72,6.26,1.47,4.66,2,Rủi ro cao
+PAH,Barkley Regional Airport,Paducah,KY,37.06083,-88.77375,6377,17.65,11.23,4.48,6.8,2,Rủi ro cao
+ADQ,Kodiak Airport,Kodiak,AK,57.74997,-152.49386,6129,13.05,10.28,7.11,1.13,2,Rủi ro cao
+PLN,Pellston Regional Airport of Emmet County,Pellston,MI,45.57093,-84.79672,5953,12.92,9.71,3.9,3.36,2,Rủi ro cao
+GUC,Gunnison-Crested Butte Regional Airport,Gunnison,CO,38.53396,-106.93318,5843,18.77,10.71,3.73,5.92,2,Rủi ro cao
+LMT,,,,,,5771,18.42,12.29,3.27,6.64,2,Rủi ro cao
+RHI,Rhinelander-Oneida County Airport,Rhinelander,WI,45.63119,-89.46745,5696,15.51,8.16,3.25,1.81,2,Rủi ro cao
+DBQ,Dubuque Regional Airport,Dubuque,IA,42.40296,-90.70917,5643,16.49,11.55,5.53,4.11,2,Rủi ro cao
+PGD,,,,,,5512,17.23,7.89,0.73,6.26,2,Rủi ro cao
+GGG,East Texas Regional Airport,Longview,TX,32.38486,-94.71171,5431,18.19,9.67,4.23,7.69,2,Rủi ro cao
+ITH,Ithaca Tompkins Regional Airport,Ithaca,NY,42.49103,-76.45844,5089,17.74,8.51,2.52,4.32,2,Rủi ro cao
+GRI,Central Nebraska Regional Airport,Grand Island,NE,40.96747,-98.30861,4732,17.94,7.97,2.32,4.13,2,Rủi ro cao
+LBE,Arnold Palmer Regional Airport,Latrobe,PA,40.27594,-79.4048,4613,17.44,9.1,2.56,2.52,2,Rủi ro cao
+JMS,Jamestown Regional Airport,Jamestown,ND,46.92972,-98.6782,4321,15.13,11.25,5.46,3.2,2,Rủi ro cao
+JLN,Joplin Regional Airport,Joplin,MO,37.15181,-94.49827,4260,19.59,9.74,3.05,9.53,2,Rủi ro cao
+ALO,Waterloo Regional Airport,Waterloo,IA,42.55708,-92.40034,4128,18.94,11.19,4.82,5.6,2,Rủi ro cao
+LAR,Laramie Regional Airport,Laramie,WY,41.31205,-105.67499,4079,14.4,9.49,3.82,2.61,2,Rủi ro cao
+GCK,Garden City Regional Airport,Garden City,KS,37.92752,-100.72441,4071,16.26,8.65,2.7,5.45,2,Rủi ro cao
+APN,Alpena County Regional Airport,Alpena,MI,45.07807,-83.56029,3969,13.21,8.47,2.92,2.88,2,Rủi ro cao
+CIU,Chippewa County International Airport,Sault Ste. Marie,MI,46.25075,-84.47239,3655,16.48,8.34,2.71,8.34,2,Rủi ro cao
+DIK,Dickinson Theodore Roosevelt Regional Airport,Dickinson,ND,46.79739,-102.80195,3488,19.39,9.23,3.15,6.14,2,Rủi ro cao
+ESC,Delta County Airport,Escanaba,MI,45.72267,-87.09373,3443,12.8,8.83,3.11,3.8,2,Rủi ro cao
+HYS,Hays Regional Airport,Hays,KS,38.84494,-99.27403,3217,14.6,8.73,2.89,3.84,2,Rủi ro cao
+GUM,Guam International Airport,Agana,GU,13.48345,-144.79598,3197,19.09,4.35,0.88,5.62,2,Rủi ro cao
+LYH,,,,,,2883,21.34,11.2,3.3,7.43,2,Rủi ro cao
+PIB,Hattiesburg-Laurel Regional Airport,Hattiesburg-Laurel,MS,31.46715,-89.33706,2763,18.15,10.28,1.92,11.77,2,Rủi ro cao
+DVL,Devils Lake Regional Airport,Devils Lake,ND,48.11425,-98.90878,2761,13.62,9.89,4.82,5.76,2,Rủi ro cao
+IAG,Niagara Falls International Airport,Niagara Falls,NY,43.10726,-78.94538,2094,20.79,10.51,3.53,7.27,2,Rủi ro cao
+PBG,Plattsburgh International Airport,Plattsburgh,NY,,,2079,21.93,8.75,1.3,6.89,2,Rủi ro cao
+PUB,Pueblo Memorial Airport,Pueblo,CO,38.28909,-104.49657,1689,19.52,10.36,2.01,12.01,2,Rủi ro cao
+ART,,,,,,1595,20.48,13.61,6.02,2.33,2,Rủi ro cao
+HTS,,,,,,1377,19.49,10.97,3.85,7.51,2,Rủi ro cao
+FLO,,,,,,1177,22.98,7.65,2.38,7.85,2,Rủi ro cao
+ASE,Aspen-Pitkin County Airport,Aspen,CO,39.22316,-106.86885,47755,23.11,15.77,7.05,10.32,3,Điểm nóng tắc nghẽn
+ACV,Arcata Airport,Arcata/Eureka,CA,40.97812,-124.10862,25292,27.39,18.8,5.66,15.69,3,Điểm nóng tắc nghẽn
+RDD,Redding Municipal Airport,Redding,CA,40.50898,-122.2934,12419,22.62,14.62,4.32,10.33,3,Điểm nóng tắc nghẽn
+MOD,,,,,,7668,26.32,18.79,7.33,14.01,3,Điểm nóng tắc nghẽn
+CIC,,,,,,7570,25.19,16.67,4.94,13.62,3,Điểm nóng tắc nghẽn
+OTH,Southwest Oregon Regional Airport (North Bend Municipal),North Bend,OR,43.41714,-124.24603,6964,36.11,21.91,3.78,22.98,3,Điểm nóng tắc nghẽn
+CMX,Houghton County Memorial Airport,Hancock,MI,47.16842,-88.48906,6880,18.52,14.81,7.02,10.61,3,Điểm nóng tắc nghẽn
+MKG,Muskegon County Airport,Muskegon,MI,43.16949,-86.23822,6438,20.87,14.76,6.21,5.69,3,Điểm nóng tắc nghẽn
+CEC,Del Norte County Airport (Jack McNamara Field),Crescent City,CA,41.78016,-124.23653,6199,35.5,25.29,6.58,21.33,3,Điểm nóng tắc nghẽn
+PFN,,,,,,5378,26.11,9.93,1.99,12.49,3,Điểm nóng tắc nghẽn
+ACK,Nantucket Memorial Airport,Nantucket,MA,41.25305,-70.06018,4797,25.34,13.4,2.19,14.22,3,Điểm nóng tắc nghẽn
+BPT,Jack Brooks Regional Airport (Southeast Texas Regional),Beaumont/Port Arthur,TX,29.95083,-94.02069,4701,22.38,12.72,4.57,11.11,3,Điểm nóng tắc nghẽn
+SUX,Sioux Gateway Airport,Sioux City,IA,42.4026,-96.38437,4031,24.37,12.48,3.82,10.44,3,Điểm nóng tắc nghẽn
+ORH,Worcester Regional Airport,Worcester,MA,42.26734,-71.87571,3969,24.5,13.23,4.59,7.52,3,Điểm nóng tắc nghẽn
+STS,,,,,,2615,21.88,12.85,3.71,10.77,3,Điểm nóng tắc nghẽn
+MVY,Martha's Vineyard Airport,Marthas Vineyard,MA,41.39303,-70.61433,1794,29.6,15.27,1.9,19.54,3,Điểm nóng tắc nghẽn
+LWB,,,,,,1718,23.63,13.68,3.67,11.87,3,Điểm nóng tắc nghẽn
+MMH,Mammoth Yosemite Airport,Mammoth Lakes,CA,37.62405,-118.83777,1683,29.94,24.48,15.86,13.63,3,Điểm nóng tắc nghẽn
+ILG,Wilmington Airport,Wilmington,DE,39.67872,-75.60653,1155,29.2,11.08,0.95,16.79,3,Điểm nóng tắc nghẽn
+LCK,,,,,,1084,26.75,12.55,1.01,17.67,3,Điểm nóng tắc nghẽn
+ADK,Adak Airport,Adak,AK,51.87796,-176.64603,1040,27.62,10.96,5.67,3.56,3,Điểm nóng tắc nghẽn
+HVN,,,,,,1031,19.41,20.08,10.57,3.66,3,Điểm nóng tắc nghẽn
+BLV,,,,,,1019,28.39,11.19,0.79,18.68,3,Điểm nóng tắc nghẽn
+UIN,,,,,,1013,24.04,17.28,7.21,12.29,3,Điểm nóng tắc nghẽn

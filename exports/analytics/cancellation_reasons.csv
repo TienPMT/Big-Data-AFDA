@@ -1,0 +1,409 @@
+year,month,cancellation_code,cancellation_reason,cancelled_flights
+2009,1,A,Carrier,4274
+2009,1,B,Weather,6656
+2009,1,C,National Air System (NAS),1500
+2009,2,A,Carrier,3047
+2009,2,B,Weather,1839
+2009,2,C,National Air System (NAS),1206
+2009,3,A,Carrier,4156
+2009,3,B,Weather,6165
+2009,3,C,National Air System (NAS),1361
+2009,4,A,Carrier,2968
+2009,4,B,Weather,3098
+2009,4,C,National Air System (NAS),1908
+2009,5,A,Carrier,2373
+2009,5,B,Weather,1197
+2009,5,C,National Air System (NAS),1222
+2009,6,A,Carrier,3597
+2009,6,B,Weather,2665
+2009,6,C,National Air System (NAS),2019
+2009,6,D,Security,1
+2009,7,A,Carrier,3667
+2009,7,B,Weather,1795
+2009,7,C,National Air System (NAS),1376
+2009,8,A,Carrier,3122
+2009,8,B,Weather,1416
+2009,8,C,National Air System (NAS),1074
+2009,8,D,Security,6
+2009,9,A,Carrier,3382
+2009,9,B,Weather,1368
+2009,9,C,National Air System (NAS),1118
+2009,11,A,Carrier,1598
+2009,11,B,Weather,661
+2009,11,C,National Air System (NAS),473
+2009,12,A,Carrier,3384
+2009,12,B,Weather,9791
+2009,12,C,National Air System (NAS),1542
+2009,12,D,Security,13
+2010,1,A,Carrier,4956
+2010,1,B,Weather,6767
+2010,1,C,National Air System (NAS),1084
+2010,1,D,Security,26
+2010,2,A,Carrier,4708
+2010,2,B,Weather,20214
+2010,2,C,National Air System (NAS),1376
+2010,2,D,Security,2
+2010,3,A,Carrier,3294
+2010,3,B,Weather,3738
+2010,3,C,National Air System (NAS),1199
+2010,4,A,Carrier,2231
+2010,4,B,Weather,878
+2010,4,C,National Air System (NAS),528
+2010,5,A,Carrier,2823
+2010,5,B,Weather,2389
+2010,5,C,National Air System (NAS),1503
+2010,5,D,Security,1
+2010,6,A,Carrier,4004
+2010,6,B,Weather,2524
+2010,6,C,National Air System (NAS),1750
+2010,6,D,Security,1
+2010,7,A,Carrier,4512
+2010,7,B,Weather,2513
+2010,7,C,National Air System (NAS),1143
+2010,7,D,Security,2
+2010,8,A,Carrier,3867
+2010,8,B,Weather,886
+2010,8,C,National Air System (NAS),858
+2010,8,D,Security,2
+2010,9,A,Carrier,2352
+2010,9,B,Weather,1616
+2010,9,C,National Air System (NAS),785
+2010,9,D,Security,1
+2010,10,A,Carrier,2387
+2010,10,B,Weather,1719
+2010,10,C,National Air System (NAS),1168
+2010,10,D,Security,1
+2010,11,A,Carrier,2188
+2010,11,B,Weather,984
+2010,11,C,National Air System (NAS),583
+2010,12,A,Carrier,4834
+2010,12,B,Weather,12279
+2010,12,C,National Air System (NAS),2576
+2010,12,D,Security,3
+2011,1,A,Carrier,5093
+2011,1,B,Weather,12578
+2011,1,C,National Air System (NAS),1463
+2011,2,A,Carrier,4274
+2011,2,B,Weather,16403
+2011,2,C,National Air System (NAS),1498
+2011,2,D,Security,4
+2011,3,A,Carrier,4020
+2011,3,B,Weather,1539
+2011,3,C,National Air System (NAS),1112
+2011,4,A,Carrier,4844
+2011,4,B,Weather,2971
+2011,4,C,National Air System (NAS),2346
+2011,4,D,Security,2
+2011,5,A,Carrier,4153
+2011,5,B,Weather,3097
+2011,5,C,National Air System (NAS),3502
+2011,5,D,Security,2
+2011,6,A,Carrier,10066
+2011,6,B,Weather,5548
+2011,6,C,National Air System (NAS),2958
+2011,6,D,Security,8
+2011,8,A,Carrier,3845
+2011,8,B,Weather,8113
+2011,8,C,National Air System (NAS),1762
+2011,8,D,Security,6
+2011,9,A,Carrier,2280
+2011,9,B,Weather,768
+2011,9,C,National Air System (NAS),936
+2011,9,D,Security,3
+2011,10,A,Carrier,1838
+2011,10,B,Weather,1182
+2011,10,C,National Air System (NAS),881
+2011,11,A,Carrier,1335
+2011,11,B,Weather,892
+2011,11,C,National Air System (NAS),1001
+2011,12,A,Carrier,1752
+2011,12,B,Weather,1225
+2011,12,C,National Air System (NAS),736
+2012,1,A,Carrier,3671
+2012,1,B,Weather,2184
+2012,1,C,National Air System (NAS),1249
+2012,2,A,Carrier,2548
+2012,2,B,Weather,1534
+2012,2,C,National Air System (NAS),576
+2012,2,D,Security,3
+2012,3,A,Carrier,2865
+2012,3,B,Weather,1303
+2012,3,C,National Air System (NAS),1239
+2012,3,D,Security,3
+2012,4,A,Carrier,2035
+2012,4,B,Weather,1681
+2012,4,C,National Air System (NAS),1245
+2012,5,A,Carrier,2440
+2012,5,B,Weather,1147
+2012,5,C,National Air System (NAS),890
+2012,5,D,Security,2
+2012,6,A,Carrier,2740
+2012,6,B,Weather,1356
+2012,6,C,National Air System (NAS),1690
+2012,7,A,Carrier,3201
+2012,7,B,Weather,1867
+2012,7,C,National Air System (NAS),2640
+2012,7,D,Security,2
+2012,8,A,Carrier,2533
+2012,8,B,Weather,2852
+2012,8,C,National Air System (NAS),1706
+2012,8,D,Security,8
+2012,9,A,Carrier,2445
+2012,9,B,Weather,519
+2012,9,C,National Air System (NAS),987
+2012,9,D,Security,2
+2012,10,A,Carrier,1738
+2012,10,B,Weather,11985
+2012,10,C,National Air System (NAS),901
+2012,11,A,Carrier,1485
+2012,11,B,Weather,2799
+2012,11,C,National Air System (NAS),820
+2012,11,D,Security,1
+2012,12,A,Carrier,2590
+2012,12,B,Weather,4384
+2012,12,C,National Air System (NAS),996
+2013,1,A,Carrier,2834
+2013,1,B,Weather,3520
+2013,1,C,National Air System (NAS),1205
+2013,1,D,Security,2
+2013,2,A,Carrier,2198
+2013,2,B,Weather,7757
+2013,2,C,National Air System (NAS),1374
+2013,3,A,Carrier,2652
+2013,3,B,Weather,4899
+2013,3,C,National Air System (NAS),1382
+2013,4,A,Carrier,3494
+2013,4,B,Weather,2891
+2013,4,C,National Air System (NAS),3072
+2013,4,D,Security,2
+2013,5,A,Carrier,2477
+2013,5,B,Weather,1977
+2013,5,C,National Air System (NAS),1702
+2013,5,D,Security,82
+2013,6,A,Carrier,3828
+2013,6,B,Weather,3277
+2013,6,C,National Air System (NAS),2745
+2013,6,D,Security,2
+2013,7,A,Carrier,4054
+2013,7,B,Weather,2196
+2013,7,C,National Air System (NAS),3349
+2013,8,A,Carrier,3009
+2013,8,B,Weather,1017
+2013,8,C,National Air System (NAS),1507
+2013,8,D,Security,4
+2013,9,A,Carrier,2050
+2013,9,B,Weather,888
+2013,9,C,National Air System (NAS),1465
+2013,9,D,Security,9
+2013,10,A,Carrier,1795
+2013,10,B,Weather,722
+2013,10,C,National Air System (NAS),732
+2013,10,D,Security,14
+2013,11,A,Carrier,1976
+2013,11,B,Weather,2008
+2013,11,C,National Air System (NAS),1033
+2013,11,D,Security,65
+2013,12,A,Carrier,3519
+2013,12,B,Weather,9211
+2013,12,C,National Air System (NAS),2015
+2013,12,D,Security,2
+2014,1,A,Carrier,7146
+2014,1,B,Weather,19108
+2014,1,C,National Air System (NAS),4598
+2014,2,A,Carrier,3802
+2014,2,B,Weather,16762
+2014,2,C,National Air System (NAS),3155
+2014,3,A,Carrier,2992
+2014,3,B,Weather,5231
+2014,3,C,National Air System (NAS),1625
+2014,4,A,Carrier,2341
+2014,4,B,Weather,1407
+2014,4,C,National Air System (NAS),1814
+2014,5,A,Carrier,2764
+2014,5,B,Weather,3704
+2014,5,C,National Air System (NAS),3045
+2014,6,A,Carrier,3711
+2014,6,B,Weather,3289
+2014,6,C,National Air System (NAS),3133
+2014,7,A,Carrier,3238
+2014,7,B,Weather,2349
+2014,7,C,National Air System (NAS),2803
+2014,8,A,Carrier,2634
+2014,8,B,Weather,2060
+2014,8,C,National Air System (NAS),1252
+2014,8,D,Security,3
+2014,9,A,Carrier,1568
+2014,9,B,Weather,1252
+2014,9,C,National Air System (NAS),3949
+2014,9,D,Security,7
+2014,10,A,Carrier,1550
+2014,10,B,Weather,1436
+2014,10,C,National Air System (NAS),2220
+2014,11,A,Carrier,1975
+2014,11,B,Weather,1607
+2014,11,C,National Air System (NAS),719
+2014,12,A,Carrier,2701
+2014,12,B,Weather,3034
+2014,12,C,National Air System (NAS),1000
+2015,1,A,Carrier,2874
+2015,1,B,Weather,7020
+2015,1,C,National Air System (NAS),2087
+2015,1,D,Security,1
+2015,2,A,Carrier,2815
+2015,2,B,Weather,15447
+2015,2,C,National Air System (NAS),2254
+2015,2,D,Security,1
+2015,3,A,Carrier,2494
+2015,3,B,Weather,6864
+2015,3,C,National Air System (NAS),1639
+2015,3,D,Security,5
+2015,4,A,Carrier,1796
+2015,4,B,Weather,1789
+2015,4,C,National Air System (NAS),935
+2015,5,A,Carrier,2007
+2015,5,B,Weather,2780
+2015,5,C,National Air System (NAS),906
+2015,5,D,Security,1
+2015,6,A,Carrier,3619
+2015,6,B,Weather,3325
+2015,6,C,National Air System (NAS),2176
+2015,7,A,Carrier,2588
+2015,7,B,Weather,882
+2015,7,C,National Air System (NAS),1335
+2015,7,D,Security,1
+2015,8,A,Carrier,2364
+2015,8,B,Weather,1310
+2015,8,C,National Air System (NAS),1376
+2015,8,D,Security,2
+2015,9,A,Carrier,1088
+2015,9,B,Weather,505
+2015,9,C,National Air System (NAS),482
+2015,10,A,Carrier,953
+2015,10,B,Weather,977
+2015,10,C,National Air System (NAS),524
+2015,11,A,Carrier,1085
+2015,11,B,Weather,2339
+2015,11,C,National Air System (NAS),1164
+2015,11,D,Security,11
+2015,12,A,Carrier,1579
+2015,12,B,Weather,5613
+2015,12,C,National Air System (NAS),871
+2016,1,A,Carrier,1423
+2016,1,B,Weather,9054
+2016,1,C,National Air System (NAS),1188
+2016,2,A,Carrier,1574
+2016,2,B,Weather,3781
+2016,2,C,National Air System (NAS),1468
+2016,3,A,Carrier,1132
+2016,3,B,Weather,3042
+2016,3,C,National Air System (NAS),559
+2016,4,A,Carrier,1089
+2016,4,B,Weather,2421
+2016,4,C,National Air System (NAS),599
+2016,5,A,Carrier,980
+2016,5,B,Weather,1148
+2016,5,C,National Air System (NAS),381
+2016,6,A,Carrier,1938
+2016,6,B,Weather,2021
+2016,6,C,National Air System (NAS),1021
+2016,6,D,Security,2
+2016,7,A,Carrier,4517
+2016,7,B,Weather,2186
+2016,7,C,National Air System (NAS),2606
+2016,8,A,Carrier,3942
+2016,8,B,Weather,1526
+2016,8,C,National Air System (NAS),1405
+2016,8,D,Security,20
+2016,9,A,Carrier,717
+2016,9,B,Weather,412
+2016,9,C,National Air System (NAS),388
+2016,10,A,Carrier,630
+2016,10,B,Weather,3483
+2016,10,C,National Air System (NAS),434
+2016,11,A,Carrier,547
+2016,11,B,Weather,514
+2016,11,C,National Air System (NAS),245
+2016,11,D,Security,4
+2016,12,A,Carrier,1790
+2016,12,B,Weather,4877
+2016,12,C,National Air System (NAS),797
+2017,1,A,Carrier,2105
+2017,1,B,Weather,5327
+2017,1,C,National Air System (NAS),1167
+2017,1,D,Security,287
+2017,2,A,Carrier,744
+2017,2,B,Weather,4701
+2017,2,C,National Air System (NAS),867
+2017,3,A,Carrier,1028
+2017,3,B,Weather,6350
+2017,3,C,National Air System (NAS),1149
+2017,4,A,Carrier,3563
+2017,4,B,Weather,2720
+2017,4,C,National Air System (NAS),1115
+2017,5,A,Carrier,1694
+2017,5,B,Weather,877
+2017,5,C,National Air System (NAS),1468
+2017,6,A,Carrier,2019
+2017,6,B,Weather,2056
+2017,6,C,National Air System (NAS),1301
+2017,6,D,Security,3
+2017,7,A,Carrier,1876
+2017,7,B,Weather,2208
+2017,7,C,National Air System (NAS),1673
+2017,8,A,Carrier,1914
+2017,8,B,Weather,7227
+2017,8,C,National Air System (NAS),1866
+2017,9,A,Carrier,1028
+2017,9,B,Weather,12372
+2017,9,C,National Air System (NAS),1943
+2017,10,A,Carrier,957
+2017,10,B,Weather,1170
+2017,10,C,National Air System (NAS),1176
+2017,11,A,Carrier,677
+2017,11,B,Weather,504
+2017,11,C,National Air System (NAS),208
+2017,11,D,Security,29
+2017,12,A,Carrier,997
+2017,12,B,Weather,2947
+2017,12,C,National Air System (NAS),1380
+2018,1,A,Carrier,2323
+2018,1,B,Weather,12656
+2018,1,C,National Air System (NAS),2189
+2018,1,D,Security,1
+2018,2,A,Carrier,1735
+2018,2,B,Weather,5753
+2018,2,C,National Air System (NAS),1486
+2018,2,D,Security,2
+2018,3,A,Carrier,2355
+2018,3,B,Weather,13566
+2018,3,C,National Air System (NAS),1358
+2018,3,D,Security,1
+2018,4,A,Carrier,1869
+2018,4,B,Weather,3233
+2018,4,C,National Air System (NAS),1144
+2018,4,D,Security,5
+2018,5,A,Carrier,2204
+2018,5,B,Weather,3217
+2018,5,C,National Air System (NAS),1734
+2018,6,A,Carrier,5970
+2018,6,B,Weather,2486
+2018,6,C,National Air System (NAS),2238
+2018,7,A,Carrier,3400
+2018,7,B,Weather,3479
+2018,7,C,National Air System (NAS),4204
+2018,8,A,Carrier,3100
+2018,8,B,Weather,3159
+2018,8,C,National Air System (NAS),6094
+2018,9,A,Carrier,1882
+2018,9,B,Weather,4609
+2018,9,C,National Air System (NAS),1606
+2018,9,D,Security,35
+2018,10,A,Carrier,1641
+2018,10,B,Weather,2147
+2018,10,C,National Air System (NAS),697
+2018,11,A,Carrier,1324
+2018,11,B,Weather,3633
+2018,11,C,National Air System (NAS),1297
+2018,12,A,Carrier,1681
+2018,12,B,Weather,4046
+2018,12,C,National Air System (NAS),1025

@@ -17,13 +17,18 @@ hdfs/data/kaggle/*
 hdfs/data/lookup/*
 !hdfs/data/lookup/.gitkeep
 
-# Exported analytics & models
-exports/*.csv
-exports/*.parquet
-exports/*.json
-exports/analytics/
-exports/models/
+# Exported analytics & models (track lightweight serving artifacts for pull-and-run demo; ignore heavy parquet & snapshots)
+exports/*
 !exports/.gitkeep
+!exports/etl_audit.json
+!exports/analytics/
+exports/analytics/*
+!exports/analytics/*.csv
+!exports/models/
+exports/models/*
+!exports/models/metrics.json
+!exports/models/inference_bundle.json
+!exports/models/kmeans_summary.json
 
 # Python / Jupyter
 .venv/
