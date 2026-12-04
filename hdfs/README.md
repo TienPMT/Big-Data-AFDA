@@ -16,9 +16,11 @@ Bật Docker Desktop trước khi chạy lệnh bên dưới:
 ```bash
 cd hdfs
 docker compose pull
-docker compose up -d
+docker compose up -d --wait --wait-timeout 180
 docker compose ps
 ```
+
+`--wait` bắt buộc để lệnh `load_data.sh` chỉ chạy sau khi NameNode và cả 2 DataNode báo `healthy`; nếu bỏ qua, lần chạy đầu có thể gặp `Connection refused` vì NameNode còn đang format. Kỳ vọng kết quả `docker compose ps`: cả 3 container đều có trạng thái `Up ... (healthy)`.
 
 Mở http://localhost:9870 và kiểm tra mục **Datanodes** phải hiển thị **2 node In Service**.
 
