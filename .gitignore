@@ -6,6 +6,7 @@ hdfs/.env
 # Local docs / raw reference files
 docs/*
 !docs/.gitkeep
+!docs/*.md
 
 # HDFS raw data (large CSV/ZIP files)
 hdfs/data/*
