@@ -10,7 +10,14 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from predictor import build_recommendations, load_inference_bundle, predict_24h_curve, predict_flight
+from predictor import (
+    OP_SCENARIOS,
+    build_recommendations,
+    get_op_state_from_preset,
+    load_inference_bundle,
+    predict_24h_curve,
+    predict_flight,
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 EXPORTS_DIR = BASE_DIR / "exports"
@@ -88,18 +95,34 @@ BENCH_TASK_VI = {
 
 FEATURE_VI_MAP = {
     "origin_hour_rate": "Tắc nghẽn sân bay đi theo giờ",
+    "dest_hour_rate": "Tắc nghẽn sân bay đến theo giờ",
     "route_rate": "Tỷ lệ trễ lịch sử của tuyến bay",
     "carrier_rate": "Tỷ lệ trễ lịch sử của hãng bay",
+    "carrier_origin_rate": "Hiệu suất hãng tại sân bay đi",
+    "carrier_hour_rate": "Hiệu suất hãng theo khung giờ",
     "origin_rate": "Mức độ trễ chung của sân bay đi",
     "dest_rate": "Mức độ trễ chung của sân bay đến",
+    "origin_month_rate": "Mùa vụ trễ tại sân bay đi",
+    "dest_month_rate": "Mùa vụ trễ tại sân bay đến",
     "hour_rate": "Mức độ trễ theo khung giờ chung",
     "month_cos": "Tính mùa vụ theo tháng (chu kỳ cos)",
     "month_sin": "Tính mùa vụ theo tháng (chu kỳ sin)",
     "hour_sin": "Chu kỳ giờ khởi hành (sin)",
     "hour_cos": "Chu kỳ giờ khởi hành (cos)",
+    "arr_hour_sin": "Chu kỳ giờ hạ cánh dự kiến (sin)",
+    "arr_hour_cos": "Chu kỳ giờ hạ cánh dự kiến (cos)",
     "is_weekend": "Chuyến bay cuối tuần",
     "distance": "Khoảng cách đường bay",
     "crs_elapsed_time": "Thời gian bay theo lịch trình",
+    "origin_sched_vol": "Lưu lượng lịch cất cánh theo giờ",
+    "dest_sched_vol": "Lưu lượng lịch hạ cánh theo giờ",
+    "origin_lag_delay_rate_2_4h": "Tỷ lệ trễ sân bay đi (2–4h trước)",
+    "origin_lag_avg_dep_delay_2_4h": "Độ trễ TB sân bay đi (2–4h trước)",
+    "origin_lag_cancel_rate_2_4h": "Tỷ lệ hủy sân bay đi (2–4h trước)",
+    "origin_lag_severe_rate_2_4h": "Sự cố nặng sân bay đi (2–4h trước)",
+    "dest_lag_arr_delay_rate_2_4h": "Tỷ lệ đến trễ sân bay đích (2–4h trước)",
+    "carrier_lag_delay_rate_2_4h": "Tỷ lệ trễ toàn hãng (2–4h trước)",
+    "carrier_lag_cancel_rate_2_4h": "Tỷ lệ hủy toàn hãng (2–4h trước)",
 }
 
 st.set_page_config(
@@ -371,6 +394,19 @@ def load_model_artifacts() -> tuple[dict, dict]:
     with open(metrics_path, "r", encoding="utf-8") as f:
         metrics = json.load(f)
     return metrics, load_inference_bundle(bundle_path)
+
+
+@st.cache_data
+def load_v1_baseline_artifacts() -> tuple[dict | None, dict | None]:
+    """Load frozen V1 static-schedule baseline artifacts for dual-scenario demo & V1 vs V2 comparison."""
+    v1_dir = MODELS_DIR / "v1_baseline"
+    metrics_path = v1_dir / "metrics.json"
+    bundle_path = v1_dir / "inference_bundle.json"
+    if not metrics_path.exists() or not bundle_path.exists():
+        return None, None
+    with open(metrics_path, "r", encoding="utf-8") as f:
+        v1_metrics = json.load(f)
+    return v1_metrics, load_inference_bundle(bundle_path)
 
 
 def render_tab_overview(
@@ -859,12 +895,42 @@ def render_tab_predict(
     airports_df: pd.DataFrame,
     routes_df: pd.DataFrame,
     bundle: dict,
+    v1_bundle: dict | None = None,
 ) -> None:
-    """Render Tab 3: Live Demo dự báo rủi ro trễ & sự cố nghiêm trọng trước giờ bay."""
-    st.markdown(
-        '<p class="afda-insight">Chọn thông tin chuyến bay trước giờ khởi hành để hệ thống dự báo xác suất trễ và gợi ý khung giờ ít rủi ro hơn.</p>',
-        unsafe_allow_html=True,
+    """Render Tab 3: Live Demo theo 2 kịch bản (Kịch bản 1: Lập lịch V1; Kịch bản 2: Cảnh báo sớm 2–4h V2)."""
+    is_v2_ready = bundle.get("delay15", {}).get("model_version") == "v2_operational"
+
+    scenario_opts = []
+    if is_v2_ready:
+        scenario_opts.append("v2_op")
+    if v1_bundle is not None or not is_v2_ready:
+        scenario_opts.append("v1_sched")
+
+    scenario_labels = {
+        "v2_op": "Kịch bản 2: Cảnh báo sớm vận hành (2–4h trước giờ bay · ML V2)",
+        "v1_sched": "Kịch bản 1: Lập kế hoạch khi mua vé (Trước chuyến bay · ML V1)",
+    }
+    scenario_mode = st.radio(
+        "Chế độ dự báo theo vòng đời chuyến bay",
+        options=scenario_opts,
+        format_func=lambda k: scenario_labels[k],
+        horizontal=True,
     )
+
+    if scenario_mode == "v2_op":
+        active_bundle = bundle
+        st.markdown(
+            '<p class="afda-insight"><strong>Kịch bản 2 (OCC & Hành khách cận giờ bay):</strong> Kết hợp lịch bay với tín hiệu tắc nghẽn '
+            'thực tế tại sân bay đi/đến và hãng bay trong cửa sổ <strong>2–4 giờ trước khởi hành</strong> để cảnh báo sớm sự cố nghiêm trọng.</p>',
+            unsafe_allow_html=True,
+        )
+    else:
+        active_bundle = v1_bundle if v1_bundle is not None else bundle
+        st.markdown(
+            '<p class="afda-insight"><strong>Kịch bản 1 (Lập kế hoạch trước chuyến bay):</strong> Chỉ dùng thông tin lịch trình tĩnh '
+            'để so sánh hãng hàng không và chọn khung giờ bay an toàn nhất ngay từ lúc đặt vé.</p>',
+            unsafe_allow_html=True,
+        )
 
     defaults = {
         "demo_carrier": "UA",
@@ -892,7 +958,10 @@ def render_tab_predict(
     }
     ap_codes = list(ap_labels.keys())
 
-    col_in, col_out = st.columns([1.05, 1.65], gap="large")
+    col_in, col_out = st.columns([1.08, 1.62], gap="large")
+
+    op_state_delay: dict[str, float] | None = None
+    op_state_severe: dict[str, float] | None = None
 
     with col_in:
         st.subheader("Thông tin chuyến bay")
@@ -906,6 +975,7 @@ def render_tab_predict(
                     "demo_month": 9,
                     "demo_dow": 2,
                     "demo_hour": 6,
+                    "demo_op_preset": "normal",
                 })
                 st.rerun()
         with b2:
@@ -917,6 +987,7 @@ def render_tab_predict(
                     "demo_month": 7,
                     "demo_dow": 5,
                     "demo_hour": 18,
+                    "demo_op_preset": "moderate" if scenario_mode == "v2_op" else "normal",
                 })
                 st.rerun()
 
@@ -931,6 +1002,48 @@ def render_tab_predict(
             dow = st.selectbox("Ngày trong tuần", options=list(DOW_LABELS.keys()), format_func=lambda k: DOW_LABELS[k], key="demo_dow")
         dep_hour = st.slider("Giờ khởi hành dự kiến", 0, 23, key="demo_hour", format="%02d:00")
 
+        if scenario_mode == "v2_op":
+            if "demo_op_preset" not in st.session_state:
+                st.session_state["demo_op_preset"] = "normal"
+            op_opts = ["normal", "moderate", "severe", "custom"]
+            op_opt_labels = {
+                "normal": OP_SCENARIOS["normal"]["label"],
+                "moderate": OP_SCENARIOS["moderate"]["label"],
+                "severe": OP_SCENARIOS["severe"]["label"],
+                "custom": "Tùy chỉnh chỉ số sân bay 2–4h gần nhất",
+            }
+            op_preset = st.selectbox(
+                "Tình trạng sân bay & hãng 2–4h gần nhất",
+                options=op_opts,
+                format_func=lambda k: op_opt_labels[k],
+                key="demo_op_preset",
+            )
+            if op_preset != "custom":
+                op_state_delay = get_op_state_from_preset(active_bundle, "delay15", op_preset)
+                op_state_severe = get_op_state_from_preset(active_bundle, "severe", op_preset)
+                st.caption(OP_SCENARIOS[op_preset]["description"])
+            else:
+                base_d = get_op_state_from_preset(active_bundle, "delay15", "normal")
+                base_s = get_op_state_from_preset(active_bundle, "severe", "normal")
+                sl1, sl2 = st.columns(2)
+                with sl1:
+                    lag_orig_del = st.slider("Trễ ≥15p tại sân bay đi (%)", 0, 90, 30, step=5) / 100.0
+                    lag_orig_can = st.slider("Tỷ lệ hủy tại sân bay đi (%)", 0, 40, 3, step=1) / 100.0
+                with sl2:
+                    lag_orig_avg = st.slider("Trễ khởi hành TB (phút)", -5, 120, 20, step=5)
+                    lag_dest_del = st.slider("Đến trễ tại sân bay đích (%)", 0, 90, 25, step=5) / 100.0
+                custom_override = {
+                    "origin_lag_delay_rate_2_4h": lag_orig_del,
+                    "origin_lag_avg_dep_delay_2_4h": float(lag_orig_avg),
+                    "origin_lag_cancel_rate_2_4h": lag_orig_can,
+                    "origin_lag_severe_rate_2_4h": min(0.95, lag_orig_can + lag_orig_del * 0.45),
+                    "dest_lag_arr_delay_rate_2_4h": lag_dest_del,
+                    "carrier_lag_delay_rate_2_4h": round((lag_orig_del + lag_dest_del) * 0.45, 4),
+                    "carrier_lag_cancel_rate_2_4h": round(lag_orig_can * 0.7, 4),
+                }
+                op_state_delay = {**base_d, **custom_override}
+                op_state_severe = {**base_s, **custom_override}
+
         matched_route = routes_df[(routes_df["origin"] == origin) & (routes_df["dest"] == dest)]
         default_dist = float(matched_route["avg_distance"].iloc[0]) if len(matched_route) > 0 else 1000.0
         default_elapsed = round(default_dist / 7.5 + 45.0, 0)
@@ -943,18 +1056,27 @@ def render_tab_predict(
         if origin == dest:
             st.warning("Sân bay đi và sân bay đến đang trùng nhau. Hãy chọn 2 sân bay khác nhau để xem dự báo.")
         else:
-            delay_res = predict_flight(bundle, "delay15", carrier, origin, dest, month, dow, dep_hour, distance, elapsed)
-            severe_res = predict_flight(bundle, "severe", carrier, origin, dest, month, dow, dep_hour, distance, elapsed)
+            delay_res = predict_flight(
+                active_bundle, "delay15", carrier, origin, dest, month, dow, dep_hour, distance, elapsed, op_state=op_state_delay
+            )
+            severe_res = predict_flight(
+                active_bundle, "severe", carrier, origin, dest, month, dow, dep_hour, distance, elapsed, op_state=op_state_severe
+            )
 
-            st.subheader(f"Kết quả dự báo: {origin} → {dest} ({carrier}, {dep_hour:02d}:00)")
+            mode_badge = "ML V2 (Vận hành 2–4h)" if scenario_mode == "v2_op" else "ML V1 (Lịch bay tĩnh)"
+            st.subheader(f"Kết quả dự báo: {origin} → {dest} ({carrier}, {dep_hour:02d}:00) · {mode_badge}")
             r1, r2 = st.columns(2)
             with r1:
                 render_risk_card("Nguy cơ trễ từ 15 phút trở lên", delay_res)
             with r2:
                 render_risk_card("Nguy cơ sự cố nghiêm trọng (Hủy / ≥ 60p)", severe_res)
 
-            curve_delay = predict_24h_curve(bundle, "delay15", carrier, origin, dest, month, dow, distance, elapsed)
-            curve_severe = predict_24h_curve(bundle, "severe", carrier, origin, dest, month, dow, distance, elapsed)
+            curve_delay = predict_24h_curve(
+                active_bundle, "delay15", carrier, origin, dest, month, dow, distance, elapsed, op_state=op_state_delay
+            )
+            curve_severe = predict_24h_curve(
+                active_bundle, "severe", carrier, origin, dest, month, dow, distance, elapsed, op_state=op_state_severe
+            )
             best_hour = min(curve_delay, key=lambda x: x["probability"])
 
             st.markdown("##### Khuyến nghị")
@@ -987,27 +1109,55 @@ def render_tab_predict(
             style_plotly(fig_curve, height=320, top_legend=True)
             st.plotly_chart(fig_curve, width="stretch")
 
-            with st.expander("Vì sao mô hình đưa ra mức dự báo này? (Chỉ số lịch sử 2016–2017)"):
+            with st.expander("Vì sao mô hình đưa ra mức dự báo này? (Chỉ số lịch sử & Tín hiệu 2–4h)"):
                 f_d, f_s = delay_res["factors"], severe_res["factors"]
-                explain_df = pd.DataFrame([
-                    {"Yếu tố lịch sử": "Tắc nghẽn tại sân bay đi theo giờ", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_hour_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_hour_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Lịch sử tuyến bay", "Tỷ lệ trễ ≥ 15p": f"{f_d['route_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['route_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Lịch sử hãng hàng không", "Tỷ lệ trễ ≥ 15p": f"{f_d['carrier_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['carrier_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Sân bay đi", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Sân bay đến", "Tỷ lệ trễ ≥ 15p": f"{f_d['dest_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['dest_rate']*100:.2f}%"},
-                    {"Yếu tố lịch sử": "Trung bình toàn hệ thống", "Tỷ lệ trễ ≥ 15p": f"{f_d['global_prior']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['global_prior']*100:.2f}%"},
-                ])
-                st.dataframe(explain_df, width="stretch", hide_index=True)
+                explain_rows = [
+                    {"Yếu tố đầu vào": "Tắc nghẽn tại sân bay đi theo giờ (lịch sử)", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_hour_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_hour_rate']*100:.2f}%"},
+                    {"Yếu tố đầu vào": "Lịch sử tuyến bay (2016–2017)", "Tỷ lệ trễ ≥ 15p": f"{f_d['route_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['route_rate']*100:.2f}%"},
+                    {"Yếu tố đầu vào": "Lịch sử hãng hàng không (2016–2017)", "Tỷ lệ trễ ≥ 15p": f"{f_d['carrier_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['carrier_rate']*100:.2f}%"},
+                    {"Yếu tố đầu vào": "Sân bay đi (trung bình lịch sử)", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_rate']*100:.2f}%"},
+                    {"Yếu tố đầu vào": "Sân bay đến (trung bình lịch sử)", "Tỷ lệ trễ ≥ 15p": f"{f_d['dest_rate']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['dest_rate']*100:.2f}%"},
+                    {"Yếu tố đầu vào": "Trung bình toàn hệ thống", "Tỷ lệ trễ ≥ 15p": f"{f_d['global_prior']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['global_prior']*100:.2f}%"},
+                ]
+                if scenario_mode == "v2_op" and "origin_lag_delay_rate_2_4h" in f_d:
+                    explain_rows = [
+                        {"Yếu tố đầu vào": "[Vận hành 2–4h] Tỷ lệ trễ tại sân bay đi", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_lag_delay_rate_2_4h']*100:.1f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_lag_delay_rate_2_4h']*100:.1f}%"},
+                        {"Yếu tố đầu vào": "[Vận hành 2–4h] Trễ khởi hành TB sân bay đi", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_lag_avg_dep_delay_2_4h']:.1f} phút", "Tỷ lệ sự cố nặng": f"{f_s['origin_lag_avg_dep_delay_2_4h']:.1f} phút"},
+                        {"Yếu tố đầu vào": "[Vận hành 2–4h] Tỷ lệ hủy chuyến sân bay đi", "Tỷ lệ trễ ≥ 15p": f"{f_d['origin_lag_cancel_rate_2_4h']*100:.2f}%", "Tỷ lệ sự cố nặng": f"{f_s['origin_lag_cancel_rate_2_4h']*100:.2f}%"},
+                        {"Yếu tố đầu vào": "[Vận hành 2–4h] Tỷ lệ đến trễ sân bay đích", "Tỷ lệ trễ ≥ 15p": f"{f_d['dest_lag_arr_delay_rate_2_4h']*100:.1f}%", "Tỷ lệ sự cố nặng": f"{f_s['dest_lag_arr_delay_rate_2_4h']*100:.1f}%"},
+                    ] + explain_rows
+                st.dataframe(pd.DataFrame(explain_rows), width="stretch", hide_index=True)
 
 
 def render_tab_models_perf(
     metrics: dict,
     routes_df: pd.DataFrame,
     benchmark_df: pd.DataFrame | None,
+    v1_metrics: dict | None = None,
 ) -> None:
-    """Render Tab 4: Hiệu năng Spark/HDFS, đối chiếu mô hình MLlib và Top tuyến bay."""
+    """Render Tab 4: Hiệu năng Spark/HDFS, đối chứng V1→V2, mô hình MLlib và Top tuyến bay."""
+    is_v2_metrics = metrics.get("delay15", {}).get("model_version") == "v2_operational"
+    d_best_key = metrics["delay15"]["best_model"]
+    s_best_key = metrics["severe"]["best_model"]
+    d_best = metrics["delay15"]["models"][d_best_key]
+    s_best = metrics["severe"]["models"][s_best_key]
+
+    if is_v2_metrics and v1_metrics is not None:
+        v1_d = v1_metrics["delay15"]["models"][v1_metrics["delay15"]["best_model"]]
+        v1_s = v1_metrics["severe"]["models"][v1_metrics["severe"]["best_model"]]
+        mid_label = "Nâng cấp ROC-AUC (V1 → ML V2)"
+        mid_val = f"{d_best['roc_auc']:.3f} / {s_best['roc_auc']:.3f}"
+        mid_sub = (
+            f"delay15 +{d_best['roc_auc'] - v1_d['roc_auc']:.3f} · "
+            f"severe +{s_best['roc_auc'] - v1_s['roc_auc']:.3f} trên Test 2018"
+        )
+    else:
+        mid_label = "Phân chia theo thời gian (Anti-Leakage)"
+        mid_val = "16–17 → 2018"
+        mid_sub = "Chỉ dùng đặc trưng trước giờ bay"
+
     st.markdown(
-        """
+        f"""
         <div class="afda-kpi-row" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
           <div class="afda-kpi">
             <div class="afda-kpi-label">Nén lưu trữ HDFS (CSV → Parquet)</div>
@@ -1015,9 +1165,9 @@ def render_tab_models_perf(
             <div class="afda-kpi-sub">Giảm ~5 lần dung lượng gốc</div>
           </div>
           <div class="afda-kpi">
-            <div class="afda-kpi-label">Phân chia theo thời gian (Anti-Leakage)</div>
-            <div class="afda-kpi-val">16–17 → 2018</div>
-            <div class="afda-kpi-sub">Chỉ dùng đặc trưng trước giờ bay</div>
+            <div class="afda-kpi-label">{mid_label}</div>
+            <div class="afda-kpi-val">{mid_val}</div>
+            <div class="afda-kpi-sub">{mid_sub}</div>
           </div>
           <div class="afda-kpi">
             <div class="afda-kpi-label">Tốc độ suy luận Live Demo</div>
@@ -1028,6 +1178,65 @@ def render_tab_models_perf(
         """,
         unsafe_allow_html=True,
     )
+
+    if is_v2_metrics and v1_metrics is not None:
+        st.subheader("Đối chứng Nâng cấp V1 (Lịch bay tĩnh) → V2 (Vận hành 2–4h trước giờ bay)")
+        st.markdown(
+            '<p class="afda-insight">So sánh mô hình tốt nhất của <strong>ML V1</strong> (68 chiều lịch bay tĩnh) '
+            'với <strong>ML V2</strong> (bổ sung mật độ khai thác & tín hiệu Domino 2–4h trước giờ bay) trên cùng tập Test 2018.</p>',
+            unsafe_allow_html=True,
+        )
+        ablation_rows = []
+        ablation_plot = []
+        metric_specs = [
+            ("roc_auc", "ROC-AUC"),
+            ("pr_auc", "PR-AUC"),
+            ("recall", "Recall"),
+            ("f1", "F1-Score"),
+        ]
+        for t_key, t_label in (("delay15", "Trễ ≥ 15 phút"), ("severe", "Sự cố nghiêm trọng")):
+            v1_m_key = v1_metrics[t_key]["best_model"]
+            v2_m_key = metrics[t_key]["best_model"]
+            v1_m = v1_metrics[t_key]["models"][v1_m_key]
+            v2_m = metrics[t_key]["models"][v2_m_key]
+            for m_field, m_label in metric_specs:
+                val1 = float(v1_m[m_field])
+                val2 = float(v2_m[m_field])
+                ablation_rows.append({
+                    "Bài toán": t_label,
+                    "Chỉ số": m_label,
+                    "V1 Best": round(val1, 4),
+                    "V2 Best": round(val2, 4),
+                    "Cải thiện (Δ)": f"+{val2 - val1:.4f}" if val2 >= val1 else f"{val2 - val1:.4f}",
+                })
+                ablation_plot.extend([
+                    {"Bài toán": t_label, "Chỉ số": m_label, "Phiên bản": "V1 (Lịch bay tĩnh)", "Giá trị": val1},
+                    {"Bài toán": t_label, "Chỉ số": m_label, "Phiên bản": "V2 (Vận hành 2–4h)", "Giá trị": val2},
+                ])
+
+        ab_df = pd.DataFrame(ablation_plot)
+        c_ab1, c_ab2 = st.columns(2)
+        for col_obj, t_label in ((c_ab1, "Trễ ≥ 15 phút"), (c_ab2, "Sự cố nghiêm trọng")):
+            with col_obj:
+                sub_ab = ab_df[ab_df["Bài toán"] == t_label]
+                fig_ab = px.bar(
+                    sub_ab,
+                    x="Chỉ số",
+                    y="Giá trị",
+                    color="Phiên bản",
+                    barmode="group",
+                    text=[f"{v:.3f}" for v in sub_ab["Giá trị"]],
+                    color_discrete_sequence=[PALETTE["slate"], PALETTE["navy"]],
+                    title=f"V1 vs V2 — {t_label}",
+                    labels={"Giá trị": "Điểm đánh giá"},
+                )
+                fig_ab.update_traces(textposition="outside")
+                fig_ab.update_yaxes(range=[0, min(1.05, max(float(sub_ab["Giá trị"].max()) * 1.18, 0.5))])
+                style_plotly(fig_ab, height=330, top_legend=True)
+                st.plotly_chart(fig_ab, width="stretch")
+
+        with st.expander("Xem bảng đối chứng chi tiết V1 Best vs V2 Best"):
+            st.dataframe(pd.DataFrame(ablation_rows), width="stretch", hide_index=True)
 
     st.subheader("Đối chiếu mô hình Spark MLlib trên tập kiểm thử năm 2018")
     rows_tbl = []
@@ -1182,6 +1391,7 @@ def main():
     try:
         data = load_analytics_data()
         metrics, bundle = load_model_artifacts()
+        v1_metrics, v1_bundle = load_v1_baseline_artifacts()
     except FileNotFoundError as exc:
         st.error(str(exc))
         st.stop()
@@ -1231,9 +1441,9 @@ def main():
     with tab2:
         render_tab_causes(causes_f, heatmap_df, airlines_df, cancel_f, domino_df, year_range)
     with tab3:
-        render_tab_predict(airlines_df, airports_df, routes_df, bundle)
+        render_tab_predict(airlines_df, airports_df, routes_df, bundle, v1_bundle)
     with tab4:
-        render_tab_models_perf(metrics, routes_df, benchmark_df)
+        render_tab_models_perf(metrics, routes_df, benchmark_df, v1_metrics)
 
 
 if __name__ == "__main__":

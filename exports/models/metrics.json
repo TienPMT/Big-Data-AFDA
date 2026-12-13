@@ -1,5 +1,7 @@
 {
   "delay15": {
+    "model_version": "v2_operational",
+    "feature_dim": 84,
     "description": "Arrival Delay >= 15 minutes (non-cancelled flights)",
     "label_col": "is_delayed_15",
     "train_years": [
@@ -11,181 +13,305 @@
     "train_sampled_rows": 1669151,
     "test_rows": 2476831,
     "train_positive_rate": 0.1793,
-    "best_model": "random_forest",
+    "op_defaults": {
+      "origin_sched_vol": 6.34,
+      "dest_sched_vol": 6.02,
+      "origin_lag_delay_rate_2_4h": 0.176312,
+      "origin_lag_avg_dep_delay_2_4h": 8.8174,
+      "origin_lag_cancel_rate_2_4h": 0.013155,
+      "origin_lag_severe_rate_2_4h": 0.070867,
+      "dest_lag_arr_delay_rate_2_4h": 0.17933,
+      "carrier_lag_delay_rate_2_4h": 0.176312,
+      "carrier_lag_cancel_rate_2_4h": 0.013155
+    },
+    "best_model": "logistic_regression",
     "models": {
       "logistic_regression": {
-        "roc_auc": 0.6365,
-        "pr_auc": 0.2824,
-        "accuracy": 0.6067,
-        "precision": 0.2643,
-        "recall": 0.5913,
-        "f1": 0.3653,
+        "roc_auc": 0.7114,
+        "pr_auc": 0.417,
+        "accuracy": 0.6829,
+        "precision": 0.325,
+        "recall": 0.6099,
+        "f1": 0.4241,
         "confusion_matrix": {
-          "tp": 280352,
-          "fp": 780245,
-          "tn": 1222455,
-          "fn": 193779
+          "tp": 289173,
+          "fp": 600480,
+          "tn": 1402220,
+          "fn": 184958
         },
-        "train_eval_sec": 30.84
+        "threshold_sweep": [
+          {
+            "threshold": 0.4,
+            "accuracy": 0.5303,
+            "precision": 0.2606,
+            "recall": 0.7913,
+            "f1": 0.3921
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.6149,
+            "precision": 0.2905,
+            "recall": 0.7014,
+            "f1": 0.4108
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.6829,
+            "precision": 0.325,
+            "recall": 0.6099,
+            "f1": 0.4241
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.7329,
+            "precision": 0.3622,
+            "recall": 0.5191,
+            "f1": 0.4267
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.7681,
+            "precision": 0.4024,
+            "recall": 0.4354,
+            "f1": 0.4182
+          }
+        ],
+        "train_eval_sec": 28.33
       },
       "random_forest": {
-        "roc_auc": 0.6401,
-        "pr_auc": 0.2854,
-        "accuracy": 0.5887,
-        "precision": 0.2605,
-        "recall": 0.6248,
-        "f1": 0.3677,
+        "roc_auc": 0.6997,
+        "pr_auc": 0.3898,
+        "accuracy": 0.6736,
+        "precision": 0.3162,
+        "recall": 0.6067,
+        "f1": 0.4158,
         "confusion_matrix": {
-          "tp": 296258,
-          "fp": 840809,
-          "tn": 1161891,
-          "fn": 177873
+          "tp": 287662,
+          "fp": 621956,
+          "tn": 1380744,
+          "fn": 186469
         },
-        "train_eval_sec": 46.74
+        "threshold_sweep": [
+          {
+            "threshold": 0.4,
+            "accuracy": 0.4941,
+            "precision": 0.2482,
+            "recall": 0.8099,
+            "f1": 0.38
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.5977,
+            "precision": 0.2811,
+            "recall": 0.7072,
+            "f1": 0.4023
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.6736,
+            "precision": 0.3162,
+            "recall": 0.6067,
+            "f1": 0.4158
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.7277,
+            "precision": 0.3535,
+            "recall": 0.5093,
+            "f1": 0.4173
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.7662,
+            "precision": 0.3946,
+            "recall": 0.4147,
+            "f1": 0.4044
+          }
+        ],
+        "train_eval_sec": 37.62
       },
       "gbt": {
-        "roc_auc": 0.637,
-        "pr_auc": 0.2855,
-        "accuracy": 0.6085,
-        "precision": 0.2633,
-        "recall": 0.5813,
-        "f1": 0.3624,
+        "roc_auc": 0.7089,
+        "pr_auc": 0.4129,
+        "accuracy": 0.6752,
+        "precision": 0.3186,
+        "recall": 0.6118,
+        "f1": 0.419,
         "confusion_matrix": {
-          "tp": 275591,
-          "fp": 771156,
-          "tn": 1231544,
-          "fn": 198540
+          "tp": 290096,
+          "fp": 620549,
+          "tn": 1382151,
+          "fn": 184035
         },
-        "train_eval_sec": 52.4
+        "threshold_sweep": [
+          {
+            "threshold": 0.4,
+            "accuracy": 0.5363,
+            "precision": 0.262,
+            "recall": 0.7826,
+            "f1": 0.3925
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.6171,
+            "precision": 0.2904,
+            "recall": 0.693,
+            "f1": 0.4093
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.6752,
+            "precision": 0.3186,
+            "recall": 0.6118,
+            "f1": 0.419
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.7192,
+            "precision": 0.3489,
+            "recall": 0.5388,
+            "f1": 0.4235
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.7573,
+            "precision": 0.3864,
+            "recall": 0.4555,
+            "f1": 0.4181
+          }
+        ],
+        "train_eval_sec": 44.32
       }
     },
-    "total_sec": 72.63,
+    "total_sec": 54.53,
     "gbt_top_features": [
       {
-        "feature": "origin_hour_rate",
-        "importance": 0.30212
+        "feature": "carrier_lag_delay_rate_2_4h",
+        "importance": 0.21173
+      },
+      {
+        "feature": "dest_lag_arr_delay_rate_2_4h",
+        "importance": 0.12307
+      },
+      {
+        "feature": "origin_lag_avg_dep_delay_2_4h",
+        "importance": 0.07335
+      },
+      {
+        "feature": "origin_month_rate",
+        "importance": 0.07127
+      },
+      {
+        "feature": "hour_cos",
+        "importance": 0.06534
+      },
+      {
+        "feature": "dest_hour_rate",
+        "importance": 0.05058
+      },
+      {
+        "feature": "carrier_origin_rate",
+        "importance": 0.04649
       },
       {
         "feature": "route_rate",
-        "importance": 0.10184
+        "importance": 0.0429
       },
       {
-        "feature": "month_cos",
-        "importance": 0.09836
+        "feature": "dest_month_rate",
+        "importance": 0.04117
+      },
+      {
+        "feature": "dest_sched_vol",
+        "importance": 0.03536
+      },
+      {
+        "feature": "origin_hour_rate",
+        "importance": 0.02785
+      },
+      {
+        "feature": "hour_rate",
+        "importance": 0.02308
       },
       {
         "feature": "carrier_rate",
-        "importance": 0.05551
+        "importance": 0.02287
       },
       {
-        "feature": "origin_rate",
-        "importance": 0.04693
+        "feature": "origin_lag_cancel_rate_2_4h",
+        "importance": 0.02242
       },
       {
-        "feature": "dow_str=5",
-        "importance": 0.04049
-      },
-      {
-        "feature": "dest_rate",
-        "importance": 0.03861
-      },
-      {
-        "feature": "month_sin",
-        "importance": 0.03545
-      },
-      {
-        "feature": "dow_str=6",
-        "importance": 0.02429
-      },
-      {
-        "feature": "dow_str=4",
-        "importance": 0.02344
-      },
-      {
-        "feature": "month_str=11",
-        "importance": 0.02293
-      },
-      {
-        "feature": "hour_sin",
-        "importance": 0.01993
-      },
-      {
-        "feature": "is_weekend",
-        "importance": 0.01863
-      },
-      {
-        "feature": "month_str=5",
-        "importance": 0.01813
-      },
-      {
-        "feature": "dow_str=1",
-        "importance": 0.01632
+        "feature": "origin_lag_delay_rate_2_4h",
+        "importance": 0.02199
       }
     ],
     "rf_top_features": [
       {
-        "feature": "origin_hour_rate",
-        "importance": 0.30665
+        "feature": "origin_lag_avg_dep_delay_2_4h",
+        "importance": 0.19139
+      },
+      {
+        "feature": "origin_lag_delay_rate_2_4h",
+        "importance": 0.16255
+      },
+      {
+        "feature": "carrier_lag_delay_rate_2_4h",
+        "importance": 0.1296
+      },
+      {
+        "feature": "dest_lag_arr_delay_rate_2_4h",
+        "importance": 0.08621
+      },
+      {
+        "feature": "dest_hour_rate",
+        "importance": 0.07318
+      },
+      {
+        "feature": "origin_lag_severe_rate_2_4h",
+        "importance": 0.04862
+      },
+      {
+        "feature": "dest_month_rate",
+        "importance": 0.04343
+      },
+      {
+        "feature": "carrier_hour_rate",
+        "importance": 0.03846
       },
       {
         "feature": "hour_sin",
-        "importance": 0.16038
+        "importance": 0.03487
+      },
+      {
+        "feature": "origin_hour_rate",
+        "importance": 0.03383
       },
       {
         "feature": "route_rate",
-        "importance": 0.11027
+        "importance": 0.02517
       },
       {
-        "feature": "hour_rate",
-        "importance": 0.09192
+        "feature": "arr_hour_cos",
+        "importance": 0.02131
       },
       {
-        "feature": "origin_rate",
-        "importance": 0.04373
+        "feature": "arr_hour_sin",
+        "importance": 0.01504
       },
       {
-        "feature": "carrier_rate",
-        "importance": 0.04121
+        "feature": "carrier_origin_rate",
+        "importance": 0.01478
       },
       {
-        "feature": "dest_rate",
-        "importance": 0.03967
-      },
-      {
-        "feature": "month_cos",
-        "importance": 0.03425
-      },
-      {
-        "feature": "hour_str=6",
-        "importance": 0.02638
-      },
-      {
-        "feature": "hour_cos",
-        "importance": 0.02309
-      },
-      {
-        "feature": "month_sin",
-        "importance": 0.01982
-      },
-      {
-        "feature": "hour_str=7",
-        "importance": 0.01409
-      },
-      {
-        "feature": "op_carrier=DL",
-        "importance": 0.01304
-      },
-      {
-        "feature": "hour_str=5",
-        "importance": 0.00843
-      },
-      {
-        "feature": "hour_str=19",
-        "importance": 0.00715
+        "feature": "origin_month_rate",
+        "importance": 0.01426
       }
     ]
   },
   "severe": {
+    "model_version": "v2_operational",
+    "feature_dim": 84,
     "description": "Critical Event: Cancelled OR Arrival Delay >= 60 minutes",
     "label_col": "is_severe_event",
     "train_years": [
@@ -197,177 +323,299 @@
     "train_sampled_rows": 1691526,
     "test_rows": 2517567,
     "train_positive_rate": 0.0703,
-    "best_model": "random_forest",
+    "op_defaults": {
+      "origin_sched_vol": 6.34,
+      "dest_sched_vol": 6.02,
+      "origin_lag_delay_rate_2_4h": 0.176312,
+      "origin_lag_avg_dep_delay_2_4h": 8.8174,
+      "origin_lag_cancel_rate_2_4h": 0.013155,
+      "origin_lag_severe_rate_2_4h": 0.070867,
+      "dest_lag_arr_delay_rate_2_4h": 0.17933,
+      "carrier_lag_delay_rate_2_4h": 0.176312,
+      "carrier_lag_cancel_rate_2_4h": 0.013155
+    },
+    "best_model": "logistic_regression",
     "models": {
       "logistic_regression": {
-        "roc_auc": 0.6585,
-        "pr_auc": 0.1415,
-        "accuracy": 0.6323,
-        "precision": 0.122,
-        "recall": 0.5938,
-        "f1": 0.2024,
+        "roc_auc": 0.7645,
+        "pr_auc": 0.3272,
+        "accuracy": 0.7552,
+        "precision": 0.186,
+        "recall": 0.6267,
+        "f1": 0.2869,
         "confusion_matrix": {
-          "tp": 117439,
-          "fp": 845506,
-          "tn": 1474298,
-          "fn": 80324
+          "tp": 123937,
+          "fp": 542371,
+          "tn": 1777433,
+          "fn": 73826
         },
-        "train_eval_sec": 32.56
+        "threshold_sweep": [
+          {
+            "threshold": 0.4,
+            "accuracy": 0.6038,
+            "precision": 0.1378,
+            "recall": 0.7694,
+            "f1": 0.2338
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.6895,
+            "precision": 0.1603,
+            "recall": 0.6963,
+            "f1": 0.2605
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.7552,
+            "precision": 0.186,
+            "recall": 0.6267,
+            "f1": 0.2869
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.8044,
+            "precision": 0.2147,
+            "recall": 0.5607,
+            "f1": 0.3105
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.8409,
+            "precision": 0.2467,
+            "recall": 0.4992,
+            "f1": 0.3302
+          }
+        ],
+        "train_eval_sec": 28.04
       },
       "random_forest": {
-        "roc_auc": 0.6611,
-        "pr_auc": 0.1407,
-        "accuracy": 0.6221,
-        "precision": 0.121,
-        "recall": 0.6085,
-        "f1": 0.2019,
+        "roc_auc": 0.7562,
+        "pr_auc": 0.2876,
+        "accuracy": 0.7387,
+        "precision": 0.1768,
+        "recall": 0.6362,
+        "f1": 0.2767,
         "confusion_matrix": {
-          "tp": 120332,
-          "fp": 874019,
-          "tn": 1445785,
-          "fn": 77431
+          "tp": 125814,
+          "fp": 585862,
+          "tn": 1733942,
+          "fn": 71949
         },
-        "train_eval_sec": 47.21
+        "threshold_sweep": [
+          {
+            "threshold": 0.4,
+            "accuracy": 0.5482,
+            "precision": 0.1263,
+            "recall": 0.8025,
+            "f1": 0.2182
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.6594,
+            "precision": 0.1501,
+            "recall": 0.7158,
+            "f1": 0.2482
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.7387,
+            "precision": 0.1768,
+            "recall": 0.6362,
+            "f1": 0.2767
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.793,
+            "precision": 0.2042,
+            "recall": 0.5641,
+            "f1": 0.2998
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.8357,
+            "precision": 0.2372,
+            "recall": 0.4924,
+            "f1": 0.3201
+          }
+        ],
+        "train_eval_sec": 37.56
       },
       "gbt": {
-        "roc_auc": 0.6549,
-        "pr_auc": 0.1418,
-        "accuracy": 0.6305,
-        "precision": 0.1199,
-        "recall": 0.5841,
-        "f1": 0.1989,
+        "roc_auc": 0.761,
+        "pr_auc": 0.3202,
+        "accuracy": 0.733,
+        "precision": 0.1738,
+        "recall": 0.639,
+        "f1": 0.2733,
         "confusion_matrix": {
-          "tp": 115507,
-          "fp": 847932,
-          "tn": 1471872,
-          "fn": 82256
+          "tp": 126364,
+          "fp": 600758,
+          "tn": 1719046,
+          "fn": 71399
         },
-        "train_eval_sec": 53.49
+        "threshold_sweep": [
+          {
+            "threshold": 0.4,
+            "accuracy": 0.6141,
+            "precision": 0.1393,
+            "recall": 0.7551,
+            "f1": 0.2351
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.6823,
+            "precision": 0.1564,
+            "recall": 0.6927,
+            "f1": 0.2552
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.733,
+            "precision": 0.1738,
+            "recall": 0.639,
+            "f1": 0.2733
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.7771,
+            "precision": 0.195,
+            "recall": 0.5872,
+            "f1": 0.2928
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.8169,
+            "precision": 0.2224,
+            "recall": 0.5332,
+            "f1": 0.3138
+          }
+        ],
+        "train_eval_sec": 44.24
       }
     },
-    "total_sec": 73.98,
+    "total_sec": 54.64,
     "gbt_top_features": [
       {
-        "feature": "origin_hour_rate",
-        "importance": 0.18654
+        "feature": "origin_lag_severe_rate_2_4h",
+        "importance": 0.16627
+      },
+      {
+        "feature": "carrier_lag_delay_rate_2_4h",
+        "importance": 0.13937
+      },
+      {
+        "feature": "dest_lag_arr_delay_rate_2_4h",
+        "importance": 0.12055
+      },
+      {
+        "feature": "carrier_lag_cancel_rate_2_4h",
+        "importance": 0.10725
+      },
+      {
+        "feature": "hour_cos",
+        "importance": 0.07197
       },
       {
         "feature": "route_rate",
-        "importance": 0.14732
+        "importance": 0.06699
       },
       {
-        "feature": "month_cos",
-        "importance": 0.08928
+        "feature": "origin_lag_avg_dep_delay_2_4h",
+        "importance": 0.05992
+      },
+      {
+        "feature": "origin_lag_cancel_rate_2_4h",
+        "importance": 0.02783
+      },
+      {
+        "feature": "origin_hour_rate",
+        "importance": 0.02619
+      },
+      {
+        "feature": "dest_month_rate",
+        "importance": 0.0244
+      },
+      {
+        "feature": "carrier_origin_rate",
+        "importance": 0.02198
+      },
+      {
+        "feature": "dest_sched_vol",
+        "importance": 0.02105
+      },
+      {
+        "feature": "dest_hour_rate",
+        "importance": 0.01889
       },
       {
         "feature": "carrier_rate",
-        "importance": 0.0858
+        "importance": 0.01764
       },
       {
-        "feature": "origin_rate",
-        "importance": 0.05122
-      },
-      {
-        "feature": "month_sin",
-        "importance": 0.03549
-      },
-      {
-        "feature": "is_weekend",
-        "importance": 0.03351
-      },
-      {
-        "feature": "dest_rate",
-        "importance": 0.03321
-      },
-      {
-        "feature": "month_str=5",
-        "importance": 0.02562
-      },
-      {
-        "feature": "hour_sin",
-        "importance": 0.02465
-      },
-      {
-        "feature": "hour_rate",
-        "importance": 0.023
-      },
-      {
-        "feature": "month_str=11",
-        "importance": 0.02039
-      },
-      {
-        "feature": "month_str=4",
-        "importance": 0.01997
-      },
-      {
-        "feature": "dow_str=1",
-        "importance": 0.0188
-      },
-      {
-        "feature": "dow_str=2",
-        "importance": 0.01821
+        "feature": "origin_month_rate",
+        "importance": 0.01468
       }
     ],
     "rf_top_features": [
       {
-        "feature": "origin_hour_rate",
-        "importance": 0.26255
+        "feature": "origin_lag_avg_dep_delay_2_4h",
+        "importance": 0.14982
+      },
+      {
+        "feature": "origin_lag_delay_rate_2_4h",
+        "importance": 0.13762
+      },
+      {
+        "feature": "carrier_lag_delay_rate_2_4h",
+        "importance": 0.10563
+      },
+      {
+        "feature": "carrier_lag_cancel_rate_2_4h",
+        "importance": 0.10109
+      },
+      {
+        "feature": "dest_lag_arr_delay_rate_2_4h",
+        "importance": 0.0934
+      },
+      {
+        "feature": "origin_lag_severe_rate_2_4h",
+        "importance": 0.09213
+      },
+      {
+        "feature": "origin_lag_cancel_rate_2_4h",
+        "importance": 0.06571
       },
       {
         "feature": "route_rate",
-        "importance": 0.18311
+        "importance": 0.04435
       },
       {
-        "feature": "hour_sin",
-        "importance": 0.10164
+        "feature": "dest_month_rate",
+        "importance": 0.04225
+      },
+      {
+        "feature": "dest_hour_rate",
+        "importance": 0.03393
+      },
+      {
+        "feature": "carrier_hour_rate",
+        "importance": 0.02254
+      },
+      {
+        "feature": "carrier_origin_rate",
+        "importance": 0.02168
+      },
+      {
+        "feature": "origin_month_rate",
+        "importance": 0.01778
+      },
+      {
+        "feature": "origin_hour_rate",
+        "importance": 0.01436
       },
       {
         "feature": "carrier_rate",
-        "importance": 0.08059
-      },
-      {
-        "feature": "hour_rate",
-        "importance": 0.06176
-      },
-      {
-        "feature": "dest_rate",
-        "importance": 0.06098
-      },
-      {
-        "feature": "origin_rate",
-        "importance": 0.05375
-      },
-      {
-        "feature": "month_cos",
-        "importance": 0.03461
-      },
-      {
-        "feature": "month_str=11",
-        "importance": 0.02244
-      },
-      {
-        "feature": "month_sin",
-        "importance": 0.02205
-      },
-      {
-        "feature": "hour_cos",
-        "importance": 0.01395
-      },
-      {
-        "feature": "hour_str=6",
-        "importance": 0.00941
-      },
-      {
-        "feature": "op_carrier=B6",
-        "importance": 0.00937
-      },
-      {
-        "feature": "month_str=7",
-        "importance": 0.00822
-      },
-      {
-        "feature": "op_carrier=DL",
-        "importance": 0.00819
+        "importance": 0.01017
       }
     ]
   }
