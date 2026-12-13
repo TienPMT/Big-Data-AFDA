@@ -29,6 +29,10 @@ exports/models/*
 !exports/models/metrics.json
 !exports/models/inference_bundle.json
 !exports/models/kmeans_summary.json
+!exports/models/v1_baseline/
+exports/models/v1_baseline/*
+!exports/models/v1_baseline/metrics.json
+!exports/models/v1_baseline/inference_bundle.json
 
 # Python / Jupyter
 .venv/
